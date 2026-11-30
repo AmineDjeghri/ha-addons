@@ -41,6 +41,8 @@ docs = [
     "mkdocs-same-dir==0.1.5",
     "mkdocs-exclude==1.0.2",
     "mkdocs-literate-nav==0.6.3",
+    # pymdown-extensions >=13 breaks mkdocstrings (Highlight.__init__() missing 'md'); lift when fixed upstream
+    "pymdown-extensions<13",
 ]
 
 #### pytest configuration

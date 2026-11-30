@@ -1145,6 +1145,7 @@ docs = [
     { name = "mkdocstrings" },
     { name = "mkdocstrings-python" },
     { name = "properdocs" },
+    { name = "pymdown-extensions" },
 ]
 
 [package.metadata]
@@ -1170,6 +1171,7 @@ docs = [
     { name = "mkdocstrings", specifier = "==1.0.6" },
     { name = "mkdocstrings-python", specifier = "==2.0.9" },
     { name = "properdocs", specifier = "==1.6.7" },
+    { name = "pymdown-extensions", specifier = "<13" },
 ]
 
 [[package]]
