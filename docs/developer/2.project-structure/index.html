@@ -1605,7 +1605,7 @@
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    frontend_settings.py
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>tests/unit/             backend, docs and release tooling tests
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>scripts/                commit parser, release artifact checks and workspace docs generators
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>makefiles/              one .mk per concern, included by Makefile
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>justfile                recipes (`just --list`), grouped by concern
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>docs/developer/         this guide
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>config.yaml build.json  Home Assistant add-on definition (version written by semantic-release)
 </span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Dockerfile run.sh       add-on image and its startup script
@@ -1645,8 +1645,8 @@
 <td><a href="#add-a-dependency">Add a dependency</a></td>
 </tr>
 <tr>
-<td>a make target</td>
-<td><code>makefiles/&lt;concern&gt;.mk</code> with a <code>## description</code></td>
+<td>a just recipe</td>
+<td><code>justfile</code>: a <code># description</code> line and a <code>[group(...)]</code> above it</td>
 <td>—</td>
 </tr>
 </tbody>

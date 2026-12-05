@@ -1656,7 +1656,7 @@ package index), bump the add-on version and deploy the documentation to GitHub P
   (<a href="../3.conventions/#commit-convention">commit convention</a>).</li>
 </ul>
 <p>Locally, install the tooling and log in:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>make<span class="w"> </span>install-dev
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>install-dev
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>gh<span class="w"> </span>auth<span class="w"> </span>login
 </span></code></pre></div>
 <p>Credentials resolve from <code>GH_TOKEN</code> (environment or local <code>.env</code>), then the token saved by
@@ -1683,13 +1683,13 @@ The release commit carries <code>[skip ci]</code>, so its own push does not re-r
 <p>A guard step skips the release when nothing under <code>addons/personal-app/</code> changed since the last
 <code>personal-app-v*</code> tag, because semantic-release reads the commits of every add-on.</p>
 <h2 id="manual-release-local">Manual release (local)<a class="headerlink" href="#manual-release-local" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>make<span class="w"> </span>check
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>make<span class="w"> </span>release
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>just<span class="w"> </span>check
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>just<span class="w"> </span>release
 </span></code></pre></div>
 <p>It versions, builds and uploads the full wheel/sdist set, and asks you to type <code>yes</code>. It changes Git
-and GitHub; coding agents need explicit per-action approval. <code>make release-status</code> reports branch,
+and GitHub; coding agents need explicit per-action approval. <code>just release-status</code> reports branch,
 tree, origin sync, tag and GitHub release without changing anything; run it when a release refuses.</p>
-<p>Publish docs separately from the clean released tag with <code>make deploy-doc-gh</code>, which pushes <code>gh-pages</code>
+<p>Publish docs separately from the clean released tag with <code>just deploy-doc-gh</code>, which pushes <code>gh-pages</code>
 and needs separate authorization.</p>
 <h3 id="the-guard">The guard<a class="headerlink" href="#the-guard" title="Permanent link">&para;</a></h3>
 <p>The release refuses unless the branch is <code>main</code> or <code>dev</code>, the tree is clean (the whole repository, not
@@ -1700,12 +1700,12 @@ just this folder) and HEAD equals <code>origin/&lt;branch&gt;</code>:</p>
 </ul>
 <h2 id="recover-an-interrupted-release">Recover an interrupted release<a class="headerlink" href="#recover-an-interrupted-release" title="Permanent link">&para;</a></h2>
 <p>Each stage is re-runnable and stops before publishing on a bad precondition: a failed build hook
-(<code>uv lock &amp;&amp; git add uv.lock &amp;&amp; make build-package</code>) stops everything before any commit, tag or upload,
-and <code>make release-assets</code> refuses when the tag is not at HEAD or a package has no wheel/sdist pair.</p>
+(<code>uv lock &amp;&amp; git add uv.lock &amp;&amp; just build-package</code>) stops everything before any commit, tag or upload,
+and <code>just release-assets</code> refuses when the tag is not at HEAD or a package has no wheel/sdist pair.</p>
 <ul>
 <li><strong>CI:</strong> rerun the failed job while its tested source still matches the release.</li>
-<li><strong>Same branch, locally:</strong> <code>make release</code> stops without uploading when nothing is left to publish.</li>
-<li><strong>From a clean checkout of the exact tag:</strong> <code>make build-package</code>, then <code>make release-assets</code>.</li>
+<li><strong>Same branch, locally:</strong> <code>just release</code> stops without uploading when nothing is left to publish.</li>
+<li><strong>From a clean checkout of the exact tag:</strong> <code>just build-package</code>, then <code>just release-assets</code>.</li>
 <li><strong>Newer commits exist:</strong> let their own workflow release them; never rebuild an older release from later source.</li>
 </ul>
 <h2 id="verify-the-release">Verify the release<a class="headerlink" href="#verify-the-release" title="Permanent link">&para;</a></h2>

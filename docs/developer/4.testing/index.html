@@ -1569,9 +1569,9 @@
 <p>Run the offline tests during development and the full gate before a pull request.</p>
 <h2 id="before-a-pull-request">Before a pull request<a class="headerlink" href="#before-a-pull-request" title="Permanent link">&para;</a></h2>
 <p>Complete <a href="../1.setup/">setup</a>, then run:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>make<span class="w"> </span>check
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>just<span class="w"> </span>check
 </span></code></pre></div>
-<p><code>make check</code> runs <code>pre-commit-status</code>, <code>pre-commit</code>, <code>test-all</code> and <code>docs-build</code> (it first warns if the
+<p><code>just check</code> runs <code>pre-commit-status</code>, <code>pre-commit</code>, <code>test-all</code> and <code>docs-build</code> (it first warns if the
 Git hooks are missing). <code>test-all</code> runs the unit tests, then builds both wheels and installs them in a
 throwaway environment to check that they import. There are no integration tests yet.</p>
 <h2 id="focused-checks">Focused checks<a class="headerlink" href="#focused-checks" title="Permanent link">&para;</a></h2>
@@ -1584,41 +1584,42 @@ throwaway environment to check that they import. There are no integration tests 
 </thead>
 <tbody>
 <tr>
-<td><code>make check</code></td>
+<td><code>just check</code></td>
 <td><code>pre-commit-status</code>, <code>pre-commit</code>, <code>test-all</code> and <code>docs-build</code></td>
 </tr>
 <tr>
-<td><code>make test-local</code></td>
+<td><code>just test-local</code></td>
 <td>Unit tests only</td>
 </tr>
 <tr>
-<td><code>make test-all</code></td>
+<td><code>just test-all</code></td>
 <td>Every software suite, including the built-wheel smoke test</td>
 </tr>
 <tr>
-<td><code>make pre-commit</code></td>
-<td>Static hooks; <code>FILES="path/a path/b"</code> selects files</td>
+<td><code>just pre-commit</code></td>
+<td>Static hooks; <code>just pre-commit --files path/a path/b</code> selects files</td>
 </tr>
 <tr>
-<td><code>make pre-commit-status</code></td>
+<td><code>just pre-commit-status</code></td>
 <td>Warn when the Git hooks are not installed</td>
 </tr>
 <tr>
-<td><code>make docs-build</code></td>
+<td><code>just docs-build</code></td>
 <td>Strict docs build only</td>
 </tr>
 <tr>
-<td><code>make build-package</code></td>
+<td><code>just build-package</code></td>
 <td>Verify the backend/frontend wheel and sdist sets</td>
 </tr>
 <tr>
-<td><code>make docker-build</code></td>
+<td><code>just docker-build</code></td>
 <td>Build the add-on image (requires Docker)</td>
 </tr>
 </tbody>
 </table>
-<p>Tests use <code>N=4</code> workers by default; use <code>N=0</code> for serial diagnostics. Focused targets accept <code>ARGS</code>
-filters (<code>make test-unit ARGS="-k release"</code>); <code>test-all</code> rejects them.
+<p>Tests use four workers by default (the first argument of <code>test-unit</code>; <code>just test-unit 0</code> runs serially).
+Focused recipes accept pytest filters (<code>just test-unit -k release</code>, or <code>just test-unit 1 -k release</code>);
+<code>test-all</code> rejects them.
 Unit tests and synthetic artifacts do not prove a container or a Home Assistant install works.</p>
 <h2 id="writing-tests">Writing tests<a class="headerlink" href="#writing-tests" title="Permanent link">&para;</a></h2>
 <table>
@@ -1645,14 +1646,14 @@ Unit tests and synthetic artifacts do not prove a container or a Home Assistant 
 </table>
 <p>Parallel tests share no state. Release tooling tests use isolated command substitutes and never publish.</p>
 <h2 id="ci">CI<a class="headerlink" href="#ci" title="Permanent link">&para;</a></h2>
-<p><code>ci.yml</code> and <code>release.yml</code> run the reusable <code>quality-and-tests.yml</code>: pre-commit, then <code>make test-all</code>,
+<p><code>ci.yml</code> and <code>release.yml</code> run the reusable <code>quality-and-tests.yml</code>: pre-commit, then <code>just test-all</code>,
 only for changes under <code>addons/personal-app/</code>. See <a href="../5.release/">5. Release</a>.</p>
 <h2 id="static-and-documentation-hooks">Static and documentation hooks<a class="headerlink" href="#static-and-documentation-hooks" title="Permanent link">&para;</a></h2>
 <p>Hooks check formatting and lint (Ruff), syntax and whitespace, secrets, Markdown and spelling, the
 lockfile and the strict docs build, workflow syntax (actionlint) and workflow security (zizmor).
 Commitizen runs only at the commit-msg stage. They live in the repository-root
-<code>.pre-commit-config.yaml</code>, scoped per add-on. <code>make install-dev</code> installs the Git hooks in a checkout
-(not in CI); <code>make pre-commit</code> only runs them.</p>
+<code>.pre-commit-config.yaml</code>, scoped per add-on. <code>just install-dev</code> installs the Git hooks in a checkout
+(not in CI); <code>just pre-commit</code> only runs them.</p>
 
 
 

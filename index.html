@@ -1527,23 +1527,23 @@
 <h3 id="21-local-prerequisites">2.1. Local Prerequisites<a class="headerlink" href="#21-local-prerequisites" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Ubuntu 22.04 or macOS</li>
-<li>UV &amp; python (<code>make install-uv</code>, then <code>make install-dev</code>)</li>
+<li>UV &amp; python (<code>just install-uv</code>, then <code>just install-dev</code>)</li>
 <li>Create a <code>.env</code> file <em>(take a look at the <code>.env.example</code> file)</em></li>
 </ul>
 <h3 id="22-steps-for-installation">2.2 ⚙️ Steps for Installation<a class="headerlink" href="#22-steps-for-installation" title="Permanent link">&para;</a></h3>
-<p>This project uses a <code>Makefile</code> to simplify the installation and execution process.</p>
+<p>This project uses a <a href="https://just.systems/man/en/installation.html"><code>justfile</code></a> (install <code>just</code> first) to simplify the installation and execution process.</p>
 <h4 id="running-the-application">Running the Application<a class="headerlink" href="#running-the-application" title="Permanent link">&para;</a></h4>
 <p>Once installed (either locally or via Docker), you can run the services.</p>
 <ul>
 <li>
 <p><strong>Run Everything:</strong>
-  <code>make run</code> starts the backend and the frontend together.</p>
+  <code>just run</code> starts the backend and the frontend together.</p>
 </li>
 <li>
 <p><strong>Run Services Individually:</strong></p>
 <ul>
-<li><strong>Run Backend:</strong> <code>make run-backend</code></li>
-<li><strong>Run Frontend:</strong> <code>make run-frontend</code></li>
+<li><strong>Run Backend:</strong> <code>just run-backend</code></li>
+<li><strong>Run Frontend:</strong> <code>just run-frontend</code></li>
 </ul>
 </li>
 </ul>
