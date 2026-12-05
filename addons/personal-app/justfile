@@ -1,17 +1,13 @@
 set shell := ["bash", "-cu"]
-set dotenv-load := true
-set dotenv-filename := ".env"
+set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
+set dotenv-load
 
 # ============================================================================
 # Variables
 # ============================================================================
 
-# Colors (no color codes on Windows, where the backticks would not run)
-GREEN := if os_family() == "windows" { "" } else { `printf '\033[0;32m'` }
-YELLOW := if os_family() == "windows" { "" } else { `printf '\033[0;33m'` }
-RED := if os_family() == "windows" { "" } else { `printf '\033[0;31m'` }
-CYAN := if os_family() == "windows" { "" } else { `printf '\033[0;36m'` }
-NC := if os_family() == "windows" { "" } else { `printf '\033[0m'` }
+# Colors (just built-in constants; they work on every shell, including PowerShell)
+NC := NORMAL
 
 PACKAGE_PROJECTS := "backend frontend"
 # Extra flags for `uv sync`, e.g. UV_SYNC_FLAGS=--locked just install-dev
@@ -26,87 +22,92 @@ BASE_IMAGE := env('BASE_IMAGE', 'ghcr.io/home-assistant/base:latest')
 # Help
 # ============================================================================
 
-# Show the available recipes (default recipe)
+# List the available recipes (default recipe)
 [group('help')]
 default:
     @just --list
 
 alias help := default
-alias all := default
+
+# Show the available recipes, then report completion
+[group('help')]
+all: default
+    @echo "{{ GREEN }}all complete{{ NC }}"
 
 # ============================================================================
 # Install
 # ============================================================================
 
 # Install quality and docs tools without application dependencies
-[group('install')]
+[group('setup')]
 install-tools:
-    @uv sync --only-group dev --only-group docs {{UV_SYNC_FLAGS}}
+    uv sync --only-group dev --only-group docs {{ UV_SYNC_FLAGS }}
 
 # Install release tools without application dependencies
-[group('install')]
+[group('setup')]
 install-release:
-    @uv sync --only-group dev {{UV_SYNC_FLAGS}}
+    uv sync --only-group dev {{ UV_SYNC_FLAGS }}
 
 # Install uv
-[group('install')]
+[group('setup')]
 [unix]
 install-uv:
     #!/usr/bin/env bash
-    echo "{{CYAN}}=========> installing uv {{NC}}" >&2
+    set -euo pipefail
+    echo "{{ CYAN }}=========> installing uv {{ NC }}"
     if command -v uv >/dev/null 2>&1; then
-        echo "{{GREEN}}uv exists at $(command -v uv) {{NC}}"
+        echo "{{ GREEN }}uv exists at $(command -v uv) {{ NC }}"
         uv --version
     else
-        echo "{{YELLOW}}Installing uv{{NC}}"
+        echo "{{ YELLOW }}Installing uv{{ NC }}"
         curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="$HOME/.local/bin" sh
     fi
-    echo "{{GREEN}}install-uv complete{{NC}}" >&2
+    echo "{{ GREEN }}install-uv complete{{ NC }}"
 
 # Install uv
-[group('install')]
+[group('setup')]
 [windows]
 install-uv:
-    @powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $uv = Get-Command uv -ErrorAction SilentlyContinue; if ($uv) { Write-Host 'uv exists at' $uv.Source -ForegroundColor Green; uv --version; } else { Write-Host 'Installing uv' -ForegroundColor Yellow; irm https://astral.sh/uv/install.ps1 | iex; }"
+    $ErrorActionPreference = 'Stop'; $uv = Get-Command uv -ErrorAction SilentlyContinue; if ($uv) { Write-Host 'uv exists at' $uv.Source -ForegroundColor Green; uv --version } else { Write-Host 'Installing uv' -ForegroundColor Yellow; irm https://astral.sh/uv/install.ps1 | iex }
 
 # Explicitly update an existing uv installation
-[group('install')]
+[group('setup')]
 update-uv:
-    @uv self update
+    uv self update
 
 # Install application, dev and docs dependencies
-[group('install')]
+[group('setup')]
 install-dev:
-    @echo "{{CYAN}}=========> install-dev...{{NC}}" >&2
-    @printf '%b\n' "{{YELLOW}}=========> Installing dependencies...\n   Development dependencies (dev & docs) will be installed by default in install-dev.{{NC}}"
-    @uv sync --all-packages --all-groups {{UV_SYNC_FLAGS}}
-    @echo "{{GREEN}}Dependencies installed.{{NC}}"
+    @echo "{{ CYAN }}=========> install-dev...{{ NC }}"
+    @printf '%b\n' "{{ YELLOW }}=========> Installing dependencies...\n   Development dependencies (dev & docs) will be installed by default in install-dev.{{ NC }}"
+    uv sync --all-packages --all-groups {{ UV_SYNC_FLAGS }}
+    @echo "{{ GREEN }}Dependencies installed.{{ NC }}"
     @just _pre-commit-install-auto
-    @echo "{{GREEN}}install-dev complete{{NC}}" >&2
+    @echo "{{ GREEN }}install-dev complete{{ NC }}"
 
 # Install prod dependencies only
-[group('install')]
+[group('setup')]
 install-prod:
-    @echo "{{CYAN}}=========> Installing dependencies (PROD)...{{NC}}" >&2
-    @uv sync --all-packages
-    @echo "{{GREEN}}Dependencies installed.{{NC}}"
-    @echo "{{GREEN}}install-prod complete{{NC}}" >&2
+    @echo "{{ CYAN }}=========> Installing dependencies (PROD)...{{ NC }}"
+    uv sync --all-packages
+    @echo "{{ GREEN }}Dependencies installed.{{ NC }}"
+    @echo "{{ GREEN }}install-prod complete{{ NC }}"
 
 # Install frontend dependencies
-[group('install')]
+[group('setup')]
 install-frontend:
-    @echo "{{CYAN}}=========> Installing frontend dependencies...{{NC}}" >&2
-    @cd frontend && uv sync {{UV_SYNC_FLAGS}}
-    @echo "{{GREEN}}Dependencies installed.{{NC}}"
-    @echo "{{GREEN}}install-frontend complete{{NC}}" >&2
+    @echo "{{ CYAN }}=========> Installing frontend dependencies...{{ NC }}"
+    @cd frontend && uv sync {{ UV_SYNC_FLAGS }}
+    @echo "{{ GREEN }}Dependencies installed.{{ NC }}"
+    @echo "{{ GREEN }}install-frontend complete{{ NC }}"
 
 # Install backend dependencies
-[group('install')]
+[group('setup')]
 install-backend:
-    @echo "{{CYAN}}=========> Installing backend dependencies...{{NC}}" >&2
-    @cd backend && uv sync {{UV_SYNC_FLAGS}}
-    @echo "{{GREEN}}Dependencies installed.{{NC}}"
-    @echo "{{GREEN}}install-backend complete{{NC}}" >&2
+    @echo "{{ CYAN }}=========> Installing backend dependencies...{{ NC }}"
+    @cd backend && uv sync {{ UV_SYNC_FLAGS }}
+    @echo "{{ GREEN }}Dependencies installed.{{ NC }}"
+    @echo "{{ GREEN }}install-backend complete{{ NC }}"
 
 # ============================================================================
 # Quality gates
@@ -115,60 +116,69 @@ install-backend:
 # Install the git hooks (checks on commit, commit message format)
 [group('quality')]
 pre-commit-install:
-    @echo "{{CYAN}}=========> Installing pre-commit...{{NC}}" >&2
-    @uv run pre-commit install --hook-type pre-commit --hook-type commit-msg
-    @echo "{{GREEN}}pre-commit-install complete{{NC}}" >&2
+    @echo "{{ CYAN }}=========> Installing pre-commit...{{ NC }}"
+    uv run pre-commit install --hook-type pre-commit --hook-type commit-msg
+    @echo "{{ GREEN }}pre-commit-install complete{{ NC }}"
 
-# Used by install-dev: install the Git hooks in a real checkout only (not in CI or Docker)
+# Used by install-dev: install the git hooks in a real checkout only (not in CI or Docker)
 [private]
 _pre-commit-install-auto:
     #!/usr/bin/env bash
+    set -euo pipefail
     if [ -z "${CI:-}" ] && git rev-parse --git-dir >/dev/null 2>&1; then
-        just pre-commit-install || echo "{{YELLOW}}Git hooks not installed (see the error above); fix it, then run: just pre-commit-install{{NC}}"
+        just pre-commit-install || echo "{{ YELLOW }}Git hooks not installed (see the error above); fix it, then run: just pre-commit-install{{ NC }}"
     fi
 
 # Warn when the Git hooks are not installed (non-fatal; skipped in CI)
 [group('quality')]
 pre-commit-status:
     #!/usr/bin/env bash
+    set -euo pipefail
     if [ -z "${CI:-}" ] && git rev-parse --git-dir >/dev/null 2>&1; then
         hooks=$(git rev-parse --git-path hooks)
         if [ -f "$hooks/pre-commit" ] && [ -f "$hooks/commit-msg" ]; then
-            echo "{{GREEN}}Git hooks installed.{{NC}}"
+            echo "{{ GREEN }}Git hooks installed.{{ NC }}"
         else
-            echo "{{YELLOW}}WARNING: Git hooks are not installed, so commits and commit messages go unchecked. Run: just pre-commit-install{{NC}}"
+            echo "{{ YELLOW }}WARNING: Git hooks are not installed, so commits and commit messages go unchecked. Run: just pre-commit-install{{ NC }}"
         fi
     fi
 
-# Run pre-commit checks on all files, or only on the given files (install hooks separately, once)
+# Run pre-commit checks, optionally with extra options such as --files a b (install hooks separately, once)
 [group('quality')]
-pre-commit *files:
-    @echo "{{CYAN}}=========> Running pre-commit...{{NC}}" >&2
-    @uv run pre-commit run {{ if files == "" { "--all-files" } else { "--files " + files } }}
-    @echo "{{GREEN}}pre-commit complete{{NC}}" >&2
+[positional-arguments]
+pre-commit *args='--all-files':
+    @echo "{{ CYAN }}=========> Running pre-commit...{{ NC }}"
+    uv run pre-commit run "$@"
+    @echo "{{ GREEN }}pre-commit complete{{ NC }}"
 
 # Lint code with Ruff
 [group('quality')]
 lint:
-    @echo "{{CYAN}}Linting code...{{NC}}" >&2
-    @uv run ruff check .
-    @echo "{{GREEN}}lint complete{{NC}}" >&2
+    @echo "{{ CYAN }}Linting code...{{ NC }}"
+    uv run ruff check .
+    @echo "{{ GREEN }}lint complete{{ NC }}"
 
 # Format code with Ruff
 [group('quality')]
 format:
-    @echo "{{CYAN}}Formatting code...{{NC}}" >&2
-    @uv run ruff format .
-    @echo "{{GREEN}}format complete{{NC}}" >&2
+    @echo "{{ CYAN }}Formatting code...{{ NC }}"
+    uv run ruff format .
+    @echo "{{ GREEN }}format complete{{ NC }}"
 
 # Build strict documentation without starting a server
-[group('quality')]
+[group('docs')]
 docs-build:
-    @uv run --no-sync properdocs build -f properdocs.yml --strict --site-dir "$(mktemp -d)"
+    #!/usr/bin/env bash
+    set -euo pipefail
+    uv run --no-sync properdocs build -f properdocs.yml --strict --site-dir "$(mktemp -d)"
 
 # Run static checks, comprehensive software validation and strict docs
-[group('quality')]
-check: pre-commit-status pre-commit test-all docs-build
+[group('test')]
+check:
+    @just pre-commit-status
+    @just pre-commit
+    @just test-all
+    @just docs-build
 
 # ============================================================================
 # Run
@@ -177,16 +187,16 @@ check: pre-commit-status pre-commit test-all docs-build
 # Run the frontend (NiceGUI)
 [group('run')]
 run-frontend:
-    @echo "{{CYAN}}Running frontend...{{NC}}" >&2
-    @uv run --no-sync --project frontend frontend/src/personal_app_frontend/main.py
-    @echo "{{GREEN}}run-frontend complete{{NC}}" >&2
+    @echo "{{ CYAN }}Running frontend...{{ NC }}"
+    uv run --no-sync --project frontend frontend/src/personal_app_frontend/main.py
+    @echo "{{ GREEN }}run-frontend complete{{ NC }}"
 
 # Run the backend (FastAPI)
 [group('run')]
 run-backend:
-    @echo "{{CYAN}}Running backend...{{NC}}" >&2
-    @uv run --no-sync --project backend backend/src/personal_app_backend/app.py
-    @echo "{{GREEN}}run-backend complete{{NC}}" >&2
+    @echo "{{ CYAN }}Running backend...{{ NC }}"
+    uv run --no-sync --project backend backend/src/personal_app_backend/app.py
+    @echo "{{ GREEN }}run-backend complete{{ NC }}"
 
 # Run frontend and backend together
 [group('run')]
@@ -203,13 +213,22 @@ run: run-frontend-backend
 
 # Run all self-contained software tests
 [group('test')]
-test-local: test-unit
+test-local workers='4' *args: (test-unit workers args)
 
 # Run the unit tests and the built-wheel smoke (no integration tests exist yet)
 [group('test')]
-test-all: test-local test-installation
+[positional-arguments]
+test-all *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ "$#" -gt 0 ]; then
+        echo "test-all requires the full suite; use a focused recipe (test-unit) for filters" >&2
+        exit 1
+    fi
+    just test-local
+    just test-installation
 
-# Run unit tests with pytest (workers: default 4; empty selection fails); extra words go to pytest
+# Run unit tests with pytest (N=4 workers; empty selection fails)
 [group('test')]
 [positional-arguments]
 test-unit workers='4' *args:
@@ -236,37 +255,37 @@ test-installation: build-package
 [group('build')]
 build-package:
     #!/usr/bin/env bash
-    echo "{{CYAN}}Building Python packages...{{NC}}" >&2
+    echo "{{ CYAN }}Building Python packages...{{ NC }}" >&2
     mkdir -p dist
     rm -f dist/*.whl dist/*.tar.gz
-    for project in {{PACKAGE_PROJECTS}}; do uv build --out-dir dist "$project" || exit 1; done
-    uv run --no-sync python scripts/release_artifacts.py files {{PACKAGE_PROJECTS}}
-    echo "{{GREEN}}build-package complete{{NC}}" >&2
+    for project in {{ PACKAGE_PROJECTS }}; do uv build --out-dir dist "$project" || exit 1; done
+    uv run --no-sync python scripts/release_artifacts.py files {{ PACKAGE_PROJECTS }}
+    echo "{{ GREEN }}build-package complete{{ NC }}" >&2
 
 # Serve documentation locally (requires install-dev or install-tools)
-[group('build')]
+[group('docs')]
 deploy-doc-local:
-    @echo "{{CYAN}}Deploying documentation locally...{{NC}}" >&2
-    @uv run --no-sync properdocs serve
-    @echo "{{GREEN}}deploy-doc-local complete{{NC}}" >&2
+    @echo "{{ CYAN }}Deploying documentation locally...{{ NC }}"
+    uv run --no-sync properdocs serve
+    @echo "{{ GREEN }}deploy-doc-local complete{{ NC }}"
 
-# Build and deploy documentation to GitHub Pages (needs GitHub Pages set up on the gh-pages branch)
-[group('build')]
+# Build and deploy documentation to GitHub Pages
+[group('docs')]
 deploy-doc-gh:
-    @echo "{{CYAN}}Deploying documentation in github actions..{{NC}}" >&2
-    @uv run --no-sync properdocs gh-deploy --strict
-    @echo "{{GREEN}}deploy-doc-gh complete{{NC}}" >&2
+    @echo "{{ CYAN }}Deploying documentation in github actions..{{ NC }}"
+    uv run --no-sync properdocs gh-deploy --strict
+    @echo "{{ GREEN }}deploy-doc-gh complete{{ NC }}"
 
 # ============================================================================
 # Docker
 # ============================================================================
 
-# Build the add-on image locally (base_image overrides the base image)
+# Build the add-on image locally (BASE_IMAGE=... overrides the base image)
 [group('docker')]
 docker-build base_image=BASE_IMAGE:
-    @echo "{{CYAN}}Building docker image...{{NC}}" >&2
-    @docker build --build-arg BUILD_FROM={{base_image}} -t {{IMAGE_NAME}} --progress=plain .
-    @echo "{{GREEN}}docker-build complete{{NC}}" >&2
+    @echo "{{ CYAN }}Building docker image...{{ NC }}"
+    docker build --build-arg BUILD_FROM={{ base_image }} -t {{ IMAGE_NAME }} --progress=plain .
+    @echo "{{ GREEN }}docker-build complete{{ NC }}"
 
 # ============================================================================
 # CI
@@ -275,54 +294,56 @@ docker-build base_image=BASE_IMAGE:
 # Install GitHub Actions act for local testing
 [group('ci')]
 install-act:
-    @echo "{{CYAN}}=========> Installing github actions act to test locally{{NC}}" >&2
-    @curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/nektos/act/master/install.sh | bash
-    @echo "{{YELLOW}}Github act version is :{{NC}}"
-    @./bin/act --version
-    @echo "{{GREEN}}install-act complete{{NC}}" >&2
+    @echo "{{ CYAN }}=========> Installing github actions act to test locally{{ NC }}"
+    curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/nektos/act/master/install.sh | bash
+    @echo "{{ YELLOW }}Github act version is :{{ NC }}"
+    ./bin/act --version
+    @echo "{{ GREEN }}install-act complete{{ NC }}"
 
 # Run Github Actions locally
 [group('ci')]
 act: install-act
-    @echo "{{CYAN}}Running Github Actions locally...{{NC}}" >&2
-    @./bin/act --env-file .env
-    @echo "{{GREEN}}act complete{{NC}}" >&2
+    @echo "{{ CYAN }}Running Github Actions locally...{{ NC }}"
+    ./bin/act --env-file .env
+    @echo "{{ GREEN }}act complete{{ NC }}"
 
 # Clear GitHub local caches
 [group('ci')]
 clear_ci_cache:
-    @echo "{{CYAN}}Clearing CI cache...{{NC}}" >&2
-    @echo "{{YELLOW}}Clearing Github ACT local cache...{{NC}}"
-    @rm -rf ~/.cache/act ~/.cache/actcache
-    @echo "{{GREEN}}clear_ci_cache complete{{NC}}" >&2
+    #!/usr/bin/env bash
+    set -euo pipefail
+    echo "{{ CYAN }}Clearing CI cache...{{ NC }}"
+    echo "{{ YELLOW }}Clearing Github ACT local cache...{{ NC }}"
+    rm -rf ~/.cache/act ~/.cache/actcache
+    echo "{{ GREEN }}clear_ci_cache complete{{ NC }}"
 
 # ============================================================================
 # Clean
 # ============================================================================
 
-# Removes all unused uv cache entries
+# Removes all unused cache entries
 [group('clean')]
 prune-uv:
-    @echo "{{CYAN}}=========> Prune uv cache...{{NC}}" >&2
-    @uv cache prune
-    @echo "{{GREEN}}prune-uv complete{{NC}}" >&2
+    @echo "{{ CYAN }}=========> Prune uv cache...{{ NC }}"
+    uv cache prune
+    @echo "{{ GREEN }}prune-uv complete{{ NC }}"
 
-# Removes all cache entries from the uv cache directory
+# Removes all cache entries from the cache directory
 [group('clean')]
 clean-uv-cache:
-    @echo "{{CYAN}}=========> Cleaning uv cache...{{NC}}" >&2
-    @uv cache clean
-    @echo "{{GREEN}}clean-uv-cache complete{{NC}}" >&2
+    @echo "{{ CYAN }}=========> Cleaning uv cache...{{ NC }}"
+    uv cache clean
+    @echo "{{ GREEN }}clean-uv-cache complete{{ NC }}"
 
 # Clean up cache and temp files
 [group('clean')]
 clean: clean-uv-cache
-    @echo "{{CYAN}}Cleaning up...{{NC}}" >&2
-    @rm -rf .pytest_cache
-    @rm -rf .ruff_cache
-    @rm -rf __pycache__
-    @find . -type d -name "__pycache__" -exec rm -rf {} +
-    @echo "{{GREEN}}clean complete{{NC}}" >&2
+    #!/usr/bin/env bash
+    set -euo pipefail
+    echo "{{ CYAN }}Cleaning up...{{ NC }}"
+    rm -rf .pytest_cache .ruff_cache __pycache__
+    find . -type d -name "__pycache__" -exec rm -rf {} +
+    echo "{{ GREEN }}clean complete{{ NC }}"
 
 # ============================================================================
 # Release
@@ -333,7 +354,7 @@ clean: clean-uv-cache
 # Report whether a release can run: branch, tree, origin sync, lock, tag, GitHub release
 [group('release')]
 release-status:
-    @uv run --no-sync python scripts/release_status.py
+    uv run --no-sync python scripts/release_status.py
 
 # Build, version, CHANGELOG, commit, tag, push and GitHub release (main/dev, clean, in sync)
 [group('release')]
@@ -390,7 +411,7 @@ release-version:
 release-assets:
     #!/usr/bin/env bash
     tag=$(uv run --no-sync python scripts/release_artifacts.py tag) || exit 1
-    files=$(uv run --no-sync python scripts/release_artifacts.py files {{PACKAGE_PROJECTS}}) || exit 1
+    files=$(uv run --no-sync python scripts/release_artifacts.py files {{ PACKAGE_PROJECTS }}) || exit 1
     if [ "$(git rev-parse -q --verify "refs/tags/$tag^{commit}")" != "$(git rev-parse HEAD)" ]; then
         echo "$tag must point at HEAD before uploading its artifacts" >&2; exit 1
     fi
@@ -404,11 +425,11 @@ release-assets:
 [group('release')]
 release:
     #!/usr/bin/env bash
-    just release-version || exit 1
-    tag=$(uv run --no-sync python scripts/release_artifacts.py tag) || exit 1
+    set -euo pipefail
+    just release-version
+    tag=$(uv run --no-sync python scripts/release_artifacts.py tag)
     if [ "$(git rev-parse -q --verify "refs/tags/$tag^{commit}" 2>/dev/null)" != "$(git rev-parse HEAD)" ]; then
         echo "Nothing released: stopping"; exit 0
     fi
-    uv run --no-sync python scripts/release_artifacts.py files {{PACKAGE_PROJECTS}} >/dev/null 2>&1 || \
-        just build-package || exit 1
+    uv run --no-sync python scripts/release_artifacts.py files {{ PACKAGE_PROJECTS }} >/dev/null 2>&1 || just build-package
     just release-assets
