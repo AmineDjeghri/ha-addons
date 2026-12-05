@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-7a4f0e4 — 2026-12-05
+
+- [feat(presets): add Cauldron (#2013)](https://github.com/Viren070/AIOStreams/commit/21f8730d5424c94358e7f883d15a8fe064aa8af7)
+- [feat(media-info): probe TorBox torrents on play (#2014)](https://github.com/Viren070/AIOStreams/commit/f8313a4d6fb02851aeaf08b3056f94bfb455a31c)
+- [feat(jellyfin): offer torrent versions to clients that send EnableTorrents](https://github.com/Viren070/AIOStreams/commit/e059de2314bc51839c25b0538a09e6dabda3d182)
+- [feat(web): fail over to the next version when one fails or stalls](https://github.com/Viren070/AIOStreams/commit/d6fb74c703dbbaf4b0ce026ca3053bb6fcf89954)
+- [feat(web): stream torrent versions with the apps' engine](https://github.com/Viren070/AIOStreams/commit/f5abe6ad9111c8363e559256b5b6b39a2ded2fdd)
+- [feat(torrent): add the aiostreams service's torrent half](https://github.com/Viren070/AIOStreams/commit/b795241af5d391b48b9c892966ac71cc6d381881)
+- [feat(usenet): stream releases with the engine program](https://github.com/Viren070/AIOStreams/commit/841f3473b95d15576748cb024b14afff8ac13e60)
+- [feat(debrid): rename the stremio_nntp service to nntp](https://github.com/Viren070/AIOStreams/commit/4249beeae5d03f37776a803e46b35f252647a4da)
+- [feat(jellyfin): add a usenet field to versions and EnableUsenet to PlaybackInfo](https://github.com/Viren070/AIOStreams/commit/7fa12e106b3fd4d493f015a5332d3f1659566c4a)
+- [feat(web): stream usenet versions with the apps' engine](https://github.com/Viren070/AIOStreams/commit/0d99cf06981936a258e9fb0e27dda42febb137ce)
+- [refactor(usenet): move the share tree and arr client plumbing to shared modules](https://github.com/Viren070/AIOStreams/commit/fd42fce7d8619f9442189eb482fc88b65e8bcd32)
+- [feat(torrent): add a qBittorrent-compatible API](https://github.com/Viren070/AIOStreams/commit/fef3a5ce923805c07412accb61ef4cc52aea15ce)
+- [fix(arr): link a download whose repair was queued before it was linked](https://github.com/Viren070/AIOStreams/commit/9ea0f61bfe685044cf0031b6feb18df315023c76)
+- [feat(media-info): probe torrents through the engine](https://github.com/Viren070/AIOStreams/commit/06b22c98dcfcca371663a5e7f2d3811e3536d30a)
+- [feat(dashboard): add the engine dashboard](https://github.com/Viren070/AIOStreams/commit/1e534b73143d993d6fd8d4eeec5d2adc889f4280)
+- [fix(media-info): queue a library entry's probes as earlier ones end](https://github.com/Viren070/AIOStreams/commit/abd303300c7fc5ee50cc3a175e92d31baa8f7802)
+- [refactor: serve the engines' files from /api/v1/engine/stream](https://github.com/Viren070/AIOStreams/commit/a1551df09c8201f634b011b9fdb6aadeb535b2ad)
+- [feat(media-info): read probe ranges from the engines at background priority](https://github.com/Viren070/AIOStreams/commit/8d0ec3ef6f946184878a7038f8da7faf96ad5e46)
+- [feat(watch-state): send dismissed when UserData clears a resume point](https://github.com/Viren070/AIOStreams/commit/6e8b77cf4a54b4949f9508806a6f7eea91ad3cb5)
+- [perf(media-info): read streams and frames in one ffprobe run](https://github.com/Viren070/AIOStreams/commit/61606ac5fa247dd9f5261263ec325ab8bf1ae682)
+
+[Compare 89f03f6...7a4f0e4](https://github.com/Viren070/AIOStreams/compare/89f03f6...7a4f0e4)
+
+---
+
 ## nightly-89f03f6 — 2026-11-25
 
 - [Merge pull request #1800 from Viren070/weblate-aiostreams-web-app](https://github.com/Viren070/AIOStreams/commit/fdb611832a3d43bb35582374c60764a31f07a920)
@@ -208,33 +235,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [fix(android): leave the passthrough formats to ExoPlayer's own output check](https://github.com/Viren070/AIOStreams/commit/a4952505d6431d0311ccb951964360f3a1665c1a)
 
 [Compare 0b56aa1...259e769](https://github.com/Viren070/AIOStreams/compare/0b56aa1...259e769)
-
----
-
-## nightly-0b56aa1 — 2026-11-02
-
-- [fix(web): send planned skips to the Android app only](https://github.com/Viren070/AIOStreams/commit/f8da8c88103606828ee2341b2d33f8550c4bbb2d)
-- [fix(android): hide the video SurfaceView itself once the player closes](https://github.com/Viren070/AIOStreams/commit/2764a8aefb0bd58a4f51daf61ef7bcf0f91636f1)
-- [fix(android): shape and mix down 5.1.4 and 7.1.4 sound](https://github.com/Viren070/AIOStreams/commit/42a7f1b96ad5aad4e8f6cc1b9c72db2916c38f53)
-- [fix(web): start keys on a tab list's selected tab when nothing is focused](https://github.com/Viren070/AIOStreams/commit/dc2b5f4ee07111f469446ac891c5a4965c1fb410)
-- [fix(ui): patch Radix Select's onPlaced to a stable callback](https://github.com/Viren070/AIOStreams/commit/233ba8f37ee30b11d7d427e094e795cf3116ba72)
-- [fix(desktop): keep the macOS main loop running until the player closes](https://github.com/Viren070/AIOStreams/commit/3f4a5da2f603e1fb08d58a324a406f674bb70170)
-- [feat(web): put a server subtitle's title on a line of its own](https://github.com/Viren070/AIOStreams/commit/e2d778bea9b2ba3335bf84de2e84b6f471d51dbe)
-- [fix(web): keep the skip flash in place while skips add up](https://github.com/Viren070/AIOStreams/commit/6bc1f6ca7cdc4dc7ec2ead7616e9fc3cc97dba65)
-- [feat(web): show the time in the player's top bar](https://github.com/Viren070/AIOStreams/commit/d98ca3676f19ac7bd49ed2507d663cda58284e82)
-- [feat(web): play or pause with Select while the player's controls are hidden](https://github.com/Viren070/AIOStreams/commit/cfe54b81859389f6b74e90ac56c65a5df80ee5af)
-- [docs: list the player clock and subtitle title hooks](https://github.com/Viren070/AIOStreams/commit/8ea281dc9faec6fd69ccb74ebd6d1ab1fcacc92f)
-- [feat(web): add a setting for how long the hero stays on each title](https://github.com/Viren070/AIOStreams/commit/bbf8b5cc90d93502b4b300b670e276a86e5152df)
-- [feat(server): mark and explain a title no addon has details for](https://github.com/Viren070/AIOStreams/commit/a34df0c06bff6e8fbafae23cafd581a435b6ed47)
-- [feat(web): give shows Play and More info in the rotating hero](https://github.com/Viren070/AIOStreams/commit/bb5e92a6b5ea88c4fe272bcdbbcb1965494af705)
-- [feat(web): ask for a metadata addon on a title without details](https://github.com/Viren070/AIOStreams/commit/d042e8a1151191024c0a977f07be6801904fdbba)
-- [docs: describe titles without details](https://github.com/Viren070/AIOStreams/commit/d6312f2439615fcc09d762951e2a9425f5e9edfb)
-- [feat(desktop): leave a target-peak set in mpv.conf alone on macOS](https://github.com/Viren070/AIOStreams/commit/f9b4fbf6378f7c26f9d29ba7534022d664f4d282)
-- [feat(web): put a title's actions in a labelled row and a More sheet on touch screens](https://github.com/Viren070/AIOStreams/commit/d70929b8141c43552c92edca5532084efdd0e781)
-- [docs: list the touch screen title actions and how to show more of them](https://github.com/Viren070/AIOStreams/commit/df2f92c233488438fbe77d4dac4875a8c47a28c3)
-- [feat(web): bigger icons in the bottom bar without names](https://github.com/Viren070/AIOStreams/commit/95d151a322add2f4392795832ed309209a15ccad)
-
-[Compare c358754...0b56aa1](https://github.com/Viren070/AIOStreams/compare/c358754...0b56aa1)
 
 ---
 
