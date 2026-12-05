@@ -15,17 +15,17 @@ tests/unit/
     ├── test_release_guards.py      Preconditions, failed commands and recovery
     ├── test_release_assets.py      Upload prerequisites and build ordering
     ├── conftest.py                 Temporary projects and command setup
-    └── fixtures/release_command.py Fake Git, uv, GitHub and Make boundaries
+    └── fixtures/release_command.py Fake Git, uv, GitHub and just boundaries
 ```
 
 ## Run checks
 
-1. Prepare the locked development tools with `make install-dev`.
-2. Run `make test-all` for every existing software test, using four pytest workers by default.
-3. Run `make pre-commit` for static hooks and strict docs, or `make check` for hooks and software tests.
-4. Use `make docs-build` independently when checking documentation.
-5. Run `make build-package` separately when artifact inputs change; synthetic test artifacts do not
+1. Prepare the locked development tools with `just install-dev`.
+2. Run `just test-all` for every existing software test, using four pytest workers by default.
+3. Run `just pre-commit` for static hooks and strict docs, or `just check` for hooks and software tests.
+4. Use `just docs-build` independently when checking documentation.
+5. Run `just build-package` separately when artifact inputs change; synthetic test artifacts do not
    prove a real wheel installs or runs.
 
-`make test-unit ARGS="-k release"` selects a focused diagnostic run. `make test-all` rejects filters.
+`just test-unit -k release` selects a focused diagnostic run. `just test-all` rejects filters.
 Release tests execute isolated command substitutes; they never publish or mutate this checkout.

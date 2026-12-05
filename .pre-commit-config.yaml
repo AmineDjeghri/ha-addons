@@ -77,7 +77,7 @@ repos:
     hooks:
       - id: mkdocs-build
         name: properdocs build --strict
-        entry: make -C addons/personal-app docs-build
+        entry: just --justfile addons/personal-app/justfile docs-build
         language: system
         files: ^addons/personal-app/(docs/|backend/src/|frontend/src/|tests/README\.md$|scripts/gen_.*\.py$|properdocs\.yml$|[^/]+\.md$)
         pass_filenames: false

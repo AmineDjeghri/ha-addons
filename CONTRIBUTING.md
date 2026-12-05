@@ -14,13 +14,13 @@ By participating, you are expected to uphold this code. Please report unacceptab
 
 ## 2. Add-ons overview
 
-| Add-on | Type | Own tooling & docs |
-|--------|------|--------------------|
-| [`addons/personal-app`](addons/personal-app/) | Python (FastAPI + NiceGUI) | Yes — own `Makefile`, `pyproject.toml`, `uv.lock`, `properdocs.yml`, `AGENTS.md`, `CONTRIBUTING.md` |
-| Other addons (ex: addons/beets/) | Shell / container wrapper | No — see repo-wide guidelines below |
+| Add-on                                        | Type                       | Own tooling & docs                                                                                  |
+|-----------------------------------------------|----------------------------|-----------------------------------------------------------------------------------------------------|
+| [`addons/personal-app`](addons/personal-app/) | Python (FastAPI + NiceGUI) | Yes — own `justfile`, `pyproject.toml`, `uv.lock`, `properdocs.yml`, `AGENTS.md`, `CONTRIBUTING.md` |
+| Other addons (ex: addons/beets/)              | Shell / container wrapper  | No — see repo-wide guidelines below                                                                 |
 
 > **For `personal-app`, follow its own [`CONTRIBUTING.md`](addons/personal-app/CONTRIBUTING.md).**
-> It documents the Makefile commands, `uv` workflow, and pre-commit hooks for that add-on. Its documentation
+> It documents the `just` recipes, `uv` workflow, and pre-commit hooks for that add-on. Its documentation
 > site is published to the `gh-pages` branch by its release workflow.
 
 ## 3. Best practices (repo-wide, for the shell-based add-ons) 💡
@@ -47,7 +47,7 @@ By participating, you are expected to uphold this code. Please report unacceptab
 
 - Fork the repository and clone your fork.
 - If you're working on `personal-app`, follow its own contributing guide
-  (Makefile + `uv` workflow).
+  (`justfile` + `uv` workflow).
 - For the other add-ons, make your changes under `addons/<name>/` and ensure the
   YAML/config is valid.
 - CI runs only for `personal-app`, `mediaflow-proxy-light` and `aiostreams` (see the workflows under
@@ -62,7 +62,7 @@ By participating, you are expected to uphold this code. Please report unacceptab
 1. Create a branch from **`main`** and respect the naming convention: `feature/your-feature-name`
    or `fix/your-bug-name`.
 2. Before committing your code:
-    - Run the add-on's own quality checks (for `personal-app`: `make check` from `addons/personal-app/`; for the others: `pre-commit run --files <your files>`).
+    - Run the add-on's own quality checks (for `personal-app`: `just check` from `addons/personal-app/`; for the others: `pre-commit run --files <your files>`).
     - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) — see the
       [Commit Convention](#commit-convention) section below.
 3. Open a pull request targeting **`main`**. Keep the PR description concise (1–2 lines): what changed and why.
