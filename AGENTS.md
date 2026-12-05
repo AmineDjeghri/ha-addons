@@ -23,7 +23,7 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
   a phantom participant. Repo-local `.git/config` has carried the wrong email before; check it.
 - **Run pre-commit** on changed files before every commit (`pre-commit run --files …`).
   Auto-fixers may modify files and abort the commit — `git add` and recommit; that is normal.
-- **`personal-app` is special**: it owns its tooling (Makefile, pyproject, properdocs, its own
+- **`personal-app` is special**: it owns its tooling (justfile, pyproject, properdocs, its own
   `AGENTS.md` and CONTRIBUTING) and its own release pipeline, aligned with the python-package-template
   and generative-ai-project-template. Read `addons/personal-app/AGENTS.md` before touching it.
 - **Renovate** (`.github/renovate.json5`) extends the shared preset in the `renovate-config` repo.

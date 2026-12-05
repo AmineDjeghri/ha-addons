@@ -36,23 +36,23 @@ The project uses `uv` as a package manager and is configured as a workspace, so 
 ### 2.1. Local Prerequisites
 
 - Ubuntu 22.04 or macOS
-- UV & python (`make install-uv`, then `make install-dev`)
+- UV & python (`just install-uv`, then `just install-dev`)
 - Create a ``.env`` file *(take a look at the ``.env.example`` file)*
 
 ### 2.2 ⚙️ Steps for Installation
 
-This project uses a `Makefile` to simplify the installation and execution process.
+This project uses a [`justfile`](https://just.systems/man/en/installation.html) (install `just` first) to simplify the installation and execution process.
 
 #### Running the Application
 
 Once installed (either locally or via Docker), you can run the services.
 
 - **Run Everything:**
-  `make run` starts the backend and the frontend together.
+  `just run` starts the backend and the frontend together.
 
 - **Run Services Individually:**
-    - **Run Backend:** `make run-backend`
-    - **Run Frontend:** `make run-frontend`
+    - **Run Backend:** `just run-backend`
+    - **Run Frontend:** `just run-frontend`
 
 You can then access:
 

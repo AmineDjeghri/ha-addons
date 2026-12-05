@@ -41,24 +41,25 @@ def write_artifacts():
 
 @pytest.fixture
 def run_release_recipe(tmp_path, write_project):
+    just = shutil.which("just")
+    if just is None:
+        pytest.skip("just is not installed")
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     shutil.copyfile(ROOT / "scripts/release_artifacts.py", scripts / "release_artifacts.py")
     write_project(tmp_path)
     binary = tmp_path / "bin"
     binary.mkdir()
-    for name in ("git", "uv", "gh", "make"):
+    for name in ("git", "uv", "gh", "just"):
         executable = binary / name
         executable.write_text(
             f"#!{sys.executable}\n"
             + (Path(__file__).parent / "fixtures/release_command.py").read_text()
         )
         executable.chmod(0o755)
-    source = (ROOT / "makefiles/release.mk").read_text()
-    for name in ("release-version", "release-assets", "release"):
-        source = source.replace(f"\n{name}:", f"\nfixture-{name}:")
-    makefile = tmp_path / "fixture.mk"
-    makefile.write_text(source)
+    # The recipes under test come from the real justfile; the `just` and `uv` they call from
+    # inside a recipe are the fakes on PATH, while the runner below is the real `just`.
+    shutil.copyfile(ROOT / "justfile", tmp_path / "justfile")
 
     def run(target="release-version", **configuration):
         calls = tmp_path / "calls.jsonl"
@@ -78,15 +79,13 @@ def run_release_recipe(tmp_path, write_project):
         }
         result = subprocess.run(
             [
-                "/usr/bin/make",
-                "--no-print-directory",
-                "-j4",
-                "-f",
-                str(makefile),
-                f"fixture-{target}",
-                f"UV={binary / 'uv'}",
-                f"MAKE={binary / 'make'}",
-                "PACKAGE_PROJECTS=.",
+                just,
+                "--justfile",
+                str(tmp_path / "justfile"),
+                "--set",
+                "PACKAGE_PROJECTS",
+                ".",
+                target,
             ],
             cwd=tmp_path,
             env=env,

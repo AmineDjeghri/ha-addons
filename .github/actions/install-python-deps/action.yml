@@ -1,17 +1,21 @@
 name: Install Python Dependencies
-description: Provision cached uv and install the requested Make dependency profile
+description: Provision cached uv and install the requested just dependency profile
 
 inputs:
   profile:
     description: Dependency profile (dev, tools or release)
     default: dev
   working-directory:
-    description: Directory holding the Makefile and pyproject.toml
+    description: Directory holding the justfile and pyproject.toml
     default: addons/personal-app
 
 runs:
   using: 'composite'
   steps:
+    - name: Install just
+      uses: extractions/setup-just@f8a3cce218d9f83db3a2ecd90e41ac3de6cdfd9b # v3.1.0
+      with:
+        just-version: '1.59.0'
     - name: Set up cached uv
       uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       with:
@@ -32,6 +36,6 @@ runs:
         INSTALL_PROFILE: ${{ inputs.profile }}
       run: |
         case "$INSTALL_PROFILE" in
-          dev|tools|release) make "install-$INSTALL_PROFILE" UV_SYNC_FLAGS=--locked ;;
+          dev|tools|release) UV_SYNC_FLAGS=--locked just "install-$INSTALL_PROFILE" ;;
           *) echo "Unknown dependency profile: $INSTALL_PROFILE" >&2; exit 1 ;;
         esac

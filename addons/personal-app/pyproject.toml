@@ -77,13 +77,13 @@ version_variables = [
 ]
 tag_format = "personal-app-v{version}"
 version_pattern = "personal-app-v(?P<version>\\d+\\.\\d+\\.\\d+(?:[-.]\\w+)?)"  # matches personal-app-v1.0.0, personal-app-v1.0.0-rc.1, etc.
-upload_to_vcs_release = false  # semantic-release creates the tag; `make release-assets` attaches the wheels and sdists
-# `make release-version` sets GIT_COMMIT_AUTHOR to your git identity; CI falls back to the bot.
+upload_to_vcs_release = false  # semantic-release creates the tag; `just release-assets` attaches the wheels and sdists
+# `just release-version` sets GIT_COMMIT_AUTHOR to your git identity; CI falls back to the bot.
 commit_author = { env = "GIT_COMMIT_AUTHOR", default = "github-actions[bot] <github-actions[bot]@users.noreply.github.com>" }
 commit_message = "chore(release): personal-app-v{version} [skip ci]"
 
 build_command = """
-uv lock && git add uv.lock && make build-package
+uv lock && git add uv.lock && just build-package
 """
 
 [tool.semantic_release.branches.main]
