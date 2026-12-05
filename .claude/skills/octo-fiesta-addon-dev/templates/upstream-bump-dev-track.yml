@@ -1,8 +1,7 @@
 # upstream-bump.yml — retargeted to track upstream :dev tag (octo-fiesta)
 #
 # The `bump-octo-fiesta` job follows the upstream dev-branch HEAD SHA
-# (`dev-<sha7>` version) and regenerates CHANGELOG.md per bump; the
-# `bump-hermes-webui` job is unchanged from the original release-tag scheme.
+# (`dev-<sha7>` version) and regenerates CHANGELOG.md per bump.
 #
 # Copy into `.github/workflows/upstream-bump.yml` when retargeting an image-based
 # add-on from release tags to a floating `:dev` tag. See this skill's SKILL.md and
@@ -88,56 +87,3 @@ jobs:
           git add -A
           git commit -m "Bump octo-fiesta ${OLD} → ${NEW}"
           git push
-
-  bump-hermes-webui:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Get latest upstream release
-        id: upstream
-        run: |
-          # GitHub releases use v-prefixed tags; GHCR images are published without the v prefix
-          TAG=$(curl -sL \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/nesquena/hermes-webui/releases/latest \
-            | jq -r '.tag_name // empty')
-          LATEST="${TAG#v}"   # strip leading v for GHCR compatibility
-          echo "latest=$LATEST" >> $GITHUB_OUTPUT
-          echo "Latest upstream (no-v): $LATEST"
-
-      - name: Get current pinned version
-        id: current
-        run: |
-          CURRENT=$(grep -oP 'hermes-webui:\K[^"]+' addons/hermes-webui/build.json | head -1)
-          echo "current=$CURRENT" >> $GITHUB_OUTPUT
-          echo "Current pinned: $CURRENT"
-
-      - name: Bump versions
-        if: steps.upstream.outputs.latest != '' && steps.upstream.outputs.latest != steps.current.outputs.current
-        run: |
-          NEW=${{ steps.upstream.outputs.latest }}
-          OLD=${{ steps.current.outputs.current }}
-          echo "Bumping $OLD → $NEW"
-
-          # Update build.json (all architectures) — tags on GHCR have no v prefix
-          sed -i "s|hermes-webui:${OLD}|hermes-webui:${NEW}|g" addons/hermes-webui/build.json
-
-          # Update config.yaml version
-          sed -i "s|version: \"${OLD}\"|version: \"${NEW}\"|g" addons/hermes-webui/config.yaml
-
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Bump hermes-webui ${OLD} → ${NEW}"
-          git push
-
-# Notes:
-# - Initialize `config.yaml version` to the CURRENT upstream dev SHA7 (not a placeholder) when
-#   first adopting this workflow, so the first scheduled run is a no-op rather than an immediate bump.
-# - Pre-seed `CHANGELOG.md` with the commit list between the old release tag and the initial dev SHA
-#   so the first update already shows "what's new".
-# - The `format('dev-{0}', ...)` in the `if:` is GitHub Actions expression syntax — it builds the
-#   expected new version string there to compare against the current one.
