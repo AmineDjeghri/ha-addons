@@ -17,7 +17,7 @@ By participating, you are expected to uphold this code. Please report unacceptab
 | Add-on | Type | Own tooling & docs |
 |--------|------|--------------------|
 | [`addons/personal-app`](addons/personal-app/) | Python (FastAPI + NiceGUI) | Yes — own `Makefile`, `pyproject.toml`, `uv.lock`, `properdocs.yml`, `AGENTS.md`, `CONTRIBUTING.md` |
-| Other addons (ex: addons/hermes-webui/) | Shell / container wrapper | No — see repo-wide guidelines below |
+| Other addons (ex: addons/beets/) | Shell / container wrapper | No — see repo-wide guidelines below |
 
 > **For `personal-app`, follow its own [`CONTRIBUTING.md`](addons/personal-app/CONTRIBUTING.md).**
 > It documents the Makefile commands, `uv` workflow, and pre-commit hooks for that add-on. Its documentation
@@ -83,7 +83,7 @@ feat: add new option to personal-app
 
 | Emoji | Type       | Aliases                  | Release      | Example                                       |
 |-------|------------|--------------------------|--------------|-----------------------------------------------|
-| 🐛    | `fix`      | `bugfix`, `hotfix`       | 🟢 **patch** | `🐛 fix(hermes-webui): fix container restart` |
+| 🐛    | `fix`      | `bugfix`, `hotfix`       | 🟢 **patch** | `🐛 fix(octo-fiesta): fix container restart` |
 | ⚡️    | `perf`     | —                        | 🟢 **patch** | `⚡️ perf: reduce image size`                 |
 | ✨     | `feat`     | `feature`                | 🟡 **minor** | `✨ feat(personal-app): add new option`       |
 | 💥    | `feat!`    | `BREAKING CHANGE` footer | 🔴 **major** | `💥 feat!: drop old config schema`            |
@@ -98,10 +98,10 @@ feat: add new option to personal-app
 
 Use a scope to narrow the context, e.g. the add-on name:
 ```
-feat(hermes-webui): ...
+feat(octo-fiesta): ...
 fix(personal-app): ...
 ```
-Common scopes: add-on names (`hermes-webui`, `personal-app`, `octo-fiesta`), `ci`, `deps`, `repo`.
+Common scopes: add-on names (`beets`, `personal-app`, `octo-fiesta`), `ci`, `deps`, `repo`.
 
 ### Breaking Changes
 
@@ -123,7 +123,7 @@ BREAKING CHANGE: /options no longer supports the old key
 
 ```
 ✨ feat(personal-app): add new configuration option
-🐛 fix(hermes-webui): handle missing venv on restart
+🐛 fix(beets): handle missing library on restart
 ⚡️ perf: reduce add-on image size
 💥 feat!: redesign config schema
 
