@@ -10,7 +10,7 @@ file natively.
 
 A **multi-add-on** Home Assistant repository. Each add-on is fully self-contained under
 `addons/<slug>/` (`config.yaml`, `Dockerfile`, `build.json` when image-based, `run.sh`,
-`README.md`). Current add-ons: `aiostreams`, `beets`, `mediaflow-proxy-light`, `octo-fiesta`,
+`README.md`). Current add-ons: `aiostreams`, `mediaflow-proxy-light`, `octo-fiesta`,
 `personal-app`.
 
 ## Conventions (all add-ons except where personal-app says otherwise)
@@ -37,7 +37,7 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 
 - CI (`ci.yml` / `quality-and-tests.yml`) triggers **only on PRs touching
   `addons/personal-app/**`** (or the workflows, the shared action and `.pre-commit-config.yaml`) — no push trigger (pushes to feature branches used to double
-  every check; PRs are the only gate now). PRs touching any other add-on (beets, octo-fiesta,
+  every check; PRs are the only gate now). PRs touching any other add-on (octo-fiesta,
   workflows) run **zero automated checks**. Manual verification is the only gate:
   pre-commit hooks locally, `bash -n` on shell, YAML validity, careful diff review. Never tell
   the user "CI will verify this" for a non-personal-app PR.
@@ -62,11 +62,6 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
   upstream **`dev` branch commit SHA** (`dev-<sha7>`), so every upstream push surfaces as an HA
   update. `upstream-bump.yml` owns `config.yaml` only — never hand-edit either file, and never
   "sync" `build.json` back to a release tag (that silently reverts the channel).
-- **PyPI-tracked** (beets): `config.yaml version:` mirrors the upstream package version and
-  `upstream-bump.yml` bumps it. Add-on-code fixes are delivered by **manual reinstall** —
-  never add a patch suffix to the version (user's explicit rule; a suffix makes HA offer an
-  update the bump job would then fight). Preserve the add-on's `/data` with `docker cp`
-  around uninstall/reinstall.
 - **Nightly-tracked image** (aiostreams): `build.json` pins the upstream `:nightly` image
   permanently and `config.yaml version:` is derived from the upstream **main commit SHA**
   (`nightly-<sha7>`), so every upstream commit surfaces as an HA update. `upstream-bump.yml`
@@ -78,7 +73,7 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
   `ARG MEDIAFLOW_VERSION` (the binary is downloaded from the release assets at build time —
   the upstream image is distroless and unusable as an addon base). `upstream-bump.yml`
   (nightly) owns both files. Add-on-code fixes ship via **manual reinstall** — never
-  suffix-patch the version (same rule as PyPI-tracked).
+  suffix-patch the version (a suffix makes HA offer an update the bump job would then fight).
 
 ## Persistence & containers
 
@@ -112,7 +107,7 @@ skill from an agent-created one at a glance. Currently:
 - `home-assistant-addon-dev` — generic add-on packaging: mount taxonomy, versioning-tracking
   patterns, CI build-gate shape, exposure-review method. Links to `AGENTS.md` for the rules
   (versioning-by-type, CI scope) rather than restating them.
-- `beets-addon-dev`, `aiostreams-addon-dev`, `octo-fiesta-addon-dev` —
+- `aiostreams-addon-dev`, `octo-fiesta-addon-dev` —
   one skill per add-on that has genuinely add-on-specific depth (domain logic, upstream quirks,
   architecture). Keep new deep-dive content in the relevant add-on's own skill, not in
   `home-assistant-addon-dev` — it stays generic on purpose so it doesn't grow unbounded as add-ons

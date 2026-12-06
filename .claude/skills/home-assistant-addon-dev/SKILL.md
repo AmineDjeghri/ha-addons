@@ -20,7 +20,7 @@ whenever the two could drift.
   `references/addon-capability-hygiene.md`).
 - Setting up or debugging a per-add-on CI build/smoke gate (see `references/addon-ci-build-gate.md`).
 - Reviewing an add-on before exposing it to the internet (see `references/exposure-review-checklist.md`).
-- Working on a specific add-on with its own deep-dive skill: `beets-addon-dev`, `aiostreams-addon-dev`,
+- Working on a specific add-on with its own deep-dive skill: `aiostreams-addon-dev`,
   `octo-fiesta-addon-dev`. `mediaflow-proxy-light` and `personal-app`
   deliberately have none — mediaflow's add-on-specific detail (its option surface and which paths
   answer without credentials) lives in its own README, and `personal-app` owns its own tooling and

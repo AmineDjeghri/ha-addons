@@ -17,7 +17,7 @@ By participating, you are expected to uphold this code. Please report unacceptab
 | Add-on                                        | Type                       | Own tooling & docs                                                                                  |
 |-----------------------------------------------|----------------------------|-----------------------------------------------------------------------------------------------------|
 | [`addons/personal-app`](addons/personal-app/) | Python (FastAPI + NiceGUI) | Yes — own `justfile`, `pyproject.toml`, `uv.lock`, `properdocs.yml`, `AGENTS.md`, `CONTRIBUTING.md` |
-| Other addons (ex: addons/beets/)              | Shell / container wrapper  | No — see repo-wide guidelines below                                                                 |
+| Other addons (ex: addons/octo-fiesta/)         | Shell / container wrapper  | No — see repo-wide guidelines below                                                                 |
 
 > **For `personal-app`, follow its own [`CONTRIBUTING.md`](addons/personal-app/CONTRIBUTING.md).**
 > It documents the `just` recipes, `uv` workflow, and pre-commit hooks for that add-on. Its documentation
@@ -101,7 +101,7 @@ Use a scope to narrow the context, e.g. the add-on name:
 feat(octo-fiesta): ...
 fix(personal-app): ...
 ```
-Common scopes: add-on names (`beets`, `personal-app`, `octo-fiesta`), `ci`, `deps`, `repo`.
+Common scopes: add-on names (`personal-app`, `octo-fiesta`), `ci`, `deps`, `repo`.
 
 ### Breaking Changes
 
@@ -123,7 +123,7 @@ BREAKING CHANGE: /options no longer supports the old key
 
 ```
 ✨ feat(personal-app): add new configuration option
-🐛 fix(beets): handle missing library on restart
+🐛 fix(octo-fiesta): handle missing library on restart
 ⚡️ perf: reduce add-on image size
 💥 feat!: redesign config schema
 
