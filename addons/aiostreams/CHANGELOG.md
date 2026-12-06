@@ -2,6 +2,14 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-8582a32 — 2026-12-06
+
+- [build: update aiostreams-engine to v1.2.5](https://github.com/Viren070/AIOStreams/commit/8582a326dade7c82e74a5843c7043d5125aa0b6a)
+
+[Compare 7a4f0e4...8582a32](https://github.com/Viren070/AIOStreams/compare/7a4f0e4...8582a32)
+
+---
+
 ## nightly-7a4f0e4 — 2026-12-05
 
 - [feat(presets): add Cauldron (#2013)](https://github.com/Viren070/AIOStreams/commit/21f8730d5424c94358e7f883d15a8fe064aa8af7)
@@ -208,33 +216,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [docs: add the mini player hooks](https://github.com/Viren070/AIOStreams/commit/49cc6fa39af54a5bdb244d897cdf6008a7ebb594)
 
 [Compare 259e769...49cc6fa](https://github.com/Viren070/AIOStreams/compare/259e769...49cc6fa)
-
----
-
-## nightly-259e769 — 2026-11-03
-
-- [chore: update header presets (#1487)](https://github.com/Viren070/AIOStreams/commit/b921d2634bfe27271eaca3374fd784939ff3b935)
-- [chore(l10n): update Polish translation](https://github.com/Viren070/AIOStreams/commit/e460fb18994173761a153da39c2c5736063abe52)
-- [chore(l10n): update Spanish translation](https://github.com/Viren070/AIOStreams/commit/3cdb5de3aa06731890dac9d96b873fb7ebb00ef3)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/38a753e4ef4fe5e676919835e11ae9ee14ca9aa9)
-- [chore(l10n): update Malay translation](https://github.com/Viren070/AIOStreams/commit/56f25befff62dc749409c6c69c91c859e2bdfc91)
-- [chore(l10n): update Spanish translation](https://github.com/Viren070/AIOStreams/commit/1913f1e1cb69a2a16fdcc5b6ceea055d3b828cbe)
-- [chore(l10n): update Turkish translation](https://github.com/Viren070/AIOStreams/commit/d02085b7aa38922785355b527d05e4dbc964c9d5)
-- [chore(l10n): update Malay translation](https://github.com/Viren070/AIOStreams/commit/31e2c677dacb760a41d3deb971ed27cc0194d034)
-- [chore(l10n): update translation files](https://github.com/Viren070/AIOStreams/commit/06e980234367b58bf31c06b8bf81eb9f19926932)
-- [chore(l10n): update Polish translation](https://github.com/Viren070/AIOStreams/commit/52632c59fb9e8d7932d14aa514b7c670494fb98d)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/3acfdfd19a7f5d4eb06d25fe856bb6633adbaf4a)
-- [chore(l10n): add Swedish translation](https://github.com/Viren070/AIOStreams/commit/5d930babb0a4aa7405b9861fa6f0af4c74e4fc45)
-- [chore(l10n): add Swedish translation](https://github.com/Viren070/AIOStreams/commit/707a8166b354e59746009cb58e4b9613bec26558)
-- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/f9891ea4922991f94ef18cbfa62c881363a6a241)
-- [chore(l10n): update Spanish translation](https://github.com/Viren070/AIOStreams/commit/aa0183505e6f058238c5a2ab589ddf702d6022d2)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/d93bfcfa3d15fc20e1050762203ff511ac7edcb9)
-- [chore(l10n): update Swedish translation](https://github.com/Viren070/AIOStreams/commit/ade6d691c747f6327cc005338f935823525e056c)
-- [chore(l10n): update Swedish translation](https://github.com/Viren070/AIOStreams/commit/c0d4458fec64386518ecff9755eb038266908a57)
-- [Merge pull request #1693 from Viren070/weblate-aiostreams-web-app](https://github.com/Viren070/AIOStreams/commit/387c4dcd4c548b12df5de33d373c45b89bbe31f4)
-- [fix(android): leave the passthrough formats to ExoPlayer's own output check](https://github.com/Viren070/AIOStreams/commit/a4952505d6431d0311ccb951964360f3a1665c1a)
-
-[Compare 0b56aa1...259e769](https://github.com/Viren070/AIOStreams/compare/0b56aa1...259e769)
 
 ---
 
