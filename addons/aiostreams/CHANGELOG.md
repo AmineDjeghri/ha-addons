@@ -2,6 +2,29 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-d5beceb — 2026-12-07
+
+- [build: update aiostreams-engine to v1.2.6](https://github.com/Viren070/AIOStreams/commit/e4b3a3b670b388ad68a05860120dfa78cde5d0a9)
+- [fix(usenet): check a link's post before grabbing its nzb again](https://github.com/Viren070/AIOStreams/commit/9098dc9c9c0e085746606f038052e9a7c9422238)
+- [build(ui): prepare the package for npm](https://github.com/Viren070/AIOStreams/commit/d0c977fea8774279f3e52dd612fcd6f2ea52eec2)
+- [docs: capitalise AIOStreams in generated env var labels](https://github.com/Viren070/AIOStreams/commit/ab10585b98b93dcd51515aacaf64d5423933f020)
+- [feat(community): add settings for the community site](https://github.com/Viren070/AIOStreams/commit/33a671b70e5c0d75f0ff1658b2b4db28dd922117)
+- [feat(community): load the community trust list into the allowlist](https://github.com/Viren070/AIOStreams/commit/76f3a060bf3639aa2012a0b076802e5048eeaa0a)
+- [feat(web): add CSS from the community site or an address](https://github.com/Viren070/AIOStreams/commit/1f3f7aee0be568e59565c84cb7278158f4211727)
+- [feat(frontend): browse templates and formatters on the community site](https://github.com/Viren070/AIOStreams/commit/f315e47ab805676d4b3ca280d95e852384a39020)
+- [feat(frontend): add community lists to regex and expression slots](https://github.com/Viren070/AIOStreams/commit/829290c35a5cf69987e82956330fdf1f46d7e093)
+- [docs: read the public instances from the community site](https://github.com/Viren070/AIOStreams/commit/23363884eea2748a266fb77e4475cccb8ae21134)
+- [refactor(community): remove instance-local sharing](https://github.com/Viren070/AIOStreams/commit/49158cf2fa6ea46833c80a2c3c4ceac0647862c1)
+- [feat(media-info): check the lookup address's key filter before asking it](https://github.com/Viren070/AIOStreams/commit/68008f7102c4967ccea1802ce38e4f013123d47c)
+- [feat(media-info): add a community site target for probes](https://github.com/Viren070/AIOStreams/commit/3dfad21866ed271a91e5befcb7a8bb141e33b765)
+- [feat(web): link quick filter packs and add packs from the community site](https://github.com/Viren070/AIOStreams/commit/4ce38e8eb11fca8f0279c1a4ded8a12045978386)
+- [feat(web): add Drop show to the menu of next up's episodes](https://github.com/Viren070/AIOStreams/commit/370feb9f840c1899c2f2bdeee8b4b963a00b4ffb)
+- [feat(web): merge continue watching and next up by default](https://github.com/Viren070/AIOStreams/commit/d5becebe9d7f299404f69c99243f4a8c70d422c2)
+
+[Compare 8582a32...d5beceb](https://github.com/Viren070/AIOStreams/compare/8582a32...d5beceb)
+
+---
+
 ## nightly-8582a32 — 2026-12-06
 
 - [build: update aiostreams-engine to v1.2.5](https://github.com/Viren070/AIOStreams/commit/8582a326dade7c82e74a5843c7043d5125aa0b6a)
@@ -201,21 +224,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [chore(l10n): update Malay translation](https://github.com/Viren070/AIOStreams/commit/bd80d1682be8f86bdc37397b3dc2968ed30e7856)
 
 [Compare 49cc6fa...46f8593](https://github.com/Viren070/AIOStreams/compare/49cc6fa...46f8593)
-
----
-
-## nightly-49cc6fa — 2026-11-04
-
-- [fix(android): pick the audio output again for a speed change only around passthrough](https://github.com/Viren070/AIOStreams/commit/dfaf8fa9306541327867eb82aeb36813943331fd)
-- [fix(android): tell runs with the same pid apart in the doing note](https://github.com/Viren070/AIOStreams/commit/852805f9fb61124af919e30f370c1d8af70b3dfd)
-- [feat(web): put the window buttons in the player's top bar](https://github.com/Viren070/AIOStreams/commit/790f107bee188eefcc7a394b19e0f70ecdf5d512)
-- [docs: add the player's window buttons hooks](https://github.com/Viren070/AIOStreams/commit/27a3a4b5896e28681307332c78f71f59aceba3c7)
-- [feat(web): add a mini player that plays on over the pages](https://github.com/Viren070/AIOStreams/commit/087fc4883f108ae12286daa1a7c90ad5aba9de56)
-- [feat(android): show the video small through a hole in the page for the mini player](https://github.com/Viren070/AIOStreams/commit/56bb1ec03a6787b7f9ca69f020bc657a6d495042)
-- [feat(desktop): lift the video over the page for the mini player](https://github.com/Viren070/AIOStreams/commit/e4faf227ea19674405a360011b9957eccaf44d78)
-- [docs: add the mini player hooks](https://github.com/Viren070/AIOStreams/commit/49cc6fa39af54a5bdb244d897cdf6008a7ebb594)
-
-[Compare 259e769...49cc6fa](https://github.com/Viren070/AIOStreams/compare/259e769...49cc6fa)
 
 ---
 
