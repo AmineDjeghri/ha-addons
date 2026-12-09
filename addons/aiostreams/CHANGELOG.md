@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-4153aec — 2026-12-09
+
+- [feat(media-info): replace instance serving with community site lookups](https://github.com/Viren070/AIOStreams/commit/20e65a968f7b3124060c8082f343f9eb5b28e30b)
+- [feat(media-info): send probes to the community site without storing them](https://github.com/Viren070/AIOStreams/commit/714cf916685732b1fabd711cd4d8f324662d5795)
+- [fix(media-info): count a release's files across sources and match movies by size](https://github.com/Viren070/AIOStreams/commit/fef553944023542f08ac0dc18f4774543e7cf19d)
+- [perf(media-info): check the community filter without BigInt](https://github.com/Viren070/AIOStreams/commit/7d12bbf2349ebd57f0fdccd3fe54aa6d9215fa10)
+- [feat(media-info): exchange packed releases with the community site](https://github.com/Viren070/AIOStreams/commit/98985a735024b3aa1729b091fd212505f0673286)
+- [fix(usenet): add the release from the resolve's NZB when the engine lacks it](https://github.com/Viren070/AIOStreams/commit/6f4c97a9c89f3ce4673ef596e33860ee5368da65)
+- [fix(builtins): key Prowlarr's usenet results by indexer and guid](https://github.com/Viren070/AIOStreams/commit/9914fb22560b3b69fc8674cbd922c99a7c22e7dc)
+- [fix(builtins/prowlarr): give usenet results a release key](https://github.com/Viren070/AIOStreams/commit/b940b729de687945e568ef3606a1b02b131a7f6c)
+- [fix(media-info): give Prowlarr download links no nu1 key](https://github.com/Viren070/AIOStreams/commit/9342a5fe83cc3f003abcc366a8188b5a1acaf414)
+- [docs: update](https://github.com/Viren070/AIOStreams/commit/cf4317f04894a5a0582fda863bacdce471f5ce00)
+- [chore(l10n): update Greek translation](https://github.com/Viren070/AIOStreams/commit/4c80a858459f07aa93d0f381953046ad74f44747)
+- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/a32e2cf543407d197068646e3119171e97b65991)
+- [chore(l10n): update Malay translation](https://github.com/Viren070/AIOStreams/commit/957a8e6ecba13a76227d55c1de958a0239916f81)
+- [chore(l10n): update Hebrew translation](https://github.com/Viren070/AIOStreams/commit/8c3c6110b5a9978ed90735e04dccd64d167009df)
+- [chore(l10n): update Catalan translation](https://github.com/Viren070/AIOStreams/commit/577aacb19cb56574abc68016448b2b3a61a13015)
+- [chore(l10n): update Malay translation](https://github.com/Viren070/AIOStreams/commit/eaac2db81c25aa9af72cd4ca9741d5f60d9be835)
+- [chore(l10n): update Swedish translation](https://github.com/Viren070/AIOStreams/commit/51fce0ca9a8decf92294acd5ad2cfbf50998a912)
+- [chore(l10n): update Swedish translation](https://github.com/Viren070/AIOStreams/commit/21a59a43e56f7ba2ef1044ab48d88fff5bbb6486)
+- [chore(l10n): update Swedish translation](https://github.com/Viren070/AIOStreams/commit/a327eeadcec42fec7ab5cd59dccde8cf82b57d45)
+- [chore(l10n): update Swedish translation](https://github.com/Viren070/AIOStreams/commit/7ea668f81e14648e28d85639de55bcb67fb20926)
+
+[Compare d5beceb...4153aec](https://github.com/Viren070/AIOStreams/compare/d5beceb...4153aec)
+
+---
+
 ## nightly-d5beceb — 2026-12-07
 
 - [build: update aiostreams-engine to v1.2.6](https://github.com/Viren070/AIOStreams/commit/e4b3a3b670b388ad68a05860120dfa78cde5d0a9)
@@ -197,33 +224,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [refactor(knaben): switch to v2 search api (#1737)](https://github.com/Viren070/AIOStreams/commit/c4afd6e48f39aab062a3fbc24fe0a936281b453c)
 
 [Compare 46f8593...c4afd6e](https://github.com/Viren070/AIOStreams/compare/46f8593...c4afd6e)
-
----
-
-## nightly-46f8593 — 2026-11-05
-
-- [fix(android): keep the refresh rate when no mode matches the screen's size](https://github.com/Viren070/AIOStreams/commit/674bdc213c37b79464a0e611c625726dfe41d5b1)
-- [chore(android): update the web app (#1716)](https://github.com/Viren070/AIOStreams/commit/090cf99cafd09359d77699f2b11ca0bda9472467)
-- [chore(l10n): update translation files](https://github.com/Viren070/AIOStreams/commit/15db3668673f01a74912a9e1b5f6e30b20b5209e)
-- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/73bc7599e35fa60aa32d15a5b522ee939cff7e14)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/c5ee3b0e992e294cfdca8f6fbcfe5f4e001588d8)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/9ef49fcfe80082aafad3092a268cfbdfbf0733fe)
-- [chore(l10n): update Spanish translation](https://github.com/Viren070/AIOStreams/commit/99ef922dbe123ff3ae3bf5f74e3811f4695a9cb4)
-- [chore(l10n): update French translation](https://github.com/Viren070/AIOStreams/commit/bba83765bf6d3c5da17e55d453931683795569c2)
-- [chore(l10n): update Malay translation](https://github.com/Viren070/AIOStreams/commit/7771f46d0a5f8f59bd9a4e5f11d54927acfa8c4d)
-- [chore(l10n): update German translation](https://github.com/Viren070/AIOStreams/commit/0d70fb2f56c88cdd45903c21fcffd08b50ff39d8)
-- [chore(l10n): update Polish translation](https://github.com/Viren070/AIOStreams/commit/55519ebf8d6dbb94a1548e56634019969c0b7fd2)
-- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/f6896b3f2656d41ec9191a169a73658c578090de)
-- [chore(l10n): update Spanish translation](https://github.com/Viren070/AIOStreams/commit/1961fb4aec7ceb6eebc3817963fcba31b3cd42e4)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/a7440b01ffff1236d1b2b7a16bc91d695b11cd7e)
-- [chore(l10n): update translation files](https://github.com/Viren070/AIOStreams/commit/4d34494bc0ddedb648525785f8d106eb0e49d096)
-- [chore(l10n): update German translation](https://github.com/Viren070/AIOStreams/commit/170ada0991d4c894481e0e0699e5627eacc7cb7d)
-- [chore(l10n): update Polish translation](https://github.com/Viren070/AIOStreams/commit/9670fa16ed951b37c8a8c2ee371b77b9c1ff041b)
-- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/56cb5292bbac61b8aea9495e79b7584f1bc0f80e)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/2edae07c9ae6e208b5d3e4755b84ffc9f425652b)
-- [chore(l10n): update Malay translation](https://github.com/Viren070/AIOStreams/commit/bd80d1682be8f86bdc37397b3dc2968ed30e7856)
-
-[Compare 49cc6fa...46f8593](https://github.com/Viren070/AIOStreams/compare/49cc6fa...46f8593)
 
 ---
 
