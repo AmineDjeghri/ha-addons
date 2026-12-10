@@ -2,6 +2,24 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-e1f2ec5 — 2026-12-10
+
+- [fix: keep the old file in place until its quality upgrade is written](https://github.com/V1ck3s/octo-fiesta/commit/9b576a4855c555b2f03c4d13cc5ce55d4e073267)
+- [feat: make external playlists findable in search (Deezer editorial ranking, ext- IDs, isExternal) (#377)](https://github.com/V1ck3s/octo-fiesta/commit/baed593e75eba626683b61e80a961232db236b8d)
+- [fix(subsonic): serve download of an external song like stream (#372)](https://github.com/V1ck3s/octo-fiesta/commit/9cbbf748d6b610d827fe2f18767922e8ef501236)
+- [fix: upgrade library tracks in place when storage mode is Cache](https://github.com/V1ck3s/octo-fiesta/commit/574faa3926bfa214fc0625211a34523d5863e83b)
+- [fix: ignore edition labels when merging external tracks into a local album](https://github.com/V1ck3s/octo-fiesta/commit/3b38ed589b133060bfca1adea0b9fbc12f2c21a9)
+- [fix: forward the star of an external song once it is in the library](https://github.com/V1ck3s/octo-fiesta/commit/144bd6e6e3fb3bd62a5adf6c08725430be12e643)
+- [fix: compare SquidWTF Tidal quality upgrades with stored labels](https://github.com/V1ck3s/octo-fiesta/commit/d8e8b2c433153d5d34db044210995982a55f12bd)
+- [docs: pass Qobuz app credentials through compose and warn about localhost](https://github.com/V1ck3s/octo-fiesta/commit/ed9da61bab7a515d01344c739c077bb0c33f95f6)
+- [docs: add Rufin to compatible clients](https://github.com/V1ck3s/octo-fiesta/commit/d983f048e3bfcd05bc27959a5e180c394bb555e3)
+- [fix: list an album once when the provider has the same release as the library](https://github.com/V1ck3s/octo-fiesta/commit/ddee895d305fbc5efb653dab614b7e50714c2358)
+- [feat: choose whether starring external items also adds them to favorites](https://github.com/V1ck3s/octo-fiesta/commit/e1f2ec5ede48f49035c8b5dab558534d7126b84e)
+
+[Compare fe01a58...e1f2ec5](https://github.com/V1ck3s/octo-fiesta/compare/fe01a58...e1f2ec5)
+
+---
+
 ## dev-fe01a58 — 2026-11-24
 
 - [fix: write downloads under a hidden name until they are tagged](https://github.com/V1ck3s/octo-fiesta/commit/291d0553913095e08d857104eea6880c9ef5a8d6)
@@ -83,14 +101,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [fix(deezer): survive API quota errors during downloads](https://github.com/V1ck3s/octo-fiesta/commit/b2ee721792fe1519ad3acd53c02cd3e537928669)
 
 [Compare e15c0c7...b2ee721](https://github.com/V1ck3s/octo-fiesta/compare/e15c0c7...b2ee721)
-
----
-
-## dev-e15c0c7 — 2026-10-16
-
-- [feat: allow a per-provider download path override](https://github.com/V1ck3s/octo-fiesta/commit/e15c0c72acb2168d1ec98ec90b7e6b31d50f6f14)
-
-[Compare 6841a2e...e15c0c7](https://github.com/V1ck3s/octo-fiesta/compare/6841a2e...e15c0c7)
 
 ---
 
