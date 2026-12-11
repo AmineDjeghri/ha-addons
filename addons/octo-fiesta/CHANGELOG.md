@@ -2,6 +2,25 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-24f2a9b — 2026-12-11
+
+- [fix: tag every artist of a downloaded track](https://github.com/V1ck3s/octo-fiesta/commit/27f85801cab6c975a04ba009297bbdfe14a2dbe5)
+- [feat: pass the client address on to the Subsonic server](https://github.com/V1ck3s/octo-fiesta/commit/48d6dd91501457b20bf45cc325aca277cf9fab63)
+- [feat: option to keep the streaming provider for admins](https://github.com/V1ck3s/octo-fiesta/commit/9210b3dded62b823c82c5de0a210068ad60124c5)
+- [feat: option to download every album in full](https://github.com/V1ck3s/octo-fiesta/commit/3cfdd94418a6dc36e193b1279f1b87282ce687fd)
+- [feat: find a playlist by pasting its link in search](https://github.com/V1ck3s/octo-fiesta/commit/929c23abe72fec8f916162bb45db8547c2aaf82f)
+- [feat: keep provider metadata in memory for a while](https://github.com/V1ck3s/octo-fiesta/commit/5aac3290c7d47bb9eb30268c7ead8c7b7427bc4c)
+- [fix: open a playlist curator without an error and show the real source](https://github.com/V1ck3s/octo-fiesta/commit/af93b27e424d3efc217a49d49792b6172f90834c)
+- [fix: write the ISRC of tracks from a Deezer album](https://github.com/V1ck3s/octo-fiesta/commit/5ba98c7dc1097f625ca8acc7bd5fff6ef493c7a0)
+- [feat: option to tag downloads with their MusicBrainz ids](https://github.com/V1ck3s/octo-fiesta/commit/1e0104d34c00d4782085885075543ec59bc2dd7e)
+- [fix: rank SquidWTF Qobuz hi-res files so they are not downgraded](https://github.com/V1ck3s/octo-fiesta/commit/df16713edb6aee50a9654741cfe376ce42f1751c)
+- [fix: remember across restarts that a track has no better quality](https://github.com/V1ck3s/octo-fiesta/commit/8782c0225b258f77ad12e13a8b17d9d4b915a0e5)
+- [docs: list Rufin among Android clients](https://github.com/V1ck3s/octo-fiesta/commit/24f2a9be93b74491918a600f8abb2d502471c043)
+
+[Compare e1f2ec5...24f2a9b](https://github.com/V1ck3s/octo-fiesta/compare/e1f2ec5...24f2a9b)
+
+---
+
 ## dev-e1f2ec5 — 2026-12-10
 
 - [fix: keep the old file in place until its quality upgrade is written](https://github.com/V1ck3s/octo-fiesta/commit/9b576a4855c555b2f03c4d13cc5ce55d4e073267)
@@ -92,15 +111,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [fix: report mp3/128 instead of "Remote"/0 for undownloaded external songs](https://github.com/V1ck3s/octo-fiesta/commit/f58236314169f22b2edad42214941df74cf538c1)
 
 [Compare b2ee721...f582363](https://github.com/V1ck3s/octo-fiesta/compare/b2ee721...f582363)
-
----
-
-## dev-b2ee721 — 2026-10-25
-
-- [perf(deezer): decrypt track chunks in place](https://github.com/V1ck3s/octo-fiesta/commit/309db76c748c1b1d657464a655a20e19b98d487c)
-- [fix(deezer): survive API quota errors during downloads](https://github.com/V1ck3s/octo-fiesta/commit/b2ee721792fe1519ad3acd53c02cd3e537928669)
-
-[Compare e15c0c7...b2ee721](https://github.com/V1ck3s/octo-fiesta/compare/e15c0c7...b2ee721)
 
 ---
 
