@@ -21,10 +21,9 @@ whenever the two could drift.
 - Setting up or debugging a per-add-on CI build/smoke gate (see `references/addon-ci-build-gate.md`).
 - Reviewing an add-on before exposing it to the internet (see `references/exposure-review-checklist.md`).
 - Working on a specific add-on with its own deep-dive skill: `aiostreams-addon-dev`,
-  `octo-fiesta-addon-dev`. `mediaflow-proxy-light` and `personal-app`
-  deliberately have none — mediaflow's add-on-specific detail (its option surface and which paths
-  answer without credentials) lives in its own README, and `personal-app` owns its own tooling and
-  docs under `addons/personal-app/`.
+  `octo-fiesta-addon-dev`. `mediaflow-proxy-light`
+  deliberately has none — its add-on-specific detail (option surface and which paths answer
+  without credentials) lives in its own README.
 
 ## Core Architecture Principles
 
@@ -68,7 +67,7 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
 ## Development Workflow
 
 1. **Local development:** build the API outside HA first.
-2. **Scaffolding** (mirror an existing from-scratch add-on, e.g. `personal-app`):
+2. **Scaffolding** (mirror an existing add-on, e.g. `live-tv`):
    - `config.yaml`: metadata, ports, options + matching schema (1:1 — the Supervisor UI cannot
      save an option missing from the schema). Options the app cannot start without must NOT be
      optional (`str`, not `str?`) — an optional field that's actually required lets the UI save an
@@ -113,9 +112,9 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
 - **detect-secrets flags option *keywords*, not just values** — a schema line like
   `some_password: str?` trips "Secret Keyword" even with an empty default. Fix with an inline
   `# pragma: allowlist secret` on that exact line only (not on unrelated defaults).
-- **CI only runs where a workflow's `paths:` says so.** Repo-wide CI is scoped to
-  `addons/personal-app/**` (see `AGENTS.md`); other add-ons need their own workflow
-  (`references/addon-ci-build-gate.md`) or rely on manual review. Path-filter and multi-job-push
+- **CI only runs where a workflow's `paths:` says so.** There is no repo-wide CI (see
+  `AGENTS.md`); each add-on needs its own workflow (`references/addon-ci-build-gate.md`) or relies
+  on manual review. Path-filter and multi-job-push
   pitfalls that make automation silently stop working: `references/ci-automation-pitfalls.md`.
 
 ## Linked Files

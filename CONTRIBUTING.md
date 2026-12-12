@@ -3,9 +3,8 @@
 First off, thanks for taking the time to contribute! ❤️
 
 This is the **home for multiple Home Assistant add-ons**. Each add-on is
-self-contained under [`addons/<name>/`](addons/), and some add-ons ship their
-**own** `CONTRIBUTING.md`, code of conduct, tooling, and docs. Always check the
-add-on's folder first — if it has its own contributing guide, that guide wins.
+self-contained under [`addons/<name>/`](addons/). Always check the add-on's folder
+first — if it has its own contributing guide, that guide wins.
 
 ## 1. Code of Conduct
 
@@ -14,16 +13,10 @@ By participating, you are expected to uphold this code. Please report unacceptab
 
 ## 2. Add-ons overview
 
-| Add-on                                        | Type                       | Own tooling & docs                                                                                  |
-|-----------------------------------------------|----------------------------|-----------------------------------------------------------------------------------------------------|
-| [`addons/personal-app`](addons/personal-app/) | Python (FastAPI + NiceGUI) | Yes — own `justfile`, `pyproject.toml`, `uv.lock`, `properdocs.yml`, `AGENTS.md`, `CONTRIBUTING.md` |
-| Other addons (ex: addons/octo-fiesta/)         | Shell / container wrapper  | No — see repo-wide guidelines below                                                                 |
+Every add-on is a container wrapper (shell or Node bootstrap) around an upstream image or release,
+and follows the repo-wide guidelines below.
 
-> **For `personal-app`, follow its own [`CONTRIBUTING.md`](addons/personal-app/CONTRIBUTING.md).**
-> It documents the `just` recipes, `uv` workflow, and pre-commit hooks for that add-on. Its documentation
-> site is published to the `gh-pages` branch by its release workflow.
-
-## 3. Best practices (repo-wide, for the shell-based add-ons) 💡
+## 3. Best practices (repo-wide) 💡
 
 - Home Assistant add-ons follow the [App configuration](https://contributors.home-assistant.io/apps/reference/configuration/)
   schema (`config.yaml`). Keep every add-on self-contained under `addons/<name>/`
@@ -46,11 +39,8 @@ By participating, you are expected to uphold this code. Please report unacceptab
 ### 4.1 Local development
 
 - Fork the repository and clone your fork.
-- If you're working on `personal-app`, follow its own contributing guide
-  (`justfile` + `uv` workflow).
-- For the other add-ons, make your changes under `addons/<name>/` and ensure the
-  YAML/config is valid.
-- CI runs only for `personal-app`, `mediaflow-proxy-light` and `aiostreams` (see the workflows under
+- Make your changes under `addons/<name>/` and ensure the YAML/config is valid.
+- CI runs only for `mediaflow-proxy-light` and `aiostreams` (see the workflows under
   `.github/workflows/`). For the other add-ons, run `pre-commit run --files <your files>` yourself.
 
 ### 4.2 Pushing your work
@@ -62,12 +52,12 @@ By participating, you are expected to uphold this code. Please report unacceptab
 1. Create a branch from **`main`** and respect the naming convention: `feature/your-feature-name`
    or `fix/your-bug-name`.
 2. Before committing your code:
-    - Run the add-on's own quality checks (for `personal-app`: `just check` from `addons/personal-app/`; for the others: `pre-commit run --files <your files>`).
+    - Run `pre-commit run --files <your files>`.
     - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) — see the
       [Commit Convention](#commit-convention) section below.
 3. Open a pull request targeting **`main`**. Keep the PR description concise (1–2 lines): what changed and why.
 4. PRs are **squash-merged**. The **PR title** becomes the squash commit message — it must follow the commit
-   convention so semantic-release (scoped per add-on, e.g. `personal-app`) can determine the version bump.
+   convention.
 
 ## Commit Convention
 
@@ -75,41 +65,41 @@ Format: `[emoji] <type>[(<scope>)][!]: <description>`
 
 The emoji prefix is **optional** — both forms are valid:
 ```
-feat: add new option to personal-app
-✨ feat: add new option to personal-app
+feat: add new option to octo-fiesta
+✨ feat: add new option to octo-fiesta
 ```
 
-### Types & Release Impact
+### Types
 
-| Emoji | Type       | Aliases                  | Release      | Example                                       |
-|-------|------------|--------------------------|--------------|-----------------------------------------------|
-| 🐛    | `fix`      | `bugfix`, `hotfix`       | 🟢 **patch** | `🐛 fix(octo-fiesta): fix container restart` |
-| ⚡️    | `perf`     | —                        | 🟢 **patch** | `⚡️ perf: reduce image size`                 |
-| ✨     | `feat`     | `feature`                | 🟡 **minor** | `✨ feat(personal-app): add new option`       |
-| 💥    | `feat!`    | `BREAKING CHANGE` footer | 🔴 **major** | `💥 feat!: drop old config schema`            |
-| ♻️    | `refactor` | —                        | —            | `♻️ refactor: clean up Dockerfile layers`     |
-| 📝    | `docs`     | —                        | —            | `📝 docs: update add-on README`               |
-| 🎨    | `style`    | —                        | —            | `🎨 style: format yaml`                       |
-| 🧪    | `test`     | —                        | —            | `🧪 test: add config validation`              |
-| 🔧    | `chore`    | —                        | —            | `🔧 chore: bump base image`                   |
-| 👷    | `ci`       | —                        | —            | `👷 ci: optimize workflow cache`              |
+| Emoji | Type       | Aliases                  | Example                                       |
+|-------|------------|--------------------------|-----------------------------------------------|
+| 🐛    | `fix`      | `bugfix`, `hotfix`       | `🐛 fix(octo-fiesta): fix container restart`  |
+| ⚡️    | `perf`     | —                        | `⚡️ perf: reduce image size`                  |
+| ✨     | `feat`     | `feature`                | `✨ feat(octo-fiesta): add new option`        |
+| 💥    | `feat!`    | `BREAKING CHANGE` footer | `💥 feat!: drop old config schema`            |
+| ♻️    | `refactor` | —                        | `♻️ refactor: clean up Dockerfile layers`     |
+| 📝    | `docs`     | —                        | `📝 docs: update add-on README`               |
+| 🎨    | `style`    | —                        | `🎨 style: format yaml`                       |
+| 🧪    | `test`     | —                        | `🧪 test: add config validation`              |
+| 🔧    | `chore`    | —                        | `🔧 chore: bump base image`                   |
+| 👷    | `ci`       | —                        | `👷 ci: optimize workflow cache`              |
 
 ### Scopes (optional)
 
 Use a scope to narrow the context, e.g. the add-on name:
 ```
 feat(octo-fiesta): ...
-fix(personal-app): ...
+fix(aiostreams): ...
 ```
-Common scopes: add-on names (`personal-app`, `octo-fiesta`), `ci`, `deps`, `repo`.
+Common scopes: add-on names (`octo-fiesta`, `aiostreams`), `ci`, `deps`, `repo`.
 
 ### Breaking Changes
 
-Two ways to declare a breaking change (triggers **major** bump):
+Two ways to declare a breaking change:
 
 **1. `!` after the type:**
 ```
-feat!(personal-app): remove legacy option
+feat!(octo-fiesta): remove legacy option
 ```
 
 **2. `BREAKING CHANGE:` footer:**
@@ -122,7 +112,7 @@ BREAKING CHANGE: /options no longer supports the old key
 ### Examples
 
 ```
-✨ feat(personal-app): add new configuration option
+✨ feat(octo-fiesta): add new configuration option
 🐛 fix(octo-fiesta): handle missing library on restart
 ⚡️ perf: reduce add-on image size
 💥 feat!: redesign config schema
@@ -136,9 +126,7 @@ BREAKING CHANGE: /options no longer supports the old key
 
 ## 5. Release process
 
-Releases are driven by [python-semantic-release](https://python-semantic-release.readthedocs.io/) in CI
-(`release.yml`), scoped per add-on (e.g. `personal-app`). Version bumps and changelog
-entries are generated from conventional commits — so meaningful, well-scoped commits matter.
-
-Tags are created **automatically** by semantic-release on merge to `main`. **Do NOT create tags manually** — it will
-confuse semantic-release and cause incorrect version bumps.
+Add-on versions are not bumped by hand. `upstream-bump.yml` tracks each add-on's upstream and commits the
+new `version:` in `config.yaml` (and the pinned version in the Dockerfile where the add-on has one).
+Do **not** edit those version fields or create tags manually; see [`AGENTS.md`](AGENTS.md) for the
+versioning scheme of each add-on.

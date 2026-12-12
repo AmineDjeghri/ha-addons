@@ -2,30 +2,25 @@
 
 Canonical operational rules for AI coding agents (Claude Code, Hermes) working in this
 repository. Human contribution guidance lives in [CONTRIBUTING.md](CONTRIBUTING.md) — where
-they differ, this file governs agent behavior, and per-addon files win over both
-(e.g. `addons/personal-app/CONTRIBUTING.md`). No CLAUDE.md exists; Claude Code reads this
-file natively.
+they differ, this file governs agent behavior, and per-addon files win over both. No CLAUDE.md
+exists; Claude Code reads this file natively.
 
 ## What this is
 
 A **multi-add-on** Home Assistant repository. Each add-on is fully self-contained under
 `addons/<slug>/` (`config.yaml`, `Dockerfile`, `build.json` when image-based, `run.sh`,
-`README.md`). Current add-ons: `aiostreams`, `live-tv`, `mediaflow-proxy-light`, `octo-fiesta`,
-`personal-app`.
+`README.md`). Current add-ons: `aiostreams`, `live-tv`, `mediaflow-proxy-light`, `octo-fiesta`.
 
-## Conventions (all add-ons except where personal-app says otherwise)
+## Conventions
 
 - **Branch from `main`** — there is no `dev` branch workflow here. Conventional commits
-  (commitizen is a pre-commit hook; CI enforces the same regex on PR titles); PRs are
+  (commitizen is a pre-commit hook; no CI checks PR titles); PRs are
   **squash-merged** — the PR title becomes the commit message.
 - **Git identity**: copy the author email from existing commits (`git log --format='%ae'`),
   never invent one — GitHub attributes commits by email, and a wrong noreply address creates
   a phantom participant. Repo-local `.git/config` has carried the wrong email before; check it.
 - **Run pre-commit** on changed files before every commit (`pre-commit run --files …`).
   Auto-fixers may modify files and abort the commit — `git add` and recommit; that is normal.
-- **`personal-app` is special**: it owns its tooling (justfile, pyproject, properdocs, its own
-  `AGENTS.md` and CONTRIBUTING) and its own release pipeline, aligned with the python-package-template
-  and generative-ai-project-template. Read `addons/personal-app/AGENTS.md` before touching it.
 - **Renovate** (`.github/renovate.json5`) extends the shared preset in the `renovate-config` repo.
   Add-on `Dockerfile`s are excluded from it: `upstream-bump.yml` owns those image pins.
 - **Home Assistant 2026 compatibility** (apply to every add-on): `ARG BUILD_FROM` carries a default
@@ -35,12 +30,10 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 
 ## CI reality — know what is NOT checked
 
-- CI (`ci.yml` / `quality-and-tests.yml`) triggers **only on PRs touching
-  `addons/personal-app/**`** (or the workflows, the shared action and `.pre-commit-config.yaml`) — no push trigger (pushes to feature branches used to double
-  every check; PRs are the only gate now). PRs touching any other add-on (octo-fiesta,
-  workflows) run **zero automated checks**. Manual verification is the only gate:
-  pre-commit hooks locally, `bash -n` on shell, YAML validity, careful diff review. Never tell
-  the user "CI will verify this" for a non-personal-app PR.
+- There is no repo-wide CI. PRs touching `octo-fiesta`, `live-tv` or the workflows run **zero
+  automated checks**. Manual verification is the only gate: pre-commit hooks locally, `bash -n`
+  on shell, YAML validity, careful diff review. Never tell the user "CI will verify this" for
+  those PRs.
 - **Exception: `mediaflow-proxy-light` and `aiostreams`** each have their own workflow
   (`mediaflow-proxy-light.yml`, `aiostreams.yml`) — they run pre-commit + a real `docker build`
   with a smoke test (mediaflow: health, auth 401/200, streaming through the proxy; aiostreams:
@@ -48,8 +41,8 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
   touching their add-on folder, and on pushes to `main` only (not arbitrary branch pushes —
   Renovate's rebase force-pushes used to trigger these for unrelated diffs). Those add-ons'
   PRs DO get automated checks; everything else still relies on manual verification.
-- The release workflow (`release.yml`) also only fires for personal-app and skips when personal-app
-  is unchanged since its last tag; add-on-only changes must not be framed as releases.
+- There is no release workflow: add-on versions come from `upstream-bump.yml` (below), so
+  add-on code changes must not be framed as releases.
 
 ## Versioning — by add-on type (do not guess)
 

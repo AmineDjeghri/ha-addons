@@ -50,7 +50,7 @@ body:
     id: addon
     attributes:
       label: Add-on and version
-      placeholder: "personal-app 1.2.2"
+      placeholder: "octo-fiesta dev-1a2b3c4"
     validations:
       required: true
 

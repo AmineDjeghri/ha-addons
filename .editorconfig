@@ -10,10 +10,3 @@ indent_size = 4
 
 [*.{yml,yaml,json,toml}]
 indent_size = 2
-
-# Markdown keeps 4: Python-Markdown needs 4-space nested lists (.markdownlint-cli2.yaml MD007)
-[*.md]
-indent_size = 4
-
-[justfile]
-indent_size = 4

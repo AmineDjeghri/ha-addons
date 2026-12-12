@@ -1,11 +1,10 @@
 # Per-add-on CI build + smoke gate
 
-Why: repo CI (`ci.yml` / `quality-and-tests.yml`) only watches `addons/personal-app/**`, so every
-other add-on ships with ZERO automated checks. A dedicated per-addon workflow catches the whole
-class of failures that previously reached the user's HA only after merge (bad base-image
+Why: there is no repo-wide CI, so an add-on without its own workflow ships with ZERO automated
+checks. A dedicated per-addon workflow catches the whole class of failures that previously reached the user's HA only after merge (bad base-image
 assumptions, missing runtime deps, a `run.sh` whose option mapping produces garbage).
 
-Keep it a SEPARATE workflow file — never widen `ci.yml`'s `personal-app` scope.
+Keep it a SEPARATE workflow file per add-on.
 Trigger on `paths: [``addons/<slug>/**``]` plus the workflow file itself; `permissions: contents: read`.
 
 ## Job 1 — validate
@@ -16,7 +15,7 @@ Trigger on `paths: [``addons/<slug>/**``]` plus the workflow file itself; `permi
 - options↔schema parity: `set(cfg["options"]) != set(cfg["schema"])` → fail.
 - `bash -n addons/<slug>/run.sh`.
 - repo pre-commit, scoped: `pre-commit run --files <explicit list of the add-on's changed files>` —
-  python-only hooks (ruff, uv-lock) self-skip on non-matching paths.
+  hooks self-skip on non-matching paths.
 
 ## Job 2 — build-and-smoke (the real gate)
 

@@ -48,7 +48,7 @@ workflow's recent runs before assuming the upstream tracker or version scheme is
 
 ## 2. Path-filtered `push` triggers fire on Renovate rebases
 
-**Symptom.** A Renovate PR whose diff touches only one add-on (e.g. `addons/personal-app/**`) also runs other add-ons' validate/build workflows — visible as duplicate/irrelevant check names on the PR.
+**Symptom.** A Renovate PR whose diff touches only one add-on (e.g. `addons/octo-fiesta/**`) also runs other add-ons' validate/build workflows — visible as duplicate/irrelevant check names on the PR.
 
 **Mechanism.** Renovate rebases its branch (force-push). GitHub evaluates a `push` trigger's `paths` against everything the branch gained relative to its previous tip, so every file `main` picked up since the branch was first cut counts as "changed" — including add-on folders added to main in the meantime.
 

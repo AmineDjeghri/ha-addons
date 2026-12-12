@@ -39,7 +39,7 @@ from the release-tag builds; some floating tags omit a platform present in tagge
   truth the bump job edits.
 - Bump job: `curl pypi.org/pypi/<pkg>/json` → `.info.version`, compare against `config.yaml`,
   sed both files, regenerate `CHANGELOG.md` from the GitHub release body, commit `chore: bump
-  <pkg> OLD → NEW` (a `chore:` commit doesn't trip a path-gated semantic-release job).
+  <pkg> OLD → NEW`.
 - Add-on-only code fixes (no upstream bump) ship via **manual reinstall**, never a version-suffix
   hack — a suffix (`2.13.1.1`) makes HA offer an update the next bump job would then fight, and the
   repo's standing rule is to keep `version:` an exact mirror of upstream. Uninstalling deletes the
