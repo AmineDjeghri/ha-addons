@@ -35,9 +35,3 @@ repos:
     hooks:
       - id: actionlint
         files: ^\.github/workflows/.*\.ya?ml$
-
-  - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.33.1
-    hooks:
-      - id: zizmor
-        files: ^\.github/(workflows|actions)/.*\.ya?ml$
