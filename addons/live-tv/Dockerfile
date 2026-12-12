@@ -10,17 +10,19 @@ RUN apk add --no-cache bash curl jq ca-certificates \
         | env UV_INSTALL_DIR="/usr/local/bin" sh \
     && rm -rf /tmp/*
 
-# Release wheel attached to AmineDjeghri/live-tv-addon; equals `version:` in config.yaml.
-ENV LIVE_TV_VERSION=1.5.0
+# The Supervisor passes `version:` from config.yaml as BUILD_VERSION: the release of
+# AmineDjeghri/live-tv-addon whose wheel is installed.
+ARG BUILD_VERSION
 
 # Install from PyPI (the base image's pip.conf points at wheels.home-assistant.io); build-base
 # covers deps without a musllinux wheel. uv fetches the exact Python the app requires.
 ENV UV_TOOL_DIR=/opt/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin
 RUN apk add --no-cache --virtual .live-tv-build build-base \
+    && : "${BUILD_VERSION:?BUILD_VERSION build arg is required}" \
     && uv tool install --python 3.14.7 \
            --default-index https://pypi.org/simple \
            --index-strategy unsafe-best-match \
-           "https://github.com/AmineDjeghri/live-tv-addon/releases/download/v${LIVE_TV_VERSION}/live_tv-${LIVE_TV_VERSION}-py3-none-any.whl" \
+           "https://github.com/AmineDjeghri/live-tv-addon/releases/download/v${BUILD_VERSION}/live_tv-${BUILD_VERSION}-py3-none-any.whl" \
     && apk del .live-tv-build \
     && rm -rf /root/.cache /tmp/*
 

@@ -31,5 +31,5 @@ made in the admin page.
 
 ## Versioning
 
-`version:` mirrors the upstream release tag (no `v`). `upstream-bump.yml` keeps it and the
-Dockerfile's `LIVE_TV_VERSION` in sync; do not edit them by hand.
+`version:` mirrors the upstream release tag (no `v`) and selects the wheel the Dockerfile installs
+(via `BUILD_VERSION`). `upstream-bump.yml` keeps it up to date; do not edit it by hand.

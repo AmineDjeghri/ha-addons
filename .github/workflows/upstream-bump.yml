@@ -245,9 +245,8 @@ jobs:
           OLD=${{ steps.current.outputs.current }}
           echo "Bumping $OLD → $NEW"
 
-          # Update config.yaml version and the Dockerfile pin
+          # Update config.yaml version (the Dockerfile reads it as BUILD_VERSION)
           sed -i "s|^version: \"${OLD}\"|version: \"${NEW}\"|" addons/live-tv/config.yaml
-          sed -i "s|^ENV LIVE_TV_VERSION=${OLD}|ENV LIVE_TV_VERSION=${NEW}|" addons/live-tv/Dockerfile
 
           # Changelog section from the upstream GitHub release notes
           BODY=$(curl -sL -H "Accept: application/vnd.github+json" \

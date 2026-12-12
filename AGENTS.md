@@ -69,8 +69,8 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
   (no bash/bashio), so the add-on uses a Node bootstrap (`bootstrap.js`) instead of `run.sh`;
   add-on-code fixes ship via **manual reinstall** (never suffix-patch the version).
 - **Release-tracked wheel** (live-tv): `config.yaml version:` mirrors the upstream release tag
-  (no `v`); the Dockerfile pins the same version as `LIVE_TV_VERSION` and installs the release
-  wheel with `uv tool install`. `upstream-bump.yml` owns both files.
+  (no `v`); the Dockerfile receives it from the Supervisor as `ARG BUILD_VERSION` (no default)
+  and installs that release wheel with `uv tool install`. `upstream-bump.yml` owns `config.yaml`.
 - **Release-tracked binary** (mediaflow-proxy-light): `config.yaml version:` mirrors the
   upstream GitHub release tag (no `v`); the Dockerfile pins the same version as
   `ARG MEDIAFLOW_VERSION` (the binary is downloaded from the release assets at build time —
