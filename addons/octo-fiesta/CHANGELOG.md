@@ -2,6 +2,31 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-01cdf53 — 2026-12-12
+
+- [fix: follow Deezer's next pages for an artist's full discography](https://github.com/V1ck3s/octo-fiesta/commit/77f0c4813dbaae49510af3b580af77b277f1540b)
+- [fix: open an external playlist with getPlaylist](https://github.com/V1ck3s/octo-fiesta/commit/acfde3cdfbfa58ccfc9b7ac48c1f1950d3855a7f)
+- [fix: relay repeated ids as separate parameters](https://github.com/V1ck3s/octo-fiesta/commit/259e01b7a06f18661be084a10ac3bd59a9bdcae1)
+- [fix: find a track again after a retag changes its library id](https://github.com/V1ck3s/octo-fiesta/commit/624b2458ab6d3246ac63584e440e324a017a2ab0)
+- [fix: scan the library with the next admin when the first user is not one](https://github.com/V1ck3s/octo-fiesta/commit/0a443763a4ab7a7287b9219a8a5af80929159bd4)
+- [fix: add external songs to a playlist without making the client wait](https://github.com/V1ck3s/octo-fiesta/commit/7741a728d584019e615769f1527f85b38cb06dcc)
+- [feat: options to space out background downloads](https://github.com/V1ck3s/octo-fiesta/commit/e4bb91ff90efd4d2d18bf44c67f08cf066560b4f)
+- [fix: keep the place and tags of a library file on quality upgrade](https://github.com/V1ck3s/octo-fiesta/commit/bc5b6282bc64bc3a6d6410d02240c5dffe5e55c3)
+- [fix: wait for a track queued by a hifi-api instance](https://github.com/V1ck3s/octo-fiesta/commit/41abd08dbc9ff12c8cf5102014626213a480d6ef)
+- [fix: star an external artist through the library artist of the same name](https://github.com/V1ck3s/octo-fiesta/commit/1b516ed20a420e91246edda31b2e8024d38a69ef)
+- [List one copy of an album the provider returns several times (#371)](https://github.com/V1ck3s/octo-fiesta/commit/89dfec785d4d6a8ce359b9a7644d452cdb9ed31e)
+- [chore: move to .NET 10](https://github.com/V1ck3s/octo-fiesta/commit/d11b1c4dfc8a3cfc2acdcc81f483f1c34d8dac89)
+- [docs: add a project logo to the readme](https://github.com/V1ck3s/octo-fiesta/commit/88a8ed004e3570398fd92de3ced68de12e47dd09)
+- [docs: name the subsonic library in the readme tagline](https://github.com/V1ck3s/octo-fiesta/commit/28378c0767cd2660cbc64dd03429646afe75b14f)
+- [feat: use the isrc to tag m4a files, read it from yandex and match library files by it](https://github.com/V1ck3s/octo-fiesta/commit/b866879974cfff5551f81ff29f0fc1c776b0f5db)
+- [feat: replace the squidwtf provider with a hifi-api mode of the tidal provider](https://github.com/V1ck3s/octo-fiesta/commit/6f48f4e7bf90d678ac3da1e795e44d7d04278267)
+- [feat: add an apple music provider served by an alacarte instance](https://github.com/V1ck3s/octo-fiesta/commit/4367980a511ce604063b8ca3ebc914d27d8c2eb4)
+- [docs: link every credentials guide and draw the architecture in mermaid](https://github.com/V1ck3s/octo-fiesta/commit/01cdf53ccdd2b0fb953a7500d73749c83f823985)
+
+[Compare 24f2a9b...01cdf53](https://github.com/V1ck3s/octo-fiesta/compare/24f2a9b...01cdf53)
+
+---
+
 ## dev-24f2a9b — 2026-12-11
 
 - [fix: tag every artist of a downloaded track](https://github.com/V1ck3s/octo-fiesta/commit/27f85801cab6c975a04ba009297bbdfe14a2dbe5)
@@ -103,14 +128,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [docs: add NaviBeat to compatible clients](https://github.com/V1ck3s/octo-fiesta/commit/609cd1d6fe203b297c1d48c6b0bb4e73f2d7b66a)
 
 [Compare f582363...609cd1d](https://github.com/V1ck3s/octo-fiesta/compare/f582363...609cd1d)
-
----
-
-## dev-f582363 — 2026-10-26
-
-- [fix: report mp3/128 instead of "Remote"/0 for undownloaded external songs](https://github.com/V1ck3s/octo-fiesta/commit/f58236314169f22b2edad42214941df74cf538c1)
-
-[Compare b2ee721...f582363](https://github.com/V1ck3s/octo-fiesta/compare/b2ee721...f582363)
 
 ---
 
