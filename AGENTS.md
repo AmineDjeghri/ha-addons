@@ -10,7 +10,7 @@ file natively.
 
 A **multi-add-on** Home Assistant repository. Each add-on is fully self-contained under
 `addons/<slug>/` (`config.yaml`, `Dockerfile`, `build.json` when image-based, `run.sh`,
-`README.md`). Current add-ons: `aiostreams`, `mediaflow-proxy-light`, `octo-fiesta`,
+`README.md`). Current add-ons: `aiostreams`, `live-tv`, `mediaflow-proxy-light`, `octo-fiesta`,
 `personal-app`.
 
 ## Conventions (all add-ons except where personal-app says otherwise)
@@ -53,7 +53,7 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 
 ## Versioning — by add-on type (do not guess)
 
-- The five `upstream-bump.yml` jobs run as a `needs:` chain (each `if: always()` so one
+- The four `upstream-bump.yml` jobs run as a `needs:` chain (each `if: always()` so one
   add-on's failure doesn't skip the rest), so only one job pushes to `main` at a time and a
   bump can no longer be discarded by a concurrent push.
 
@@ -68,6 +68,9 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
   owns `config.yaml` only — never hand-edit either file. The image's runtime is distroless
   (no bash/bashio), so the add-on uses a Node bootstrap (`bootstrap.js`) instead of `run.sh`;
   add-on-code fixes ship via **manual reinstall** (never suffix-patch the version).
+- **Release-tracked wheel** (live-tv): `config.yaml version:` mirrors the upstream release tag
+  (no `v`); the Dockerfile pins the same version as `LIVE_TV_VERSION` and installs the release
+  wheel with `uv tool install`. `upstream-bump.yml` owns both files.
 - **Release-tracked binary** (mediaflow-proxy-light): `config.yaml version:` mirrors the
   upstream GitHub release tag (no `v`); the Dockerfile pins the same version as
   `ARG MEDIAFLOW_VERSION` (the binary is downloaded from the release assets at build time —

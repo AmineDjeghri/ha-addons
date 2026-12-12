@@ -211,3 +211,66 @@ jobs:
           git add -A
           git commit -m "Bump aiostreams ${OLD} → ${NEW}"
           git push
+
+  bump-live-tv:
+    needs: bump-aiostreams
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Get latest Live TV release
+        id: upstream
+        run: |
+          TAG=$(curl -sL \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/AmineDjeghri/live-tv-addon/releases/latest \
+            | jq -r '.tag_name // empty')
+          echo "latest=${TAG#v}" >> $GITHUB_OUTPUT
+          echo "Latest upstream: ${TAG#v}"
+
+      - name: Get current pinned version
+        id: current
+        run: |
+          CURRENT=$(grep -oP '^version: "\K[^"]+' addons/live-tv/config.yaml | head -1)
+          echo "current=$CURRENT" >> $GITHUB_OUTPUT
+          echo "Current pinned: $CURRENT"
+
+      - name: Bump versions
+        if: steps.upstream.outputs.latest != '' && steps.upstream.outputs.latest != steps.current.outputs.current
+        run: |
+          NEW=${{ steps.upstream.outputs.latest }}
+          OLD=${{ steps.current.outputs.current }}
+          echo "Bumping $OLD → $NEW"
+
+          # Update config.yaml version and the Dockerfile pin
+          sed -i "s|^version: \"${OLD}\"|version: \"${NEW}\"|" addons/live-tv/config.yaml
+          sed -i "s|^ENV LIVE_TV_VERSION=${OLD}|ENV LIVE_TV_VERSION=${NEW}|" addons/live-tv/Dockerfile
+
+          # Changelog section from the upstream GitHub release notes
+          BODY=$(curl -sL -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/AmineDjeghri/live-tv-addon/releases/tags/v${NEW}" \
+            | jq -r '.body // "Release notes not available."')
+          NEW_DATE=$(date +%F)
+          {
+            echo "# Changelog"
+            echo ""
+            echo "For full release notes see the [official Live TV releases](https://github.com/AmineDjeghri/live-tv-addon/releases)."
+            echo ""
+            echo "## ${NEW} — ${NEW_DATE}"
+            echo ""
+            echo "${BODY}"
+            echo ""
+            echo "---"
+            echo ""
+            # Previous sections (max 9): lines after the first '## ' heading
+            awk '/^## /{count++} count>=1 && count<=9{print}' addons/live-tv/CHANGELOG.md
+          } > /tmp/changelog.tmp && mv /tmp/changelog.tmp addons/live-tv/CHANGELOG.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Bump live-tv ${OLD} → ${NEW}"
+          git push

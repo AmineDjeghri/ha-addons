@@ -2,7 +2,7 @@ name: Live TV
 description: Stremio addon that merges live-sports and live-TV addons into one football catalog
 version: "1.5.0"
 slug: live-tv
-url: "https://github.com/AmineDjeghri/live-tv-addon"
+url: "https://github.com/aminedjeghri/ha-addons/tree/main/addons/live-tv"
 arch:
   - amd64
   - aarch64

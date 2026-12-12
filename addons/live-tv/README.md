@@ -3,8 +3,7 @@
 Self-hosted Stremio/Nuvio addon that merges several live-sports and live-TV addons into one
 football catalog. Source code and docs: <https://github.com/AmineDjeghri/live-tv-addon>.
 
-The add-on installs the pinned release wheel of that project at build time (like `beets`
-installs from PyPI), so the image is built on your Home Assistant box and no registry is used.
+The image is built on your Home Assistant box from the pinned release wheel of that project.
 
 ## Install in Stremio
 
@@ -28,9 +27,9 @@ made in the admin page.
 ## Files
 
 - `/data`: `settings.json` and the catalog cache (kept across updates).
-- `/addon_configs/<slug>_live-tv`: user-editable files such as `aliases.yaml` (mounted at `/config`).
+- `/config` (add-on config folder): user-editable files such as `aliases.yaml`.
 
 ## Versioning
 
-`config.yaml` `version:` mirrors the upstream release tag (no `v`), and the Dockerfile pins the
-same value as `LIVE_TV_VERSION`. Bump both together.
+`version:` mirrors the upstream release tag (no `v`). `upstream-bump.yml` keeps it and the
+Dockerfile's `LIVE_TV_VERSION` in sync; do not edit them by hand.
