@@ -2,6 +2,21 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-7d7bd1a — 2026-12-13
+
+- [feat: add provider radios to similar songs and provider similar artists to artist info](https://github.com/V1ck3s/octo-fiesta/commit/1fceffe0f8c6cfec8f143427f9c6bfcb7baf1a06)
+- [docs: point to the wiki for compatible clients](https://github.com/V1ck3s/octo-fiesta/commit/8f2d748618700522dc80af467044cfe3dbf99824)
+- [feat: add a youtube music provider and fill missing isrcs from musicbrainz](https://github.com/V1ck3s/octo-fiesta/commit/7a3d5f62afe90e456b64c9ba995cc77112e464e8)
+- [feat: write label, barcode, advisory and every artist in m4a tags](https://github.com/V1ck3s/octo-fiesta/commit/6abf65f998233193b007ab3cd1690e768cdddb3a)
+- [feat: write the explicit advisory in mp3 tags](https://github.com/V1ck3s/octo-fiesta/commit/87623a643210bff081973e9a65db530a7ddba737)
+- [feat: make youtube music the default provider](https://github.com/V1ck3s/octo-fiesta/commit/2ada19dfe41854e6c49a6ff7bd70d962a2c456f8)
+- [fix(ci): build a release image once for its version, latest and master](https://github.com/V1ck3s/octo-fiesta/commit/dc6e7dbc768fd5a97e560134f6ad8b49667a4834)
+- [ci: sign the build provenance of docker images](https://github.com/V1ck3s/octo-fiesta/commit/7d7bd1a01a62538f752f1bb28cc64bf62f96b586)
+
+[Compare 01cdf53...7d7bd1a](https://github.com/V1ck3s/octo-fiesta/compare/01cdf53...7d7bd1a)
+
+---
+
 ## dev-01cdf53 — 2026-12-12
 
 - [fix: follow Deezer's next pages for an artist's full discography](https://github.com/V1ck3s/octo-fiesta/commit/77f0c4813dbaae49510af3b580af77b277f1540b)
@@ -119,15 +134,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [docs: add Navis to compatible clients](https://github.com/V1ck3s/octo-fiesta/commit/3ef19f6cd716e212ae65943169499ccbdcdc8a1a)
 
 [Compare 609cd1d...3ef19f6](https://github.com/V1ck3s/octo-fiesta/compare/609cd1d...3ef19f6)
-
----
-
-## dev-609cd1d — 2026-10-27
-
-- [fix: do not advertise unsupported playbackReport for external songs](https://github.com/V1ck3s/octo-fiesta/commit/e8ade4eca98e5637829f001eee81881d7614ec36)
-- [docs: add NaviBeat to compatible clients](https://github.com/V1ck3s/octo-fiesta/commit/609cd1d6fe203b297c1d48c6b0bb4e73f2d7b66a)
-
-[Compare f582363...609cd1d](https://github.com/V1ck3s/octo-fiesta/compare/f582363...609cd1d)
 
 ---
 
