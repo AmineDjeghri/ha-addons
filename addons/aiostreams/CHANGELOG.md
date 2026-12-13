@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-70fe060 — 2026-12-13
+
+- [fix(android): make the AC-3 encoder's packet buffer little-endian](https://github.com/Viren070/AIOStreams/commit/53b6cd10e8d707f5eb046d7a21a2570ecfbc51d6)
+- [chore(android): release 0.20.1 (#2117)](https://github.com/Viren070/AIOStreams/commit/95aa2330f757ee990aed9dfda717baf61aa96e6e)
+- [feat(web): add a custom subtitle font file](https://github.com/Viren070/AIOStreams/commit/ddaa61f7b4e647999ee9ac82d55aaad28cebe0aa)
+- [fix(web): sign in as the primary after the hand-off PIN prompt](https://github.com/Viren070/AIOStreams/commit/dc4723db5dbad2a3370b35191432c5618595841e)
+- [fix(desktop): default image-subs-hdr-peak to sdr on Windows](https://github.com/Viren070/AIOStreams/commit/6bfb669c53871686bf7853fde3d88751e9f807e7)
+- [feat(web): add a subtitle brightness setting for HDR video](https://github.com/Viren070/AIOStreams/commit/5fc76276f70c47d3bf0fe8967f63f465994d8e65)
+- [build(android): update libs for subtitles in PQ video's colour space](https://github.com/Viren070/AIOStreams/commit/0b6fd6eddb3433ad113856d92c451eb81be1d01a)
+- [build(desktop): update libs for subtitles in PQ video's colour space](https://github.com/Viren070/AIOStreams/commit/6740d58e4af1434b5fb9849c78c32d715def5135)
+- [perf: update aiostreams-engine to v1.2.8](https://github.com/Viren070/AIOStreams/commit/5c2b2ac10d754ea0a6ee4a27db75485297a509d4)
+- [fix(builtins): apply .torrent lookups to private trackers' results](https://github.com/Viren070/AIOStreams/commit/d21c964b448ab1624171988f478bea7c0799b7ed)
+- [chore(l10n): update Malay translation](https://github.com/Viren070/AIOStreams/commit/fe055b50b72a3fdcb0b13117833ecbb569a60892)
+- [chore(l10n): add Vietnamese translation](https://github.com/Viren070/AIOStreams/commit/968ce69aed095de6bf9b3468b82bf64a31054d9b)
+- [chore(l10n): add Vietnamese translation](https://github.com/Viren070/AIOStreams/commit/599043bab0ff28d0daecaed6ddbc40cd2fb4541a)
+- [chore(l10n): update Vietnamese translation](https://github.com/Viren070/AIOStreams/commit/b0ce8119f7d6412af496f868ecf3a9e749c92b1c)
+- [chore(l10n): update translation files](https://github.com/Viren070/AIOStreams/commit/bb2e1f1892c1fa27c411b713ebf6b872e2dd8f71)
+- [chore(l10n): update Vietnamese translation](https://github.com/Viren070/AIOStreams/commit/ecc9a26d1b3af39a92d7123d82f477f2ea34b7e3)
+- [chore(l10n): update Vietnamese translation](https://github.com/Viren070/AIOStreams/commit/c8b740f5520a0800eb94fc00f404df14b9c53b85)
+- [chore(l10n): update Vietnamese translation](https://github.com/Viren070/AIOStreams/commit/be2d400f3b5369095aa6d398655fc6f24c694bec)
+- [chore(l10n): update Polish translation](https://github.com/Viren070/AIOStreams/commit/b3a38c8c52a0269911fefb6fc7eb7097b22aafdf)
+- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/2c5d256fc0b500b1c80ad3cc2643f5c928397fe1)
+
+[Compare 4153aec...70fe060](https://github.com/Viren070/AIOStreams/compare/4153aec...70fe060)
+
+---
+
 ## nightly-4153aec — 2026-12-09
 
 - [feat(media-info): replace instance serving with community site lookups](https://github.com/Viren070/AIOStreams/commit/20e65a968f7b3124060c8082f343f9eb5b28e30b)
@@ -212,18 +239,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [fix(web): drop a live playback's unsent stop](https://github.com/Viren070/AIOStreams/commit/b475694f0fad94efeb924c7d8bbaaec91797370c)
 
 [Compare c4afd6e...9cd6e24](https://github.com/Viren070/AIOStreams/compare/c4afd6e...9cd6e24)
-
----
-
-## nightly-c4afd6e — 2026-11-06
-
-- [fix(knaben): dedupe hits, use upload date for age, include subcategories (#1656)](https://github.com/Viren070/AIOStreams/commit/10e0f56559fbd7180d3849f935fef39ca0c3f6c4)
-- [fix(therarbg,torrent-galaxy): normalise imdb ids, keep keywords first in URLs, share code (#1650)](https://github.com/Viren070/AIOStreams/commit/190899451e496518775b8c104548f1ee259cf44e)
-- [fix(presets/meteor): migrate to current config format and improve stream parsing (#1735)](https://github.com/Viren070/AIOStreams/commit/93c27f00a3dc96bf7819ccfd63b7f5cd82e5c310)
-- [fix(presets/meteor): skip "no results" placeholder stream (#1736)](https://github.com/Viren070/AIOStreams/commit/3fc896824201053336c791c9e7853e654d72e723)
-- [refactor(knaben): switch to v2 search api (#1737)](https://github.com/Viren070/AIOStreams/commit/c4afd6e48f39aab062a3fbc24fe0a936281b453c)
-
-[Compare 46f8593...c4afd6e](https://github.com/Viren070/AIOStreams/compare/46f8593...c4afd6e)
 
 ---
 
