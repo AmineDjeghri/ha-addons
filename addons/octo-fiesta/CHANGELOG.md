@@ -2,6 +2,16 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-49695b4 — 2026-12-16
+
+- [fix: scrobble songs once they are downloaded](https://github.com/V1ck3s/octo-fiesta/commit/39219566779c9fafc0c3c56470224173bc8614f7)
+- [feat: let radios use only the provider's songs](https://github.com/V1ck3s/octo-fiesta/commit/ad118d2b676ea78e973f27a4dfb6b67e572fcd32)
+- [docs: list every provider in the issue templates](https://github.com/V1ck3s/octo-fiesta/commit/49695b4ce6da6277bc3c9382b125cd9b0a51a17c)
+
+[Compare 7d7bd1a...49695b4](https://github.com/V1ck3s/octo-fiesta/compare/7d7bd1a...49695b4)
+
+---
+
 ## dev-7d7bd1a — 2026-12-13
 
 - [feat: add provider radios to similar songs and provider similar artists to artist info](https://github.com/V1ck3s/octo-fiesta/commit/1fceffe0f8c6cfec8f143427f9c6bfcb7baf1a06)
@@ -125,15 +135,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [feat: match library tracks despite edition labels and featured artists](https://github.com/V1ck3s/octo-fiesta/commit/7aab826f13830dd8c5518c1a895666efd88394af)
 
 [Compare 3ef19f6...7aab826](https://github.com/V1ck3s/octo-fiesta/compare/3ef19f6...7aab826)
-
----
-
-## dev-3ef19f6 — 2026-11-01
-
-- [docs: add NaviBeat to desktop and Android clients](https://github.com/V1ck3s/octo-fiesta/commit/2fd8c84fa8e81790ae4557aaa5bdf38f98b93a02)
-- [docs: add Navis to compatible clients](https://github.com/V1ck3s/octo-fiesta/commit/3ef19f6cd716e212ae65943169499ccbdcdc8a1a)
-
-[Compare 609cd1d...3ef19f6](https://github.com/V1ck3s/octo-fiesta/compare/609cd1d...3ef19f6)
 
 ---
 
