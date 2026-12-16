@@ -2,6 +2,27 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-da43479 — 2026-12-16
+
+- [fix(remuxdb): send the Dolby Vision compatibility id and drop attachment lists (#2173)](https://github.com/Viren070/AIOStreams/commit/16eb1b308aaae543fbc83344afdb5bb9231047a8)
+- [chore(smart-tv): update the web app (#2158)](https://github.com/Viren070/AIOStreams/commit/d3aa87456576f5249fbc5657e166af3dcd5c6a3b)
+- [chore(android): update the web app (#2159)](https://github.com/Viren070/AIOStreams/commit/7acc9f48743674f163de1d93c618d018c9bb06aa)
+- [chore(desktop): update the web app (#2157)](https://github.com/Viren070/AIOStreams/commit/a0e53c7f5da6645375144673588a7d432f3e846a)
+- [chore(l10n): update Catalan translation](https://github.com/Viren070/AIOStreams/commit/7ed20cc34975cf8fefd81b605b19a2d982808a9f)
+- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/70ad05eaa1d21f1e50d8b3fcce027d6a29bed2f3)
+- [chore(l10n): update Swedish translation](https://github.com/Viren070/AIOStreams/commit/8dd659311fbc2b7ab378ea7648b98b465d57e566)
+- [chore(l10n): update Catalan translation](https://github.com/Viren070/AIOStreams/commit/40977e400b588587d28998645a2569ed0cc92283)
+- [Merge pull request #2167 from Viren070/weblate-aiostreams-web-app](https://github.com/Viren070/AIOStreams/commit/d3bbb8c4a233bb009af1e245e1f63da69298a3b7)
+- [chore(smart-tv): release 0.17.1 (#2174)](https://github.com/Viren070/AIOStreams/commit/3d506a8814f0e9f23e553336b3be04c48d7cd106)
+- [chore(desktop): release 0.32.1 (#2175)](https://github.com/Viren070/AIOStreams/commit/da5426411f8c79942715a087e5e5daa766dad4c0)
+- [chore(android): release 0.22.1 (#2161)](https://github.com/Viren070/AIOStreams/commit/8b526baf902bd4c5a58ea180c08f696ee5d759b0)
+- [chore: release 2.39.2 (#2160)](https://github.com/Viren070/AIOStreams/commit/dace709f6f7390d0395cfed2e18812538961ee2c)
+- [feat(presets): add IlCorsaroViola (#2101)](https://github.com/Viren070/AIOStreams/commit/da4347984501f7f32ce40e8e7ebaef008dcb1c54)
+
+[Compare 70fe060...da43479](https://github.com/Viren070/AIOStreams/compare/70fe060...da43479)
+
+---
+
 ## nightly-70fe060 — 2026-12-13
 
 - [fix(android): make the AC-3 encoder's packet buffer little-endian](https://github.com/Viren070/AIOStreams/commit/53b6cd10e8d707f5eb046d7a21a2570ecfbc51d6)
@@ -212,33 +233,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [docs: describe the SkipSubtitles PlaybackInfo field](https://github.com/Viren070/AIOStreams/commit/bdd9cbc5cd24e1a1190cb841b2493af04d28bb4c)
 
 [Compare 9cd6e24...bdd9cbc](https://github.com/Viren070/AIOStreams/compare/9cd6e24...bdd9cbc)
-
----
-
-## nightly-9cd6e24 — 2026-11-07
-
-- [fix(android): only count controllers with a stick or d-pad as gamepads](https://github.com/Viren070/AIOStreams/commit/31ccc515ce0e337b15f2da3a257b8f274a9239fb)
-- [perf(web): stop re-rendering the player page on unchanged state reports](https://github.com/Viren070/AIOStreams/commit/37ab20fc1618a8027e4deebe4394cc18b8ddc7ef)
-- [fix(android): also count button-only pads as gamepads](https://github.com/Viren070/AIOStreams/commit/77727c2cc2a2a87be520ca15c30688777b9cf302)
-- [fix(presets/meteor): skip "donate" placeholder stream](https://github.com/Viren070/AIOStreams/commit/859e30dc65fdd0be359fd56659471bc298669ff4)
-- [feat(posters): add custom poster URL service (#1739)](https://github.com/Viren070/AIOStreams/commit/dd620f5cdbbc1d85cf4d7b5bfa734d1250c8570a)
-- [fix(android): start passthrough audio before its buffer fills (#1742)](https://github.com/Viren070/AIOStreams/commit/14d9d63fad60bc8884f7b390aaff2f0320616799)
-- [feat(presets): add cinemeta preset (#1740)](https://github.com/Viren070/AIOStreams/commit/4c806af2775ca85414e7bf73dbf4ed28d28afc17)
-- [fix(torrent-galaxy): use torrentgalaxy.online as default domain (#1738)](https://github.com/Viren070/AIOStreams/commit/f651b791b8d19f7ea3295df503f396c660ccab83)
-- [fix(core): only set indexer/addon mediaInfoQuality when languages were returned (#1538)](https://github.com/Viren070/AIOStreams/commit/ed74a3bcafb881738cfd63aac1d93204ed92f0df)
-- [fix(android): start a download's video without waiting for its subtitles (#1720)](https://github.com/Viren070/AIOStreams/commit/0dd6e42f901a8c39d7200bcd09cf51ac43b6c563)
-- [feat(presets/newznab): add SearchNZB indexer (#1701)](https://github.com/Viren070/AIOStreams/commit/07b9861ac6baff4a0e31ba07e7e86f8032b127b5)
-- [fix(jellyfin): rebuild movie-kind watch rows as movies](https://github.com/Viren070/AIOStreams/commit/26a72b681b8a8c5741862d90c8968151e429be76)
-- [fix(web): reopen live sources that end, fail or stall](https://github.com/Viren070/AIOStreams/commit/efb11f31c17eb4a8a3e486ea065afd30730d2e50)
-- [feat(android): load live sources at their live edge](https://github.com/Viren070/AIOStreams/commit/6e56f20abc587103065257bd0cf984a9dd028819)
-- [feat(web): tell the app's player when a source is live](https://github.com/Viren070/AIOStreams/commit/049cd02ecc66502bfc51738c2e4b6384ec51e463)
-- [fix(jellyfin): tell live playback by its item when its version is unknown](https://github.com/Viren070/AIOStreams/commit/c0723d9ec866b407ba69956b91454737b91fcfef)
-- [feat(web): add a start page setting](https://github.com/Viren070/AIOStreams/commit/008eae29a51009af72fbb5e9452eb2de9eaf6150)
-- [feat(web): list every page in the bottom bar and its menu](https://github.com/Viren070/AIOStreams/commit/2c77b3e44e6f4968aa2f36ba1dcd4df104c5f503)
-- [docs: add the bottom bar's page hooks](https://github.com/Viren070/AIOStreams/commit/ad19e87edbd7aa5ee3935013964518251c5f481d)
-- [fix(web): drop a live playback's unsent stop](https://github.com/Viren070/AIOStreams/commit/b475694f0fad94efeb924c7d8bbaaec91797370c)
-
-[Compare c4afd6e...9cd6e24](https://github.com/Viren070/AIOStreams/compare/c4afd6e...9cd6e24)
 
 ---
 
