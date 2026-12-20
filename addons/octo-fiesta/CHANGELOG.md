@@ -2,6 +2,14 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-abef519 — 2026-12-20
+
+- [fix(youtube): renew the visitor when YouTube rejects it (#388)](https://github.com/V1ck3s/octo-fiesta/commit/abef519dcddc0c959b4241fcb11e4494c7b3012b)
+
+[Compare 49695b4...abef519](https://github.com/V1ck3s/octo-fiesta/compare/49695b4...abef519)
+
+---
+
 ## dev-49695b4 — 2026-12-16
 
 - [fix: scrobble songs once they are downloaded](https://github.com/V1ck3s/octo-fiesta/commit/39219566779c9fafc0c3c56470224173bc8614f7)
@@ -127,14 +135,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [fix: distinguish unreachable Subsonic server from invalid credentials](https://github.com/V1ck3s/octo-fiesta/commit/6b81d6795fac5362fcd765127015dc5e84772f5f)
 
 [Compare 7aab826...6b81d67](https://github.com/V1ck3s/octo-fiesta/compare/7aab826...6b81d67)
-
----
-
-## dev-7aab826 — 2026-11-12
-
-- [feat: match library tracks despite edition labels and featured artists](https://github.com/V1ck3s/octo-fiesta/commit/7aab826f13830dd8c5518c1a895666efd88394af)
-
-[Compare 3ef19f6...7aab826](https://github.com/V1ck3s/octo-fiesta/compare/3ef19f6...7aab826)
 
 ---
 
