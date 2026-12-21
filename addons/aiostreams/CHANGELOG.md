@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-8ef5bfb — 2026-12-21
+
+- [refactor(android): put the page behind an interface](https://github.com/Viren070/AIOStreams/commit/9d29e92d86f0f812049ab5fbcb68af596d789ee4)
+- [feat(android): draw the page on TVs with the app's own renderer](https://github.com/Viren070/AIOStreams/commit/5b7f1bc3500fcc7f3aa84f4c103bd4769aabf598)
+- [refactor(web): split media-row into a folder](https://github.com/Viren070/AIOStreams/commit/4a6e324c1d879defca15834904c75b443d0a5f3d)
+- [build(web): add LEAVE_OUT to leave folders out of a standalone build](https://github.com/Viren070/AIOStreams/commit/25a47dbfae5719e19ba8d33c0531e8a4b63edcde)
+- [build(android): make inspectable builds profileable](https://github.com/Viren070/AIOStreams/commit/0adcff850ae441a8b927de7c79e9b8cff7293588)
+- [fix(web): draw grid cells just past the sides of the view](https://github.com/Viren070/AIOStreams/commit/9d3b07042657d717e702fb8fd7c8a1629553aa6b)
+- [perf(web): draw the artwork wash in pieces where no worker can](https://github.com/Viren070/AIOStreams/commit/7a022237f659cedf725d8668e4a32cd0163a28ea)
+- [perf(web): draw fewer cards in rows on TVs](https://github.com/Viren070/AIOStreams/commit/4dac3d18258fffcf4c6c94e88021cabb380331ad)
+- [fix(web): let focus stop at a row still loading](https://github.com/Viren070/AIOStreams/commit/48d3bab496167ee74bd19026956dcca317710596)
+- [feat(android): publish APKs with compressed libraries and update from xz copies](https://github.com/Viren070/AIOStreams/commit/d0438de00fc4ee6677d23b01486b79da230c2738)
+- [fix(web): scroll the settings tabs and content in their own panes](https://github.com/Viren070/AIOStreams/commit/a32287b9935e98ed318e14de8cf7513c82ea942c)
+- [perf(web): render what is under a title's header after it](https://github.com/Viren070/AIOStreams/commit/3a94dcb77c40e629b7780846c773784b103a4643)
+- [fix(web): default the offline cache to 50 MB on TVs](https://github.com/Viren070/AIOStreams/commit/a572eaf493eb0d34b26ba041207521de63661948)
+- [build: fetch the renderer's TV libraries from a pinned release](https://github.com/Viren070/AIOStreams/commit/de9dccd2d3c5c0b3243ccba2065595618c72cbcb)
+- [feat(tizen): add a Tizen app that runs the web app in the renderer](https://github.com/Viren070/AIOStreams/commit/a03ef9ffe1bffe4f000c3cf6c095a9f6044ac1f1)
+- [chore: add the Tizen app to the workspace](https://github.com/Viren070/AIOStreams/commit/12e4918dc82ba5b0d51b0504326f6626bacf4042)
+- [feat(web): add tizen and webos hosts for the TV apps](https://github.com/Viren070/AIOStreams/commit/ff022d407ae397e357e5dcefab77f3476f73b864)
+- [feat(web): hold the splash until the first page's skeletons and pictures are done](https://github.com/Viren070/AIOStreams/commit/896e3dd57fa6fbf589b539692a79c63c778b6f46)
+- [feat(webos)!: add an LG app that runs the web app in the renderer](https://github.com/Viren070/AIOStreams/commit/32d2579de3e5b9472b502014b83060c0972622c8)
+- [chore: add the LG app to the workspace](https://github.com/Viren070/AIOStreams/commit/adb3803239e6afb287b0529c925a286a324407d2)
+
+[Compare da43479...8ef5bfb](https://github.com/Viren070/AIOStreams/compare/da43479...8ef5bfb)
+
+---
+
 ## nightly-da43479 — 2026-12-16
 
 - [fix(remuxdb): send the Dolby Vision compatibility id and drop attachment lists (#2173)](https://github.com/Viren070/AIOStreams/commit/16eb1b308aaae543fbc83344afdb5bb9231047a8)
@@ -213,26 +240,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [chore(l10n): update Greek translation](https://github.com/Viren070/AIOStreams/commit/3720134fc04732aa5f446469ef83fd64cb694f40)
 
 [Compare bdd9cbc...1d680ef](https://github.com/Viren070/AIOStreams/compare/bdd9cbc...1d680ef)
-
----
-
-## nightly-bdd9cbc — 2026-11-08
-
-- [fix(web): let popovers hide the app's video only where they cover it](https://github.com/Viren070/AIOStreams/commit/5820c19ede25802cbc135b20787d875b9f75967b)
-- [fix(web): go up from the guide to the programme's buttons](https://github.com/Viren070/AIOStreams/commit/645059091b021bfc78b03f09011c26edccc46be1)
-- [feat(web): pick the group picker's last group again when the keys come back to it](https://github.com/Viren070/AIOStreams/commit/2f4564f505c694055a75750d75b697538ffbac5d)
-- [feat(web): start live TV without subtitles and keep track picks per channel](https://github.com/Viren070/AIOStreams/commit/7734333e3422f218e119463ac0066e091d130b48)
-- [fix(core): ask live catalogs that take a search for channel matches](https://github.com/Viren070/AIOStreams/commit/8203fc818b5681392581ac863c561e4acc657474)
-- [feat(android): write the app's log to a file that reports read](https://github.com/Viren070/AIOStreams/commit/67cdf5d0762db5f0050a897234e6411b2da5d124)
-- [feat(desktop): fold mpv's log lines by kind and mask logins in links](https://github.com/Viren070/AIOStreams/commit/a2b388fd5adc165667e5a6bbabc8ca96f75d7047)
-- [feat(web): log live recovery's reopens, give-ups and version switches to the app](https://github.com/Viren070/AIOStreams/commit/e1249ac3bdc0f501ced321827a5b680dbdb2bec3)
-- [fix(android): cap the ASS lines kept in the Java heap](https://github.com/Viren070/AIOStreams/commit/0c20dacdf04b76b08454fbe486dacf5af0380d53)
-- [fix(android): read the next engine's description once it has started](https://github.com/Viren070/AIOStreams/commit/970346d7e865f5e656263a6d73845c05915428ee)
-- [feat(jellyfin): skip the subtitle lookup when PlaybackInfo sends SkipSubtitles](https://github.com/Viren070/AIOStreams/commit/5d5f3f0a8d7edc324d75515c3ce6847378b2435b)
-- [feat(web): send SkipSubtitles on version list requests](https://github.com/Viren070/AIOStreams/commit/a51d1d287bd86bec320b9b5a0935ace148869d9b)
-- [docs: describe the SkipSubtitles PlaybackInfo field](https://github.com/Viren070/AIOStreams/commit/bdd9cbc5cd24e1a1190cb841b2493af04d28bb4c)
-
-[Compare 9cd6e24...bdd9cbc](https://github.com/Viren070/AIOStreams/compare/9cd6e24...bdd9cbc)
 
 ---
 
