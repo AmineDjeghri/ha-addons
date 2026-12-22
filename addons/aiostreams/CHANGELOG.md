@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-00440a1 — 2026-12-22
+
+- [fix(web): show the crash dialog before signing in](https://github.com/Viren070/AIOStreams/commit/0bed5705f3061df04353cd5a28bc3688653da523)
+- [docs: describe the LG and Samsung apps and link their downloads](https://github.com/Viren070/AIOStreams/commit/11aed98d2e8addb9f6d92c917deb2cd79cbe1f04)
+- [fix(web): start a focus move from a scrolled-out item at its scroller's edge](https://github.com/Viren070/AIOStreams/commit/de1d389f46a778347ea755b0b01a6bf8bdc13416)
+- [refactor(web): build the apps' bridge into bridge.js](https://github.com/Viren070/AIOStreams/commit/202608cb1ace70a4ed233e7e9da950fa4a4b7c98)
+- [refactor(android): use the web app's bridge.js](https://github.com/Viren070/AIOStreams/commit/c14c2e642507a0b1e3805d033053c842a40ecae5)
+- [refactor(desktop): use the web app's bridge.js](https://github.com/Viren070/AIOStreams/commit/d00ab69f7e061dec2a47c1e273be7fd541314703)
+- [refactor(tizen): use the web app's bridge.js](https://github.com/Viren070/AIOStreams/commit/71b97c021101d3ff02f17199e276667cf7b2c0a0)
+- [refactor(webos): use the web app's bridge.js](https://github.com/Viren070/AIOStreams/commit/d9193062df25d03c977e2e0e4e3c5adc641c74c8)
+- [refactor(web): add host.app in place of appKind()](https://github.com/Viren070/AIOStreams/commit/26a8e36a756b126aa9b85cb55bdc7f481578468a)
+- [feat(web): add a TV layout setting](https://github.com/Viren070/AIOStreams/commit/64bc21f92779b756deae1a9d055389572ee5b59e)
+- [fix(web): show the player settings each app declares](https://github.com/Viren070/AIOStreams/commit/05ffda55a1967562fe1b6f44f395973bcc24da91)
+- [refactor(android): add the player's features and settings to the bridge facts](https://github.com/Viren070/AIOStreams/commit/088aceacfdc048eb678e9aabec9468fe68582ac5)
+- [refactor(desktop): add the player's features and settings to the bridge facts](https://github.com/Viren070/AIOStreams/commit/7c8be3be04f07bbc8f8fae50630c1ea23ce1f45f)
+- [refactor(tizen): add the player's features and settings to the bridge facts](https://github.com/Viren070/AIOStreams/commit/4dd2a76e155c44898d5c92d5391e502818567970)
+- [refactor(webos): add the player's features and settings to the bridge facts](https://github.com/Viren070/AIOStreams/commit/b5e3fd8c644af697cb6cf5c19e9338ed75369650)
+- [refactor(web): add host members for the apps' updates, reports, Discord and window](https://github.com/Viren070/AIOStreams/commit/afed00bab14feefd7d66b799decaf2ff6a4f465e)
+- [refactor(web): read the apps' bridge only in lib/hosts](https://github.com/Viren070/AIOStreams/commit/e8736916bdf1a3a23c0414e19d57214583369414)
+- [refactor(web): replace the remaining host-name checks with host members](https://github.com/Viren070/AIOStreams/commit/9d0a4216d3b9e8b562562d30386e295402733b1a)
+- [fix(android): count only crashed renderer starts as failed](https://github.com/Viren070/AIOStreams/commit/988d975b3678c10258dd7db1caa4ba3dda1c63da)
+- [feat(android): offer the app's own renderer on every device](https://github.com/Viren070/AIOStreams/commit/e58faa9fd0223a85d0571a272d49ea49f477a9ca)
+
+[Compare 8ef5bfb...00440a1](https://github.com/Viren070/AIOStreams/compare/8ef5bfb...00440a1)
+
+---
+
 ## nightly-8ef5bfb — 2026-12-21
 
 - [refactor(android): put the page behind an interface](https://github.com/Viren070/AIOStreams/commit/9d29e92d86f0f812049ab5fbcb68af596d789ee4)
@@ -213,33 +240,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [docs: add a download page and show the app's features on the home page](https://github.com/Viren070/AIOStreams/commit/363ffa12d111b82772673c35014c03ec8cd0acd3)
 
 [Compare 1d680ef...8eb12ba](https://github.com/Viren070/AIOStreams/compare/1d680ef...8eb12ba)
-
----
-
-## nightly-1d680ef — 2026-11-10
-
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/b684eca55710db3c53403a176038025a99c03aac)
-- [chore(l10n): update Norwegian Bokmål translation](https://github.com/Viren070/AIOStreams/commit/d1c7056ba468f26ea41a4a01625f18e44e0c1739)
-- [chore(l10n): update Norwegian Bokmål translation](https://github.com/Viren070/AIOStreams/commit/710ca66f3862a024259c407176770a88e879d969)
-- [chore(l10n): update Spanish translation](https://github.com/Viren070/AIOStreams/commit/dff1d198cd34aeebedc7d5dfa8b8c00826001ff5)
-- [chore(l10n): update translation files](https://github.com/Viren070/AIOStreams/commit/474f92e43e5541c76c24b25cee2134dff93bdc00)
-- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/3d548d4a1938793ea04cbd06b79bcacf017d6d01)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/4374695a9900e200de651497694554f4e2795955)
-- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/bcb8ff3621f5ebbf21c1cf9d9b272555dc4e8b57)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/215d3ae18d3cb465c048c44db3ca82d3c6d803d2)
-- [chore(l10n): update translation files](https://github.com/Viren070/AIOStreams/commit/89accbb6fafedcd10b581724d725e2570b975f72)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/ed9069d6d2a4734f7f3c7fabde61cc069c750177)
-- [chore(l10n): update Indonesian translation](https://github.com/Viren070/AIOStreams/commit/d7232a1735e91531db6332ee8bd41f4d769fdc95)
-- [chore(l10n): update Indonesian translation](https://github.com/Viren070/AIOStreams/commit/e741693ab69269f2f64322bc6b3ea664fc1ad2b9)
-- [chore(l10n): update Polish translation](https://github.com/Viren070/AIOStreams/commit/8bbb86503d7aea2dbe9daf5a581cfee98d7d4fd2)
-- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/e0eb5446b3e10af03aea8f4ff7ef73abe1feb14f)
-- [chore(l10n): update French translation](https://github.com/Viren070/AIOStreams/commit/1f6cdddf7c8df336815f946bf512ddacb603a402)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/af5c3a1f941f9de0b4d56eb04ac6a437cd82cd85)
-- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/d4a90f28cadab3e25266e08bae8c2c1c52ae26ac)
-- [chore(l10n): update German translation](https://github.com/Viren070/AIOStreams/commit/3cd3240b87cffcde3f8c87a454b88a9756db147d)
-- [chore(l10n): update Greek translation](https://github.com/Viren070/AIOStreams/commit/3720134fc04732aa5f446469ef83fd64cb694f40)
-
-[Compare bdd9cbc...1d680ef](https://github.com/Viren070/AIOStreams/compare/bdd9cbc...1d680ef)
 
 ---
 
