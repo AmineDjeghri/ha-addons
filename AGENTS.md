@@ -70,6 +70,11 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
   the upstream image is distroless and unusable as an addon base). `upstream-bump.yml`
   (nightly) owns both files. Add-on-code fixes ship via **manual reinstall** — never
   suffix-patch the version (a suffix makes HA offer an update the bump job would then fight).
+- **Official image plus our integration** (hermes-agent) — the one exception to the no-suffix
+  rule: the first three numbers of `config.yaml version:` are the Hermes image tag pinned in the
+  `Dockerfile`; our own fixes add a fourth (`1.1.1.1`), dropped at the next Hermes release.
+  Never use `-1`: HA reads it as older. A future bump job must compare the first three numbers
+  only, so it never overwrites our fix number.
 
 ## Persistence & containers
 

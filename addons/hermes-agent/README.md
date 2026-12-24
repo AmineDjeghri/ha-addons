@@ -10,7 +10,20 @@ Gateways, restarts and profiles are handled by the image itself. No source patch
 
 ## Options
 
-`env_vars`: a list of `name` / `value` pairs, for example provider API keys.
+| Option | Required | Default | Why |
+|---|---|---|---|
+| `dashboard_username` | Yes, for the dashboard | `admin` | Name you type on the dashboard sign-in page |
+| `dashboard_password` | Yes, for the dashboard | empty | Hermes cannot see your Home Assistant login, so it asks for its own. The dashboard stays off until this is set |
+| `env_vars` | No | empty | `name` / `value` pairs, for example provider API keys |
+
+The sign-in is **not** a Home Assistant account. You choose it here, and it works
+only for this add-on. Home Assistant stores it in the add-on options, which are
+included in backups.
+
+## Version
+
+The first three numbers are the Hermes image version. A fourth number marks our
+own changes on it (`1.1.1.1`).
 
 ## Data
 

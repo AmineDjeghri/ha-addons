@@ -1,6 +1,6 @@
 name: Hermes-agent
 description: The official Hermes Agent image with Home Assistant options and ingress
-version: "1.1.1"
+version: "1.1.1.1"
 slug: hermes-agent
 url: "https://github.com/aminedjeghri/ha-addons/tree/main/addons/hermes-agent"
 stage: experimental
@@ -36,8 +36,12 @@ backup_exclude:
   - .venv
   - __pycache__
 options:
+  dashboard_username: admin
+  dashboard_password: ""
   env_vars: []
 schema:
+  dashboard_username: str
+  dashboard_password: password  # pragma: allowlist secret
   env_vars:
     - name: match(^[A-Za-z_][A-Za-z0-9_]*$)
       value: password
