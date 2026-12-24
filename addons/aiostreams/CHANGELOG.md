@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-a5dd3b7 — 2026-12-24
+
+- [fix(web): give focus back from a calendar day's list, and close it on a pick](https://github.com/Viren070/AIOStreams/commit/df88fa668ef93bfe28d81001c3a5ea4f84fc7531)
+- [feat(web): pick a page's catalog or group from its title, with its controls in one bar](https://github.com/Viren070/AIOStreams/commit/f07d3e0010311427814c445998c06e5919c386af)
+- [feat(web): draw the docked player's video beneath the page](https://github.com/Viren070/AIOStreams/commit/b7be2355b63ac7d0abd3e6d4b35d2a56d17e0464)
+- [feat(web): show the current time on the guide's now line](https://github.com/Viren070/AIOStreams/commit/88288d7737ea6b083bce638be5798e3c7f2e5066)
+- [feat(web): move Back to the page's header before the navigation](https://github.com/Viren070/AIOStreams/commit/a0477ebf99134bae4151a99a46406d148cd2a938)
+- [fix(web): open a Live TV view on the playing channel](https://github.com/Viren070/AIOStreams/commit/3b69592bff8e633f1c259edd2d7eeb7ddf7bebf1)
+- [perf(web): match the window controls' :has() rules by class](https://github.com/Viren070/AIOStreams/commit/46323e8086a5457115a63c0bf9236454f35426b5)
+- [perf(web): measure a docked preview only on scrolls around it](https://github.com/Viren070/AIOStreams/commit/6630935885c611b57a4c8f79d0ffe9c0f2fefcf8)
+- [fix(web): start a player link's query at its first remaining parameter](https://github.com/Viren070/AIOStreams/commit/67998cb63f2799e1154eb0d3e585065062a2ca5d)
+- [fix(web): wait for a title's details when its row copy lists no trailers](https://github.com/Viren070/AIOStreams/commit/dccce42e95b3bba9da24cbe0d8330b8218179285)
+- [fix(web): share the session's server info with the theme styles](https://github.com/Viren070/AIOStreams/commit/50db7398616bf3b33c28389c9c4dd32c4cf18992)
+- [fix(web): save paged lists a page at a time, each read as the list asks for it](https://github.com/Viren070/AIOStreams/commit/ddb6fab3d6ceabd2cf15fe25dae0c936a4572ea4)
+- [fix(web): play a programme's channel live when its catch-up ends while still on air](https://github.com/Viren070/AIOStreams/commit/f7a8f39d491a1e00616f531056f991b9b4b7afec)
+- [fix(web): put back the lines of a WireGuard file typed on one line](https://github.com/Viren070/AIOStreams/commit/998b45ae9ee9e3ad7f3ac7f015d53feb4157a271)
+- [fix(web): remember track picks per movie](https://github.com/Viren070/AIOStreams/commit/1bba69bcb6daa26d07cd7f8c95a55dbedc84e959)
+- [fix(web): open an app link to the page shown in its place](https://github.com/Viren070/AIOStreams/commit/7ff1bda875bdbe39b581e7c9103823652a1a6a88)
+- [fix(web): open a version that never loaded as it first would on the next engine](https://github.com/Viren070/AIOStreams/commit/6fed39f04668ffaeac180e188676fb991fc0d74d)
+- [fix(web): ask for a GPU adapter before playing with WebGPU](https://github.com/Viren070/AIOStreams/commit/a67cb5ebf7281de5e0023f94f344e758cddff7c7)
+- [feat(web): add Hidden page names to the TV rail](https://github.com/Viren070/AIOStreams/commit/a734950d7e5b129ffb099474748446cd0e3a5a99)
+- [perf(web): match the art wash's rules by class](https://github.com/Viren070/AIOStreams/commit/7a53e1c12e152a2732f623ecc0fd3803649e0a98)
+
+[Compare 00440a1...a5dd3b7](https://github.com/Viren070/AIOStreams/compare/00440a1...a5dd3b7)
+
+---
+
 ## nightly-00440a1 — 2026-12-22
 
 - [fix(web): show the crash dialog before signing in](https://github.com/Viren070/AIOStreams/commit/0bed5705f3061df04353cd5a28bc3688653da523)
@@ -213,33 +240,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [chore(l10n): update Arabic translation](https://github.com/Viren070/AIOStreams/commit/e14abea038dcb884d664f00bb2ddfd82801fa298)
 
 [Compare 8eb12ba...89f03f6](https://github.com/Viren070/AIOStreams/compare/8eb12ba...89f03f6)
-
----
-
-## nightly-8eb12ba — 2026-11-14
-
-- [feat(android): add an upscaling network and run ExoPlayer's video through it](https://github.com/Viren070/AIOStreams/commit/8efcbbcbaf10d2e630699bf6b252a5058565f3ef)
-- [feat(android): apply the upscaling network and the user's shaders in mpv](https://github.com/Viren070/AIOStreams/commit/cbe3b3ef4b70eb6592b125cf51f53c0dd2a0cafd)
-- [feat(web): add anime upscaling and mpv shaders to the Android app](https://github.com/Viren070/AIOStreams/commit/3c00dac5553628f575adb5e67aed847701ce5499)
-- [docs: describe anime upscaling and mpv shaders in the Android app](https://github.com/Viren070/AIOStreams/commit/b5a444fe6db5189ea704d9422a86f3180eaa5980)
-- [feat(desktop): apply the upscaling shader in mpv](https://github.com/Viren070/AIOStreams/commit/443c4e8d33ef7425c789c51596893ec6a987e399)
-- [feat(web): offer anime upscaling in the desktop app](https://github.com/Viren070/AIOStreams/commit/4b2359434baf9fef9c1726a0c73b7ccf1c1725ff)
-- [docs: describe anime upscaling in the desktop app](https://github.com/Viren070/AIOStreams/commit/9b4588977c9303ef1015057e85d85cd304ee29e3)
-- [feat(android): show the starting logo until the page draws its splash](https://github.com/Viren070/AIOStreams/commit/b9cb1336b2881154d863048cb57493276f837926)
-- [feat(web): add a launch splash to the standalone build](https://github.com/Viren070/AIOStreams/commit/f2da9cf639307a3b52394aabe273688d82c68589)
-- [fix(android): keep live links out of the stream cache](https://github.com/Viren070/AIOStreams/commit/fe4f916a3bcb7d90ae98f5f43adbfd34b7b7ec27)
-- [feat(core): look up a film's anime ids from the anime database](https://github.com/Viren070/AIOStreams/commit/4ac9da66518f697ab505543ba2d8177e540bdca6)
-- [feat(jellyfin): add anime ids to films fetched on their own](https://github.com/Viren070/AIOStreams/commit/de255a23262b009cc4cfc4c66c73b16efe4adefe)
-- [fix(web): blur unstarted episodes in the calendar](https://github.com/Viren070/AIOStreams/commit/edd0b428d694cd6ee8dd1c0904aa3c262a40bf18)
-- [fix(web): mark the card whose menu is open and leave it unblurred](https://github.com/Viren070/AIOStreams/commit/ca637312a902199608917f72a2b2fc910da5e7a6)
-- [fix(web): focus the item menu's first entry when keys open it](https://github.com/Viren070/AIOStreams/commit/3a4b481dee8ccf2095f8886bc701f0d0ded7d456)
-- [fix(web): clear now playing when leaving the trailers](https://github.com/Viren070/AIOStreams/commit/76f7af913b8f47c9840bb979bab059f052c0c33d)
-- [build(android): update libs for 32-bit unwind tables and Mbed TLS 3.6.7](https://github.com/Viren070/AIOStreams/commit/687faeda5c31221379a468640b1a8ccef0eeedfc)
-- [fix(web): start the back slide only when Back leaves the page](https://github.com/Viren070/AIOStreams/commit/2e25752505d8468a4b3a37fcfb5828f71206fb63)
-- [fix(android): read mpv's versions once and close it off the main thread](https://github.com/Viren070/AIOStreams/commit/9b04b526f0938bcb2662dd5bbec94a306ae103c3)
-- [docs: add a download page and show the app's features on the home page](https://github.com/Viren070/AIOStreams/commit/363ffa12d111b82772673c35014c03ec8cd0acd3)
-
-[Compare 1d680ef...8eb12ba](https://github.com/Viren070/AIOStreams/compare/1d680ef...8eb12ba)
 
 ---
 
