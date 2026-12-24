@@ -1,0 +1,19 @@
+name: Hermes-agent
+description: The official Hermes Agent image with Home Assistant options and ingress
+version: "1.1.1"
+slug: hermes-agent
+url: "https://github.com/aminedjeghri/ha-addons/tree/main/addons/hermes-agent"
+stage: experimental
+arch:
+  - amd64
+  - aarch64
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:robot
+options:
+  env_vars: []
+schema:
+  env_vars:
+    - name: match(^[A-Za-z_][A-Za-z0-9_]*$)
+      value: password
