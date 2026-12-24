@@ -14,9 +14,15 @@ Gateways, restarts and profiles are handled by the image itself. No source patch
 
 ## Data
 
-Everything Hermes keeps is in `/data/hermes`. It is included in Home Assistant
-backups and **deleted on uninstall**. Files written to the agent's `~` (`/opt/data`)
-do not survive a rebuild.
+| What | Where | In backups |
+|---|---|---|
+| Hermes and its tools | Inside the image | No |
+| Config, keys, memories, skills, sessions, `~` | `/opt/data` | Yes |
+| Your repositories | `/opt/data/workspace` | Yes |
+| Downloads and caches (`installs`, `tools`, `lsp`, package stores, `node_modules`, `.venv`) | `/opt/data` | No |
+
+`/opt/data` is the add-on's config folder. From the Advanced SSH add-on it is
+`/addon_configs/<repository>_hermes-agent`.
 
 ## Not included
 

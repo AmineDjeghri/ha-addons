@@ -12,9 +12,6 @@ def environment(options, base):
     env.update({item["name"]: item["value"] for item in options.get("env_vars", [])})
     env.update(
         {
-            # /data persists and is in Home Assistant backups.
-            "HERMES_HOME": "/data/hermes",
-            "HERMES_WRITE_SAFE_ROOT": "/data/hermes",
             # Loopback only: ingress is the sole way in, behind Home Assistant's login.
             "HERMES_DASHBOARD": "1",
             "HERMES_DASHBOARD_HOST": "127.0.0.1",
