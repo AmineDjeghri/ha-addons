@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1.6
+
+- `uv` and `chromium` are on `PATH`.
+
 ## 1.1.1.5
 
 - Only the Webapp has an optional host port.

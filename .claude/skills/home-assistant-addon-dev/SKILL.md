@@ -118,7 +118,11 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
   `some_password: str?` trips "Secret Keyword" even with an empty default. Fix with an inline
   `# pragma: allowlist secret` on that exact line only (not on unrelated defaults).
 - **Keep add-ons thin:** wrap the official upstream image, use the app's own config and mechanisms, no patches or
-  extra supervisor (`references/thin-wrapper-and-backups.md`).
+  extra supervisor (`references/thin-wrapper-and-backups.md`). Acceptable addition: a `RUN ln -s` into
+  `/usr/local/bin` for a tool the image already ships but leaves off `PATH`, so user scripts need no layout-dependent
+  paths. Tools the image lacks go in the persistent `~/.local/bin`, not the build.
+- **Icon and logo** (`icon.png` 128px, `logo.png` 250px) come from the upstream app's own assets, never a drawn
+  substitute; name the source file when reporting.
 - **CI only runs where a workflow's `paths:` says so.** There is no repo-wide CI (see
   `AGENTS.md`); each add-on needs its own workflow (`references/addon-ci-build-gate.md`) or relies
   on manual review. Path-filter and multi-job-push

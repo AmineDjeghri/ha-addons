@@ -1,6 +1,6 @@
 name: Hermes-agent
 description: The official Hermes Agent image with Home Assistant ingress
-version: "1.1.1.5"
+version: "1.1.1.6"
 slug: hermes-agent
 url: "https://github.com/aminedjeghri/ha-addons/tree/main/addons/hermes-agent"
 stage: experimental
