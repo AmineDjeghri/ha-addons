@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1.7
+
+- No longer marked experimental.
+
 ## 1.1.1.6
 
 - `uv` and `chromium` are on `PATH`.

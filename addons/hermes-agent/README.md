@@ -1,4 +1,4 @@
-# Hermes-agent (experimental)
+# Hermes-agent
 
 The official [Hermes Agent](https://hub.docker.com/r/nousresearch/hermes-agent) image,
 unchanged, with its Webapp in the Home Assistant sidebar.
