@@ -317,13 +317,23 @@ jobs:
           sed -i "s|^version: .*|version: \"${NEW}\"|" addons/hermes-agent/config.yaml
           sed -i "s|hermes-agent:v${OLD}$|hermes-agent:v${NEW}|" addons/hermes-agent/Dockerfile
 
+          # Release notes, headings demoted so only version entries start with "## "
+          BODY=$(curl -sL -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/NousResearch/hermes-agent/releases/tags/v${NEW}" \
+            | jq -r '.body // "Release notes not available."' \
+            | tr -d '\r' | sed 's/^#/###/')
+
           NEW_DATE=$(date +%F)
           {
             echo "# Changelog"
             echo ""
+            echo "For full upstream release notes see the [official Hermes Agent releases](https://github.com/NousResearch/hermes-agent/releases)."
+            echo ""
             echo "## ${NEW} — ${NEW_DATE}"
             echo ""
-            echo "[Hermes Agent v${NEW} release notes](https://github.com/NousResearch/hermes-agent/releases/tag/v${NEW})"
+            echo "${BODY}"
+            echo ""
+            echo "[Hermes Agent v${NEW} release](https://github.com/NousResearch/hermes-agent/releases/tag/v${NEW})"
             echo ""
             # Previous sections (max 9): lines after the first '## ' heading
             awk '/^## /{count++} count>=1 && count<=9{print}' addons/hermes-agent/CHANGELOG.md

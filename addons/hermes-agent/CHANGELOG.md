@@ -1,5 +1,7 @@
 # Changelog
 
+For full upstream release notes see the [official Hermes Agent releases](https://github.com/NousResearch/hermes-agent/releases).
+
 ## 1.1.1.7
 
 - No longer marked experimental.
@@ -33,3 +35,4 @@
 ## 1.1.1
 
 - Experimental add-on on the official Hermes Agent v1.1.1 image.
+- [Hermes Agent v1.1.1 release notes](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1)
