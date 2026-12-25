@@ -27,6 +27,20 @@ Edit a `webapp:` or `dashboard:` block that is already there instead of adding a
 second one. Until then the sidebar page shows "502 Bad Gateway". No port is
 published. `config.yaml` is included in backups.
 
+## Writing to media
+
+Hermes runs as user `10000`, never as `root`. It can read `/media`, but it cannot
+change folders that belong to `root`. If Hermes must write somewhere (for example
+a music library it tags or downloads into), run this once in the Advanced SSH
+add-on:
+
+```bash
+chown -R 10000:10000 /media/music
+```
+
+Only do it for folders Hermes writes to. Add-ons running as `root` keep their access.
+Folders that another program creates there later belong to it again.
+
 ## Version
 
 The first three numbers are the Hermes image version. A fourth number marks our
@@ -39,6 +53,7 @@ own changes on it (`1.1.1.1`).
 | Hermes and its tools | Inside the image | No |
 | Config, keys, memories, skills, sessions, `~` | `/opt/data` | Yes |
 | Your repositories | `/opt/data/workspace` | Yes |
+| Home Assistant media | `/media` | No, not part of the add-on |
 | Downloads and caches (`installs`, `tools`, `lsp`, package stores, `node_modules`, `.venv`) | `/opt/data` | No |
 
 `/opt/data` is the add-on's config folder. From the Advanced SSH add-on it is

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1.3
+
+- `/media` is available to Hermes.
+
 ## 1.1.1.2
 
 - The sidebar page is now the Webapp; the deprecated dashboard is no longer started.
