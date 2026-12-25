@@ -1,24 +1,31 @@
 # Hermes-agent — experimental
 
 The official [`nousresearch/hermes-agent`](https://hub.docker.com/r/nousresearch/hermes-agent)
-image, plus two things Home Assistant needs:
+image, run as a Home Assistant add-on with the Webapp in the sidebar.
 
-- add-on options become environment variables (`run.py`);
-- the dashboard is reachable through ingress (`nginx.conf`).
+Hermes runs as the image ships it. No source patches, no proxy, no wrapper, no add-on options:
+settings live in `config.yaml` and keys in `.env`, both in the add-on config folder.
 
-Gateways, restarts and profiles are handled by the image itself. No source patches.
+## Webapp setup
 
-## Options
+The sidebar page is the Hermes Webapp. Hermes cannot see your Home Assistant login,
+so the Webapp asks for its own; it is **not** a Home Assistant account. Add this once
+to `config.yaml` in the add-on config folder (see [Data](#data)), then restart:
 
-| Option | Required | Default | Why |
-|---|---|---|---|
-| `dashboard_username` | Yes, for the dashboard | `admin` | Name you type on the dashboard sign-in page |
-| `dashboard_password` | Yes, for the dashboard | empty | Hermes cannot see your Home Assistant login, so it asks for its own. The dashboard stays off until this is set |
-| `env_vars` | No | empty | `name` / `value` pairs, for example provider API keys |
+```yaml
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 9120
+dashboard:
+  basic_auth:          # the Webapp uses this login too
+    username: hermes
+    password: "choose-one"  # pragma: allowlist secret
+```
 
-The sign-in is **not** a Home Assistant account. You choose it here, and it works
-only for this add-on. Home Assistant stores it in the add-on options, which are
-included in backups.
+Edit a `webapp:` or `dashboard:` block that is already there instead of adding a
+second one. Until then the sidebar page shows "502 Bad Gateway". No port is
+published. `config.yaml` is included in backups.
 
 ## Version
 
@@ -39,7 +46,7 @@ own changes on it (`1.1.1.1`).
 
 ## Not included
 
-Web terminal, OpenAI API port, Desktop backend, Webapp, Homebrew, Go, and choosing
+Web terminal, OpenAI API port, Desktop backend, the deprecated dashboard, Homebrew, Go, and choosing
 a Hermes git ref. The Hermes version is the image tag.
 
 ## Trying it next to another Hermes add-on
@@ -50,7 +57,7 @@ token: two gateways cannot share one.
 ## Checklist
 
 1. The add-on starts and the log shows the gateway running under s6.
-2. The dashboard opens from the sidebar, and the chat tab connects.
-3. Create a second profile and start its gateway.
-4. Restart one profile's gateway; the other keeps running.
+2. The Webapp opens from the sidebar, and a chat answers.
+3. Create a second profile. The same gateway serves it.
+4. Restart the gateway from the Webapp; it comes back and serves every profile.
 5. Restart the add-on; both profiles and their data come back.

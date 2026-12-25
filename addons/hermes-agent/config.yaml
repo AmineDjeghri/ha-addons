@@ -1,6 +1,6 @@
 name: Hermes-agent
-description: The official Hermes Agent image with Home Assistant options and ingress
-version: "1.1.1.1"
+description: The official Hermes Agent image with Home Assistant ingress
+version: "1.1.1.2"
 slug: hermes-agent
 url: "https://github.com/aminedjeghri/ha-addons/tree/main/addons/hermes-agent"
 stage: experimental
@@ -9,7 +9,8 @@ arch:
   - aarch64
 init: false
 ingress: true
-ingress_port: 8099
+# The Webapp's own port (webapp.port). Home Assistant sends the proxy headers Hermes reads.
+ingress_port: 9120
 panel_icon: mdi:robot
 # The add-on's own config folder, where the image already keeps data and `~`.
 map:
@@ -23,25 +24,11 @@ backup_exclude:
   - "*_hermes-agent/tools"
   - "*_hermes-agent/lsp"
   - "*_hermes-agent/cache/uv"
-  - "*_hermes-agent/cache/pnpm"
   - "*_hermes-agent/cache/scratch"
-  - "*_hermes-agent/profiles/*/lsp"
-  - "*_hermes-agent/profiles/*/cache/uv"
-  - "*_hermes-agent/profiles/*/cache/scratch"
   - "*_hermes-agent/.cache"
-  - "*_hermes-agent/.npm"
   - "*_hermes-agent/.local/share/uv"
-  - "*_hermes-agent/.local/share/pnpm"
   - node_modules
   - .venv
   - __pycache__
-options:
-  dashboard_username: admin
-  dashboard_password: ""
-  env_vars: []
-schema:
-  dashboard_username: str
-  dashboard_password: password  # pragma: allowlist secret
-  env_vars:
-    - name: match(^[A-Za-z_][A-Za-z0-9_]*$)
-      value: password
+options: {}
+schema: {}
