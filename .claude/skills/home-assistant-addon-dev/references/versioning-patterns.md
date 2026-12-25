@@ -103,11 +103,7 @@ base images:
 
 ## Upstream image plus own integration code
 
-When the add-on carries its own login, ingress or backup setup and changes often, the user wants `version:` to
-follow upstream with an own fix number: `<upstream>.<n>` (`1.2.3.1`), dropped at the next upstream release.
-Record the exception in `AGENTS.md`. A bump job must compare only the upstream segments so it never overwrites
-the fix number. Take `<upstream>` from the image tag actually pinned (the latest release tag), not from the
-upstream package's `pyproject.toml`, which can lag.
+`version:` is `<upstream>.<n>`, with `<upstream>` from the pinned image tag; record the exception in `AGENTS.md`.
 
 ## Verifying a config surface stays in sync with upstream
 
@@ -140,10 +136,7 @@ ignore them.
 
 ## Supervisor mechanics worth knowing
 
-- Do not assume any differing string shows an Update button: HA's update entity compares with AwesomeVersion
-  when it can parse both strings, so `1.2.3-1` reads as older than `1.2.3` while `1.2.3.1` reads as newer.
-  Check a new suffix scheme against AwesomeVersion (source checkout on `sys.path`, no install needed)
-  before recommending it.
+- HA compares versions with AwesomeVersion: `1.2.3-1` is older than `1.2.3`, `1.2.3.1` is newer.
 - Version validation is lenient (`AwesomeVersion()` with no format constraint).
 - A `CHANGELOG.md` in the add-on folder auto-enables its Changelog tab; the frontend parses
   `## <version>` headings, so keep the heading in sync with `config.yaml version` and keep the
