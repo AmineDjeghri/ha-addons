@@ -38,7 +38,8 @@ whenever the two could drift.
   - `addon_config` (mounted at `/config` inside the container, backed by
     `/addon_configs/<repo>_<slug>` on the host — see `references/haos-app-config-paths.md` for the
     host-vs-container naming split) — for files a human provides or inspects (user config, a
-    browsable DB/log). User-writable, so never home a live SQLite DB here.
+    browsable DB/log). User-writable, so hand edits can corrupt a live database; home app data here only as a
+    stated trade-off (browsable, copyable, the path an upstream image expects).
   - `homeassistant_config` — HA's own config tree (`secrets.yaml`, `.storage`). Read-only when an
     add-on must consume it; never a place to write add-on state.
   - `share` / `media` — cross-add-on data.
@@ -81,12 +82,25 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
    `git push` (see the repo-conventions skill for the general PR flow), open the PR with `gh pr
    create` (title = conventional commit, squash-merge uses it as the commit message), merge to
    `main`.
-4. **Releasing:** bump `version` in `config.yaml` — HA compares this string for exact inequality,
-   not semver, so any change works; no update banner appears if it's unchanged even when `map:` or
-   other config did change.
+4. **Releasing:** bump `version` in `config.yaml`; no update banner appears if it is unchanged, even when
+   `map:` or options did change. The new string must also sort as newer: HA's update entity orders versions
+   with AwesomeVersion, which reads a hyphen suffix (`1.2.3-1`) as older than `1.2.3`, so no update is
+   offered. For own fixes on an upstream version add a fourth segment (`1.2.3.1`), only where `AGENTS.md`
+   allows it.
 
 ## Pitfalls
 
+- **Don't mirror an app setting as an add-on option.** If the app reads it from its own config file, leave it
+  there: two places for one setting confuse the user. Removing a shipped option is a breaking change; note it
+  in the CHANGELOG.
+- **Explain add-on choices in plain terms**: what the user has to do, what you will do, and where each file lives
+  on both the host and container side (`/data` and the app's data folder are easy to confuse).
+- **Keep an add-on README short and task-ordered** (Setup steps, Files/paths, Backups, Version). Leave out
+  design rationale, "not included" lists and test checklists, because the user reads it to install and
+  configure. For each value in a config snippet, say whether the installer chooses it or keeps it as is (a fixed
+  Supervisor address looks machine-specific otherwise).
+- **README option docs are a table** with `Option | Required | Default | Why` columns; the user wants to see
+  at a glance which options are mandatory and why each exists.
 - **`run.sh` is committed as `100644`**, made executable by the Dockerfile
   (`COPY run.sh /` + `RUN chmod a+x /run.sh` + `ENTRYPOINT`) — never `chmod +x` it in git (causes
   mode-noise diffs). If `git status` shows every file modified, run
@@ -112,6 +126,24 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
 - **detect-secrets flags option *keywords*, not just values** — a schema line like
   `some_password: str?` trips "Secret Keyword" even with an empty default. Fix with an inline
   `# pragma: allowlist secret` on that exact line only (not on unrelated defaults).
+- **Use the upstream app's native mechanisms before adding add-on code.** The user wants a thin add-on: no
+  parallel supervisor, logger or source patch when the app already drives a standard one, because each duplicate
+  breaks on upstream changes. Check for an official upstream image and wrap it before building your own, and keep
+  rebuildable files out of backed-up mounts: `references/thin-wrapper-and-backups.md`. For process lifecycle see
+  `references/s6-native-supervision.md`. When asked whether a change is over-engineered, compare it with the
+  repo's simplest wrapper add-ons, not only with the code it replaces.
+- **Answering review feedback on an add-on PR.** Map every point to a diff hunk and a test that fails without the
+  fix, and read the whole path past the change (fall-throughs, older upstream versions, updater restore) before
+  reporting it done; the user expects that mistake check unprompted. When the design changes, rewrite the PR
+  description with the push and keep the reply brief, naming what is unverified.
+- **Patching an upstream checkout from the add-on (source patcher), when nothing native fits.** Patch the narrowest dispatch point, not
+  shared detection (one verb in one function, not a global "am I under s6" probe): global changes alter every
+  other command and invite supervisor races. Anchor on a regex, warn and leave the file alone on drift, keep it
+  idempotent with a marker, and register the file in the update-restore path list so source updates can revert
+  it. Test against a copy of the real installed upstream file (patch, `py_compile`), not only a trimmed snippet,
+  and read the upstream version actually installed. When the add-on supervises processes itself, keep that
+  supervisor the only thing that respawns them. Full procedure (error-branch insertion, contract gating, both
+  update modes, tests): `references/upstream-source-patching.md`.
 - **CI only runs where a workflow's `paths:` says so.** There is no repo-wide CI (see
   `AGENTS.md`); each add-on needs its own workflow (`references/addon-ci-build-gate.md`) or relies
   on manual review. Path-filter and multi-job-push
@@ -124,6 +156,12 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
 - `references/addon-capability-hygiene.md` — evidence procedure for adding or removing a `map:` entry.
 - `references/haos-app-config-paths.md` — the host-vs-container config-path naming split
   (`app_configs`/`addon_configs`) and why a host-side path silently resolves to nothing in-container.
+- `references/upstream-source-patching.md` — procedure for patching an upstream checkout at startup: patch
+  point, contract gating, restore/update-mode handling, tests.
+- `references/s6-native-supervision.md` — registering s6 slots so the app's own lifecycle commands work,
+  naming hazards, and testing on real s6 without Docker.
+- `references/thin-wrapper-and-backups.md` — wrapping an official image, ingress without a proxy, storage layout,
+  image size in backups, auditing backup size.
 - `references/addon-ci-build-gate.md` — per-add-on CI build + smoke-test workflow shape, including
   the mandatory fake-Supervisor-API pattern for bashio add-ons.
 - `references/ci-automation-pitfalls.md` — why upstream-bump jobs silently stop pushing, and why

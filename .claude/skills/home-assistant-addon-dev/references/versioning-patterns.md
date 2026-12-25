@@ -101,6 +101,14 @@ base images:
 - No shell means no `docker exec` debugging — `docker logs` + `docker cp` are the tools; the CI
   smoke test mounts `/data/options.json` directly rather than needing a fake Supervisor.
 
+## Upstream image plus own integration code
+
+When the add-on carries its own login, ingress or backup setup and changes often, the user wants `version:` to
+follow upstream with an own fix number: `<upstream>.<n>` (`1.2.3.1`), dropped at the next upstream release.
+Record the exception in `AGENTS.md`. A bump job must compare only the upstream segments so it never overwrites
+the fix number. Take `<upstream>` from the image tag actually pinned (the latest release tag), not from the
+upstream package's `pyproject.toml`, which can lag.
+
 ## Verifying a config surface stays in sync with upstream
 
 Tracking the image/package version is only half the job — after a bump (especially onto a
@@ -132,8 +140,10 @@ ignore them.
 
 ## Supervisor mechanics worth knowing
 
-- Update detection is plain string inequality (`self.version != self.latest_version`), not
-  semver — any differing string (`dev-abc1234`) triggers the Update button.
+- Do not assume any differing string shows an Update button: HA's update entity compares with AwesomeVersion
+  when it can parse both strings, so `1.2.3-1` reads as older than `1.2.3` while `1.2.3.1` reads as newer.
+  Check a new suffix scheme against AwesomeVersion (source checkout on `sys.path`, no install needed)
+  before recommending it.
 - Version validation is lenient (`AwesomeVersion()` with no format constraint).
 - A `CHANGELOG.md` in the add-on folder auto-enables its Changelog tab; the frontend parses
   `## <version>` headings, so keep the heading in sync with `config.yaml version` and keep the
