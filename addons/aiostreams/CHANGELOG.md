@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-3afcd3f — 2026-12-25
+
+- [fix(web): leave out a download's time left under a minute](https://github.com/Viren070/AIOStreams/commit/bbfa715a157a7df0142337609a0752e8bad2a68a)
+- [fix(web): move side panels in by the safe area](https://github.com/Viren070/AIOStreams/commit/b59327c193e993a8f794bb2548abce448d15aad8)
+- [feat(web): add the iOS and Apple TV hosts](https://github.com/Viren070/AIOStreams/commit/7960d4ca63fab51f6cd33ebd9218fffedd305818)
+- [feat(web): add SenPlayer and VidHub to the link players](https://github.com/Viren070/AIOStreams/commit/961bd420dc10dfba1e54d23eae8061c4a7502f1e)
+- [feat(apple): add the iOS and Apple TV apps](https://github.com/Viren070/AIOStreams/commit/cb073699620707a14dab61aba90c9801f1a51c31)
+- [fix(android): retry a download's subtitles and artwork only twice](https://github.com/Viren070/AIOStreams/commit/5f8ddbced8b1bf8631825254970681a063b39df8)
+- [fix(desktop): retry a download's subtitles and artwork only twice](https://github.com/Viren070/AIOStreams/commit/9a96729c87c63b43870b1ada62037617e58ae495)
+- [fix(web): send the TV home screen's list only while signed in](https://github.com/Viren070/AIOStreams/commit/6506f3ca2c79a971e3ccb69d4e31b2a1286696ad)
+- [docs: describe the iOS and Apple TV apps and link their downloads](https://github.com/Viren070/AIOStreams/commit/5fed507f482bd9a51d8500175a03b0140ca8ff6a)
+- [ci(apple): build and publish the iOS and Apple TV apps](https://github.com/Viren070/AIOStreams/commit/59bae65837dff21d3ab616bb6cb4176030ba4215)
+- [fix(web): send the subtitle font to the renderer's libass canvas](https://github.com/Viren070/AIOStreams/commit/e0f7a17f3dff1237463fbcdf8998ae44ca9b7768)
+- [chore: update the renderer to v0.8.0](https://github.com/Viren070/AIOStreams/commit/3fd51f9ed80187fd98d906c1b0690d01809ffbda)
+- [ci: run server nightlies one at a time](https://github.com/Viren070/AIOStreams/commit/d692eb79b5d66f4dc634f34a2f0471a18764503b)
+- [ci(desktop): list the AppImage's slim packages without GitHub's API](https://github.com/Viren070/AIOStreams/commit/0de13354d199f8dbc1c2bf950ca27e24e6907b62)
+- [ci: update vpk, cargo-about and .NET](https://github.com/Viren070/AIOStreams/commit/db4260ee9dbcc6e09650e6116bacaac3efeb7d72)
+- [ci: rework what the workflows cache](https://github.com/Viren070/AIOStreams/commit/d74d2139c8ce42ee54b7f746fdb9cc73bf4a5a48)
+- [fix(web): mark the settings columns with data-nav-pane](https://github.com/Viren070/AIOStreams/commit/30fdd6b5dae8e2bfce187ba617b8c597757c6e51)
+- [fix(web): let left and right leave a field from its text's ends in the TV layout](https://github.com/Viren070/AIOStreams/commit/29233ca6d5df3a51dbf9ee8804f7813592812369)
+- [fix(web): scroll the open dialog on up and down when focus is outside it](https://github.com/Viren070/AIOStreams/commit/ff252d194c360f0b1fa442a9731713a1e3acb070)
+- [fix(web): clear data-nav-out from cards whose content is dropped](https://github.com/Viren070/AIOStreams/commit/6e82c42d912a54ee869025afa341626f507d8b04)
+
+[Compare a5dd3b7...3afcd3f](https://github.com/Viren070/AIOStreams/compare/a5dd3b7...3afcd3f)
+
+---
+
 ## nightly-a5dd3b7 — 2026-12-24
 
 - [fix(web): give focus back from a calendar day's list, and close it on a pick](https://github.com/Viren070/AIOStreams/commit/df88fa668ef93bfe28d81001c3a5ea4f84fc7531)
@@ -213,33 +240,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [perf(media-info): read streams and frames in one ffprobe run](https://github.com/Viren070/AIOStreams/commit/61606ac5fa247dd9f5261263ec325ab8bf1ae682)
 
 [Compare 89f03f6...7a4f0e4](https://github.com/Viren070/AIOStreams/compare/89f03f6...7a4f0e4)
-
----
-
-## nightly-89f03f6 — 2026-11-25
-
-- [Merge pull request #1800 from Viren070/weblate-aiostreams-web-app](https://github.com/Viren070/AIOStreams/commit/fdb611832a3d43bb35582374c60764a31f07a920)
-- [chore(smart-tv): update the web app (#1786)](https://github.com/Viren070/AIOStreams/commit/3727a19195de932b99f33089735a20add12d48bf)
-- [chore(desktop): update the web app (#1788)](https://github.com/Viren070/AIOStreams/commit/fb075f1e10a00f7a4fecc93b406846a4c25fe9c8)
-- [chore(android): update the web app (#1787)](https://github.com/Viren070/AIOStreams/commit/774f341dd6835172395c66b1912d8d18099f509b)
-- [chore(smart-tv): release 0.10.0 (#1801)](https://github.com/Viren070/AIOStreams/commit/b430d1a5b3b99f2c39327e41608a1749e6601488)
-- [chore(desktop): release 0.25.0 (#1794)](https://github.com/Viren070/AIOStreams/commit/b34152eeeed0046d6727da18d52005d1e6378657)
-- [chore(android): release 0.15.0 (#1802)](https://github.com/Viren070/AIOStreams/commit/7f503d67c0de6cf2b7e67badc826ec890d830d32)
-- [chore: release 2.38.0 (#1654)](https://github.com/Viren070/AIOStreams/commit/0f1a7cfca667ce8704a3ac7777e19d9596f26744)
-- [chore(l10n): update German translation](https://github.com/Viren070/AIOStreams/commit/7178f0c5bb97e8e74b4a99a017c554b86c34e59c)
-- [chore(l10n): add Romanian translation](https://github.com/Viren070/AIOStreams/commit/18ad2582741c93de52cb29743cd427134cc63bd8)
-- [chore(l10n): add Romanian translation](https://github.com/Viren070/AIOStreams/commit/4d6b4da745e5763c5e3a19d436e5d6c3330fdf33)
-- [chore(l10n): update Romanian translation](https://github.com/Viren070/AIOStreams/commit/36b93ba4a152c2dc48259df7c82687389a6279ec)
-- [chore(l10n): update translation files](https://github.com/Viren070/AIOStreams/commit/99883beaca40ba2a1bfbdd155e52ee4b19ca0cb1)
-- [chore(l10n): add Arabic translation](https://github.com/Viren070/AIOStreams/commit/96ea044642b87586df4e60cf01acfe34e01b390c)
-- [chore(l10n): add Arabic translation](https://github.com/Viren070/AIOStreams/commit/f1daa59460ca70a1444419982ed906e4de87cc19)
-- [chore(l10n): update Romanian translation](https://github.com/Viren070/AIOStreams/commit/d0d37e7bc39fd1d4689905fd078fc77e7992db4f)
-- [chore(l10n): update Romanian translation](https://github.com/Viren070/AIOStreams/commit/7487a6af6ac41c80561b6ed48fc2484d645f8f19)
-- [chore(l10n): update Arabic translation](https://github.com/Viren070/AIOStreams/commit/71a73748538dcae927ed82b071a92e477dea5809)
-- [chore(l10n): update Arabic translation](https://github.com/Viren070/AIOStreams/commit/9bd3be34e855a0f836c6c6349316e267f868656f)
-- [chore(l10n): update Arabic translation](https://github.com/Viren070/AIOStreams/commit/e14abea038dcb884d664f00bb2ddfd82801fa298)
-
-[Compare 8eb12ba...89f03f6](https://github.com/Viren070/AIOStreams/compare/8eb12ba...89f03f6)
 
 ---
 
