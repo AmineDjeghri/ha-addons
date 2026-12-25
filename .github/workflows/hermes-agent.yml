@@ -1,0 +1,82 @@
+name: "👷 Hermes Agent — Validate & Build"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "addons/hermes-agent/**"
+      - ".github/workflows/hermes-agent.yml"
+      - ".github/workflows/upstream-bump.yml"
+  pull_request:
+    paths:
+      - "addons/hermes-agent/**"
+      - ".github/workflows/hermes-agent.yml"
+      - ".github/workflows/upstream-bump.yml"
+
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.15"
+
+      - name: pre-commit (addon files only)
+        run: |
+          pip install pre-commit
+          pre-commit run --files addons/hermes-agent/* .github/workflows/hermes-agent.yml
+
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Build addon image
+        run: docker build -t hermes-agent-test addons/hermes-agent
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f hermes-smoke >/dev/null 2>&1 || true' EXIT
+
+          # The config.yaml from the README, on an empty data folder
+          mkdir /tmp/hermes-data
+          cat > /tmp/hermes-data/config.yaml <<'YAML'
+          webapp:
+            enabled: true
+            host: 0.0.0.0
+            port: 9120
+          dashboard:
+            basic_auth:
+              username: hermes
+              password: "ci-test-password"  # pragma: allowlist secret
+          YAML
+
+          docker run -d --name hermes-smoke -p 9120:9120 \
+            -v /tmp/hermes-data:/opt/data hermes-agent-test gateway run
+
+          echo "Waiting for the Webapp ..."
+          code=""
+          for _ in $(seq 1 120); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9120/ || true)"
+            [[ "$code" =~ ^(200|302)$ ]] && break
+            sleep 2
+          done
+          if ! [[ "$code" =~ ^(200|302)$ ]]; then
+            echo "Webapp never answered (last: $code)"
+            docker logs hermes-smoke
+            exit 1
+          fi
+
+          docker exec hermes-smoke uv --version
+          docker exec hermes-smoke chromium --version

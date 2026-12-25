@@ -30,14 +30,15 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 
 ## CI reality — know what is NOT checked
 
-- There is no repo-wide CI. PRs touching `hermes-agent`, `octo-fiesta`, `live-tv` or the workflows run **zero
+- There is no repo-wide CI. PRs touching `octo-fiesta`, `live-tv` or the workflows run **zero
   automated checks**. Manual verification is the only gate: pre-commit hooks locally, `bash -n`
   on shell, YAML validity, careful diff review. Never tell the user "CI will verify this" for
   those PRs.
-- **Exception: `mediaflow-proxy-light` and `aiostreams`** each have their own workflow
-  (`mediaflow-proxy-light.yml`, `aiostreams.yml`) — they run pre-commit + a real `docker build`
+- **Exception: `mediaflow-proxy-light`, `aiostreams` and `hermes-agent`** each have their own workflow
+  (`mediaflow-proxy-light.yml`, `aiostreams.yml`, `hermes-agent.yml`) — they run pre-commit + a real `docker build`
   with a smoke test (mediaflow: health, auth 401/200, streaming through the proxy; aiostreams:
-  options bootstrap, `/api/v1/status`, configure page, SQLite persistence in `/data`) on PRs
+  options bootstrap, `/api/v1/status`, configure page, SQLite persistence in `/data`; hermes-agent:
+  Webapp answers, `uv` and `chromium` run) on PRs
   touching their add-on folder, and on pushes to `main` only (not arbitrary branch pushes —
   Renovate's rebase force-pushes used to trigger these for unrelated diffs). Those add-ons'
   PRs DO get automated checks; everything else still relies on manual verification.
@@ -46,7 +47,7 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 
 ## Versioning — by add-on type (do not guess)
 
-- The four `upstream-bump.yml` jobs run as a `needs:` chain (each `if: always()` so one
+- The five `upstream-bump.yml` jobs run as a `needs:` chain (each `if: always()` so one
   add-on's failure doesn't skip the rest), so only one job pushes to `main` at a time and a
   bump can no longer be discarded by a concurrent push.
 
@@ -73,8 +74,8 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 - **Official image plus our integration** (hermes-agent) — the one exception to the no-suffix
   rule: the first three numbers of `config.yaml version:` are the Hermes image tag pinned in the
   `Dockerfile`; our own fixes add a fourth (`1.1.1.1`), dropped at the next Hermes release.
-  Never use `-1`: HA reads it as older. A future bump job must compare the first three numbers
-  only, so it never overwrites our fix number.
+  Never use `-1`: HA reads it as older. `upstream-bump.yml` owns the `Dockerfile` tag and, on a new release,
+  `config.yaml version:`; it compares the `Dockerfile` tag only, so it never overwrites our fix number.
 
 ## Persistence & containers
 
