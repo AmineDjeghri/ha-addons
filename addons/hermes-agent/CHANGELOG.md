@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1.4
+
+- Optional host ports for the Webapp, the API and the Alexa handler (off by default).
+
 ## 1.1.1.3
 
 - `/media` is available to Hermes.

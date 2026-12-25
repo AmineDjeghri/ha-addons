@@ -9,7 +9,7 @@ exists; Claude Code reads this file natively.
 
 A **multi-add-on** Home Assistant repository. Each add-on is fully self-contained under
 `addons/<slug>/` (`config.yaml`, `Dockerfile`, `build.json` when image-based, `run.sh`,
-`README.md`). Current add-ons: `aiostreams`, `live-tv`, `mediaflow-proxy-light`, `octo-fiesta`.
+`README.md`). Current add-ons: `aiostreams`, `hermes-agent`, `live-tv`, `mediaflow-proxy-light`, `octo-fiesta`.
 
 ## Conventions
 
@@ -30,7 +30,7 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 
 ## CI reality — know what is NOT checked
 
-- There is no repo-wide CI. PRs touching `octo-fiesta`, `live-tv` or the workflows run **zero
+- There is no repo-wide CI. PRs touching `hermes-agent`, `octo-fiesta`, `live-tv` or the workflows run **zero
   automated checks**. Manual verification is the only gate: pre-commit hooks locally, `bash -n`
   on shell, YAML validity, careful diff review. Never tell the user "CI will verify this" for
   those PRs.
