@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-02fe7e4 — 2026-12-26
+
+- [chore(l10n): update German translation](https://github.com/Viren070/AIOStreams/commit/18a00d4073db0e6b514384913606ccd6f7c7b96b)
+- [chore(l10n): update Polish translation](https://github.com/Viren070/AIOStreams/commit/50ada82c2efb08a85388b792c0e1aca32a693d80)
+- [chore(l10n): update Dutch translation](https://github.com/Viren070/AIOStreams/commit/59013c59ead9a05a4e113b2ff295915fb2b97c8b)
+- [chore(l10n): update Spanish translation](https://github.com/Viren070/AIOStreams/commit/114ecd4fa6a2c7d349a066900368c65f9c032b5a)
+- [chore(l10n): update Greek translation](https://github.com/Viren070/AIOStreams/commit/fd13b128ed5b705cce714d7c854fdab20b98f556)
+- [chore(l10n): update Finnish translation](https://github.com/Viren070/AIOStreams/commit/b890950be20531f28f2f41d9b49077e3c1bcba2b)
+- [chore(l10n): update Turkish translation](https://github.com/Viren070/AIOStreams/commit/8a77422a5e0db84887f7905675081b75f8473db5)
+- [chore(l10n): update Chinese (Simplified Han script) translation](https://github.com/Viren070/AIOStreams/commit/7b6a3a020afce533737301da77b2a09da20a79c5)
+- [chore(l10n): update Catalan translation](https://github.com/Viren070/AIOStreams/commit/78021d797184e73357fc84bf1754b4ba625ea91d)
+- [chore(l10n): update French translation](https://github.com/Viren070/AIOStreams/commit/ce0a23bfeff39f3510df2d6d9672bdcb2250a37d)
+- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/6421fecf681a7ae78b90860990bc14f70a517dee)
+- [chore(l10n): update Slovenian translation](https://github.com/Viren070/AIOStreams/commit/6b00da6633998d70409c195d52d725a6d64af552)
+- [chore(l10n): update Norwegian Bokmål translation](https://github.com/Viren070/AIOStreams/commit/1f49018b9bc6d039dc6590d9493f15a2f09d287c)
+- [chore(l10n): update Portuguese translation](https://github.com/Viren070/AIOStreams/commit/1481208d68847d264c4b1887fb20d4d9694d3286)
+- [chore(l10n): update Indonesian translation](https://github.com/Viren070/AIOStreams/commit/7a7f490fc18d6044a316d86c4c714677bac05605)
+- [chore(l10n): update Romanian translation](https://github.com/Viren070/AIOStreams/commit/416c597d5aa2795db09a9ea80febf536da02774d)
+- [chore(l10n): update Arabic translation](https://github.com/Viren070/AIOStreams/commit/12a195cd02aeff477c6ff7a89352930aa244b16c)
+- [chore(l10n): update Russian translation](https://github.com/Viren070/AIOStreams/commit/a264f5cfcaf2cfcebbc79449da3fcccdfa116111)
+- [chore(l10n): update English translation](https://github.com/Viren070/AIOStreams/commit/a1ddb23954b0eee0856810e6b2cc0212160669c6)
+- [chore(l10n): update Vietnamese translation](https://github.com/Viren070/AIOStreams/commit/05166764d2d004dd747b5bb165ede282698d8309)
+
+[Compare 3afcd3f...02fe7e4](https://github.com/Viren070/AIOStreams/compare/3afcd3f...02fe7e4)
+
+---
+
 ## nightly-3afcd3f — 2026-12-25
 
 - [fix(web): leave out a download's time left under a minute](https://github.com/Viren070/AIOStreams/commit/bbfa715a157a7df0142337609a0752e8bad2a68a)
@@ -213,33 +240,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [build: update aiostreams-engine to v1.2.5](https://github.com/Viren070/AIOStreams/commit/8582a326dade7c82e74a5843c7043d5125aa0b6a)
 
 [Compare 7a4f0e4...8582a32](https://github.com/Viren070/AIOStreams/compare/7a4f0e4...8582a32)
-
----
-
-## nightly-7a4f0e4 — 2026-12-05
-
-- [feat(presets): add Cauldron (#2013)](https://github.com/Viren070/AIOStreams/commit/21f8730d5424c94358e7f883d15a8fe064aa8af7)
-- [feat(media-info): probe TorBox torrents on play (#2014)](https://github.com/Viren070/AIOStreams/commit/f8313a4d6fb02851aeaf08b3056f94bfb455a31c)
-- [feat(jellyfin): offer torrent versions to clients that send EnableTorrents](https://github.com/Viren070/AIOStreams/commit/e059de2314bc51839c25b0538a09e6dabda3d182)
-- [feat(web): fail over to the next version when one fails or stalls](https://github.com/Viren070/AIOStreams/commit/d6fb74c703dbbaf4b0ce026ca3053bb6fcf89954)
-- [feat(web): stream torrent versions with the apps' engine](https://github.com/Viren070/AIOStreams/commit/f5abe6ad9111c8363e559256b5b6b39a2ded2fdd)
-- [feat(torrent): add the aiostreams service's torrent half](https://github.com/Viren070/AIOStreams/commit/b795241af5d391b48b9c892966ac71cc6d381881)
-- [feat(usenet): stream releases with the engine program](https://github.com/Viren070/AIOStreams/commit/841f3473b95d15576748cb024b14afff8ac13e60)
-- [feat(debrid): rename the stremio_nntp service to nntp](https://github.com/Viren070/AIOStreams/commit/4249beeae5d03f37776a803e46b35f252647a4da)
-- [feat(jellyfin): add a usenet field to versions and EnableUsenet to PlaybackInfo](https://github.com/Viren070/AIOStreams/commit/7fa12e106b3fd4d493f015a5332d3f1659566c4a)
-- [feat(web): stream usenet versions with the apps' engine](https://github.com/Viren070/AIOStreams/commit/0d99cf06981936a258e9fb0e27dda42febb137ce)
-- [refactor(usenet): move the share tree and arr client plumbing to shared modules](https://github.com/Viren070/AIOStreams/commit/fd42fce7d8619f9442189eb482fc88b65e8bcd32)
-- [feat(torrent): add a qBittorrent-compatible API](https://github.com/Viren070/AIOStreams/commit/fef3a5ce923805c07412accb61ef4cc52aea15ce)
-- [fix(arr): link a download whose repair was queued before it was linked](https://github.com/Viren070/AIOStreams/commit/9ea0f61bfe685044cf0031b6feb18df315023c76)
-- [feat(media-info): probe torrents through the engine](https://github.com/Viren070/AIOStreams/commit/06b22c98dcfcca371663a5e7f2d3811e3536d30a)
-- [feat(dashboard): add the engine dashboard](https://github.com/Viren070/AIOStreams/commit/1e534b73143d993d6fd8d4eeec5d2adc889f4280)
-- [fix(media-info): queue a library entry's probes as earlier ones end](https://github.com/Viren070/AIOStreams/commit/abd303300c7fc5ee50cc3a175e92d31baa8f7802)
-- [refactor: serve the engines' files from /api/v1/engine/stream](https://github.com/Viren070/AIOStreams/commit/a1551df09c8201f634b011b9fdb6aadeb535b2ad)
-- [feat(media-info): read probe ranges from the engines at background priority](https://github.com/Viren070/AIOStreams/commit/8d0ec3ef6f946184878a7038f8da7faf96ad5e46)
-- [feat(watch-state): send dismissed when UserData clears a resume point](https://github.com/Viren070/AIOStreams/commit/6e8b77cf4a54b4949f9508806a6f7eea91ad3cb5)
-- [perf(media-info): read streams and frames in one ffprobe run](https://github.com/Viren070/AIOStreams/commit/61606ac5fa247dd9f5261263ec325ab8bf1ae682)
-
-[Compare 89f03f6...7a4f0e4](https://github.com/Viren070/AIOStreams/compare/89f03f6...7a4f0e4)
 
 ---
 
