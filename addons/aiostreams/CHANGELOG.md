@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-b175392 — 2026-12-28
+
+- [feat(tizen): fill 21:9 screens (#2308)](https://github.com/Viren070/AIOStreams/commit/86798abc312474aeac7c39553ae568d7895572fb)
+- [fix(tizen): apply the player's Fit, Crop and Stretch choice (#2306)](https://github.com/Viren070/AIOStreams/commit/1cece31e7c426f3847c587b1ed42a74c7563208f)
+- [fix(tizen): keep the native video window opaque (#2295)](https://github.com/Viren070/AIOStreams/commit/514670a2b9b0acd2bf755c40b9ebea49c9cb0c9d)
+- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/e52598add1fc3fababf8313b3b45acc6db905b3c)
+- [chore(l10n): update French translation](https://github.com/Viren070/AIOStreams/commit/d3a233b62e03ebdc6417f11b6ccc41565e4a034b)
+- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/e73fd6fa5dd8b35da8cc4246cdab6a2cf3020006)
+- [chore(l10n): update Italian translation](https://github.com/Viren070/AIOStreams/commit/bea5e9b5be1845a81f5366c08640771b283cc715)
+- [chore(l10n): update Catalan translation](https://github.com/Viren070/AIOStreams/commit/aa35ea19df100cf3c25d7df36fca5d4423e0df9e)
+- [chore(l10n): update Catalan translation](https://github.com/Viren070/AIOStreams/commit/8372a63b67570b29d511241d085ecc433cd3ac53)
+- [chore(l10n): update Catalan translation](https://github.com/Viren070/AIOStreams/commit/1d3efa2c5481feca1993b25f49ccc48fc1fb87fe)
+- [chore(l10n): update Catalan translation](https://github.com/Viren070/AIOStreams/commit/44e20e11b01f6e7800299dba0a4ef9a57ec20a40)
+- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/263b85be47951f86c1a40ab8676b58f754a9af9e)
+- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/cbd06f86589c473bb253568f14d471d2e5d6c71a)
+- [chore(l10n): add Slovak translation](https://github.com/Viren070/AIOStreams/commit/9559ca16cdf164fefc22c0f8df844df176eec4e6)
+- [chore(l10n): add Slovak translation](https://github.com/Viren070/AIOStreams/commit/bbcd1824ca28497227024694d414bf196dae5ef9)
+- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/918abd408d387e65be7805ce22cb7dc3a9b4ac9a)
+- [chore(l10n): update Slovak translation](https://github.com/Viren070/AIOStreams/commit/d969aa8058a94c26f5dc7065827f36a2e8951fd7)
+- [chore(l10n): update translation files](https://github.com/Viren070/AIOStreams/commit/54ef8f4576170827b225cee5017a9e74764abdc1)
+- [chore(l10n): update Slovak translation](https://github.com/Viren070/AIOStreams/commit/bd53c15e510fb7bc509183b10f41df9c72bbcbeb)
+- [chore(l10n): update Portuguese (Brazil) translation](https://github.com/Viren070/AIOStreams/commit/331dc49cdc001208c3565329bf02373db08e1b2d)
+
+[Compare 02fe7e4...b175392](https://github.com/Viren070/AIOStreams/compare/02fe7e4...b175392)
+
+---
+
 ## nightly-02fe7e4 — 2026-12-26
 
 - [chore(l10n): update German translation](https://github.com/Viren070/AIOStreams/commit/18a00d4073db0e6b514384913606ccd6f7c7b96b)
@@ -232,14 +259,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [feat(web): merge continue watching and next up by default](https://github.com/Viren070/AIOStreams/commit/d5becebe9d7f299404f69c99243f4a8c70d422c2)
 
 [Compare 8582a32...d5beceb](https://github.com/Viren070/AIOStreams/compare/8582a32...d5beceb)
-
----
-
-## nightly-8582a32 — 2026-12-06
-
-- [build: update aiostreams-engine to v1.2.5](https://github.com/Viren070/AIOStreams/commit/8582a326dade7c82e74a5843c7043d5125aa0b6a)
-
-[Compare 7a4f0e4...8582a32](https://github.com/Viren070/AIOStreams/compare/7a4f0e4...8582a32)
 
 ---
 
