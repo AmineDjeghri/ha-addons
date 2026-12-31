@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write # start the add-on build after the push
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -34,6 +36,8 @@ jobs:
 
       - name: Bump versions
         if: steps.upstream.outputs.sha7 != '' && format('dev-{0}', steps.upstream.outputs.sha7) != steps.current.outputs.current
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           NEW="dev-${{ steps.upstream.outputs.sha7 }}"
           OLD="${{ steps.current.outputs.current }}"
@@ -75,6 +79,8 @@ jobs:
           git add -A
           git commit -m "Bump octo-fiesta ${OLD} → ${NEW}"
           git push
+          # A push made with GITHUB_TOKEN triggers no workflow
+          gh workflow run octo-fiesta.yml --ref main
 
   bump-mediaflow-proxy-light:
     needs: bump-octo-fiesta
@@ -82,6 +88,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write # start the add-on build after the push
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -105,6 +113,8 @@ jobs:
 
       - name: Bump versions
         if: steps.upstream.outputs.latest != '' && steps.upstream.outputs.latest != steps.current.outputs.current
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           NEW=${{ steps.upstream.outputs.latest }}
           OLD=${{ steps.current.outputs.current }}
@@ -139,6 +149,8 @@ jobs:
           git add -A
           git commit -m "Bump mediaflow-proxy-light ${OLD} → ${NEW}"
           git push
+          # A push made with GITHUB_TOKEN triggers no workflow
+          gh workflow run mediaflow-proxy-light.yml --ref main
 
   bump-aiostreams:
     needs: bump-mediaflow-proxy-light
@@ -146,6 +158,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write # start the add-on build after the push
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -170,6 +184,8 @@ jobs:
 
       - name: Bump versions
         if: steps.upstream.outputs.sha7 != '' && format('nightly-{0}', steps.upstream.outputs.sha7) != steps.current.outputs.current
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           NEW="nightly-${{ steps.upstream.outputs.sha7 }}"
           OLD="${{ steps.current.outputs.current }}"
@@ -211,6 +227,8 @@ jobs:
           git add -A
           git commit -m "Bump aiostreams ${OLD} → ${NEW}"
           git push
+          # A push made with GITHUB_TOKEN triggers no workflow
+          gh workflow run aiostreams.yml --ref main
 
   bump-live-tv:
     needs: bump-aiostreams
@@ -218,6 +236,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write # start the add-on build after the push
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -240,6 +260,8 @@ jobs:
 
       - name: Bump versions
         if: steps.upstream.outputs.latest != '' && steps.upstream.outputs.latest != steps.current.outputs.current
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           NEW=${{ steps.upstream.outputs.latest }}
           OLD=${{ steps.current.outputs.current }}
@@ -273,6 +295,8 @@ jobs:
           git add -A
           git commit -m "Bump live-tv ${OLD} → ${NEW}"
           git push
+          # A push made with GITHUB_TOKEN triggers no workflow
+          gh workflow run live-tv.yml --ref main
 
   bump-hermes-agent:
     needs: bump-live-tv
@@ -280,6 +304,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write # start the add-on build after the push
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -309,6 +335,8 @@ jobs:
 
       - name: Bump versions
         if: steps.upstream.outputs.latest != '' && steps.upstream.outputs.latest != steps.current.outputs.current
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           NEW=${{ steps.upstream.outputs.latest }}
           OLD=${{ steps.current.outputs.current }}
@@ -344,3 +372,5 @@ jobs:
           git add -A
           git commit -m "Bump hermes-agent ${OLD} → ${NEW}"
           git push
+          # A push made with GITHUB_TOKEN triggers no workflow
+          gh workflow run hermes-agent.yml --ref main
