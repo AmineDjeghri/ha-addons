@@ -1,8 +1,7 @@
 # Per-add-on CI build + smoke gate
 
-Why: there is no repo-wide CI, so an add-on without its own workflow ships with ZERO automated
-checks. A dedicated per-addon workflow catches the whole class of failures that previously reached the user's HA only after merge (bad base-image
-assumptions, missing runtime deps, a `run.sh` whose option mapping produces garbage).
+Why: lint does not build anything, so an add-on without its own workflow never has its image built or
+started (bad base-image assumptions, missing runtime deps, a `run.sh` whose option mapping produces garbage).
 
 Keep it a SEPARATE workflow file per add-on.
 Trigger on `paths: [``addons/<slug>/**``]` plus the workflow file itself; `permissions: contents: read`.
@@ -13,9 +12,8 @@ Trigger on `paths: [``addons/<slug>/**``]` plus the workflow file itself; `permi
   no `yaml` module, and the parity check dies with `ModuleNotFoundError: No module named 'yaml'`
   otherwise (a real failure that cost a CI round-trip).
 - options↔schema parity: `set(cfg["options"]) != set(cfg["schema"])` → fail.
-- `bash -n addons/<slug>/run.sh`.
-- repo pre-commit, scoped: `pre-commit run --files <explicit list of the add-on's changed files>` —
-  hooks self-skip on non-matching paths.
+- Lint does not belong here: it lives in `.pre-commit-config.yaml`, run by `lint.yml`. Skip this job when
+  there is no add-on-specific check.
 
 ## Job 2 — build-and-smoke (the real gate)
 

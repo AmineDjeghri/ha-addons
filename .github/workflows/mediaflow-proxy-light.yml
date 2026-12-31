@@ -54,22 +54,6 @@ jobs:
           print(f"OK — {len(options)} keys match between options and schema")
           PY
 
-      - name: bash syntax check run.sh
-        run: bash -n addons/mediaflow-proxy-light/run.sh
-
-      - name: pre-commit (addon files only)
-        continue-on-error: false
-        run: |
-          pip install pre-commit
-          pre-commit run --files \
-            addons/mediaflow-proxy-light/config.yaml \
-            addons/mediaflow-proxy-light/Dockerfile \
-            addons/mediaflow-proxy-light/run.sh \
-            addons/mediaflow-proxy-light/README.md \
-            addons/mediaflow-proxy-light/CHANGELOG.md \
-            addons/mediaflow-proxy-light/build.json \
-            .github/workflows/mediaflow-proxy-light.yml
-
   build-and-smoke:
     runs-on: ubuntu-latest
     needs: validate

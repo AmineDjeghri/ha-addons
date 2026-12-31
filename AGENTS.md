@@ -30,8 +30,9 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 
 ## CI reality — know what is NOT checked
 
-- `lint.yml` runs on every PR and push to `main`: add-on linter, Hadolint (errors only), ShellCheck, zizmor.
-- Each add-on has its own workflow (`<slug>.yml`): pre-commit, a real `docker build` and a smoke test, on PRs
+- Lint checks live in `.pre-commit-config.yaml` (add-on linter, Hadolint errors only, ShellCheck, zizmor);
+  `lint.yml` runs all of it on every file, on PRs and pushes to `main`. Add new checks there.
+- Each add-on has its own workflow (`<slug>.yml`): a real `docker build` and a smoke test, on PRs
   touching its folder, on pushes to `main`, and when `upstream-bump.yml` starts it after a bump (a push made with
   `GITHUB_TOKEN` triggers nothing by itself). A bump is therefore tested after it is already on `main`.
 - There is no release workflow: add-on versions come from `upstream-bump.yml` (below), so
