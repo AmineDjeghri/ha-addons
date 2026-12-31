@@ -2,6 +2,15 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-f5a7c24 — 2026-12-31
+
+- [fix(netease): show search covers and try mp3 in the startup check](https://github.com/AmineDjeghri/octo-fiesta/commit/851b0448011e56a46e8f895c009e00128a317edf)
+- [Merge pull request #1 from AmineDjeghri/fix/netease-covers-validator](https://github.com/AmineDjeghri/octo-fiesta/commit/f5a7c2474567a9b5fbf24f1006035e4855f7664d)
+
+[Compare 0e44049...f5a7c24](https://github.com/AmineDjeghri/octo-fiesta/compare/0e44049...f5a7c24)
+
+---
+
 ## dev-0e44049 — 2026-12-31
 
 - [feat: add a NetEase Cloud Music provider via ncm.squid.wtf](https://github.com/AmineDjeghri/octo-fiesta/commit/0e44049b0b39669f5a0c80037fbd1915184430d9)
@@ -124,14 +133,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [fix: announce undownloaded tracks in the format they will stream in](https://github.com/V1ck3s/octo-fiesta/commit/fe01a582e9fa99aff68658177ab1707eeb82e7e2)
 
 [Compare 04ef59e...fe01a58](https://github.com/V1ck3s/octo-fiesta/compare/04ef59e...fe01a58)
-
----
-
-## dev-04ef59e — 2026-11-17
-
-- [feat: stream tracks while they download](https://github.com/V1ck3s/octo-fiesta/commit/04ef59ebb14845dad6d646640686f1e8409c0b51)
-
-[Compare 53be978...04ef59e](https://github.com/V1ck3s/octo-fiesta/compare/53be978...04ef59e)
 
 ---
 
