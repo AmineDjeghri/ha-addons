@@ -17,9 +17,9 @@ add-on's upstream-tracking setup.
 
 | File | Role | Who owns it |
 |---|---|---|
-| `build.json` | Pins the upstream base image per arch — permanently `:dev`, all arches | **Manual** — the bump job never touches it |
+| `build.json` | Pins the fork image `ghcr.io/aminedjeghri/octo-fiesta:dev` for all arches; the Dockerfile `ARG BUILD_FROM` default must match | **Manual** — the bump job never touches it |
 | `config.yaml` | `version:` — the string HA compares for update availability, `dev-<sha7>` | The bump job (sed) |
-| `.github/workflows/upstream-bump.yml` (`bump-octo-fiesta` job) | Resolves upstream `dev` HEAD → new version string | Manual |
+| `.github/workflows/upstream-bump.yml` (`bump-octo-fiesta` job) | Resolves the `AmineDjeghri/octo-fiesta` `dev` HEAD → new version string | Manual |
 
 This split is the whole point of the pattern: because the image tag is a *floating* pin, it must
 stay fixed while the version string moves. Never "sync" `build.json` back to a release tag — that
@@ -27,7 +27,13 @@ reverts the channel. Never hand-edit `config.yaml version:` either; the next sch
 recomputes it from upstream's `dev` HEAD.
 
 The Dockerfile is a pure wrapper (`ARG BUILD_FROM` / `FROM ${BUILD_FROM}` + bashio + `run.sh`), so
-the add-on's actual behavior *is* whatever the pinned upstream image does.
+the add-on's actual behavior *is* whatever the pinned image does. The fork does not sync by itself:
+merge upstream `dev` into it to get upstream changes.
+
+## Shipping a fork change
+
+Test the branch with `gh workflow run docker.yml --ref <branch>`; after the merge, run it on `dev`, then
+run `upstream-bump.yml` so Home Assistant sees a new version.
 
 ## Dev-branch SHA tracking
 
