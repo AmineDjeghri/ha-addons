@@ -13,7 +13,7 @@ jobs:
       actions: write # start the add-on build after the push
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked] the push needs the token
 
       - name: Get latest upstream dev commit
         id: upstream
@@ -38,11 +38,14 @@ jobs:
         if: steps.upstream.outputs.sha7 != '' && format('dev-{0}', steps.upstream.outputs.sha7) != steps.current.outputs.current
         env:
           GH_TOKEN: ${{ github.token }}
+          UPSTREAM_SHA7: ${{ steps.upstream.outputs.sha7 }}
+          PINNED_VERSION: ${{ steps.current.outputs.current }}
+          UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
         run: |
-          NEW="dev-${{ steps.upstream.outputs.sha7 }}"
-          OLD="${{ steps.current.outputs.current }}"
+          NEW="dev-${UPSTREAM_SHA7}"
+          OLD="${PINNED_VERSION}"
           OLD_SHA7="${OLD#dev-}"
-          NEW_SHA7="${{ steps.upstream.outputs.sha7 }}"
+          NEW_SHA7="${UPSTREAM_SHA7}"
           echo "Bumping $OLD → $NEW"
 
           # Update config.yaml version (build.json stays pinned to :dev)
@@ -51,7 +54,7 @@ jobs:
           # Generate changelog section from commits since last dev bump
           COMMITS=$(curl -sL \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/V1ck3s/octo-fiesta/compare/${OLD_SHA7}...${{ steps.upstream.outputs.sha }}" \
+            "https://api.github.com/repos/V1ck3s/octo-fiesta/compare/${OLD_SHA7}...${UPSTREAM_SHA}" \
             | jq -r '.commits[] | "- [" + (.commit.message | split("\n")[0]) + "](" + .html_url + ")"' \
             | head -20)
 
@@ -91,7 +94,7 @@ jobs:
       actions: write # start the add-on build after the push
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked] the push needs the token
 
       - name: Get latest MediaFlow Proxy Light release
         id: upstream
@@ -115,9 +118,11 @@ jobs:
         if: steps.upstream.outputs.latest != '' && steps.upstream.outputs.latest != steps.current.outputs.current
         env:
           GH_TOKEN: ${{ github.token }}
+          UPSTREAM_LATEST: ${{ steps.upstream.outputs.latest }}
+          PINNED_VERSION: ${{ steps.current.outputs.current }}
         run: |
-          NEW=${{ steps.upstream.outputs.latest }}
-          OLD=${{ steps.current.outputs.current }}
+          NEW=${UPSTREAM_LATEST}
+          OLD=${PINNED_VERSION}
           echo "Bumping $OLD → $NEW"
 
           # Update config.yaml version and the Dockerfile ARG pin
@@ -161,7 +166,7 @@ jobs:
       actions: write # start the add-on build after the push
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked] the push needs the token
 
       - name: Get latest upstream main commit
         id: upstream
@@ -186,11 +191,14 @@ jobs:
         if: steps.upstream.outputs.sha7 != '' && format('nightly-{0}', steps.upstream.outputs.sha7) != steps.current.outputs.current
         env:
           GH_TOKEN: ${{ github.token }}
+          UPSTREAM_SHA7: ${{ steps.upstream.outputs.sha7 }}
+          PINNED_VERSION: ${{ steps.current.outputs.current }}
+          UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
         run: |
-          NEW="nightly-${{ steps.upstream.outputs.sha7 }}"
-          OLD="${{ steps.current.outputs.current }}"
+          NEW="nightly-${UPSTREAM_SHA7}"
+          OLD="${PINNED_VERSION}"
           OLD_SHA7="${OLD#nightly-}"
-          NEW_SHA7="${{ steps.upstream.outputs.sha7 }}"
+          NEW_SHA7="${UPSTREAM_SHA7}"
           echo "Bumping $OLD → $NEW"
 
           # Update config.yaml version (build.json stays pinned to :nightly)
@@ -199,7 +207,7 @@ jobs:
           # Generate changelog section from commits since last nightly bump
           COMMITS=$(curl -sL \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/Viren070/AIOStreams/compare/${OLD_SHA7}...${{ steps.upstream.outputs.sha }}" \
+            "https://api.github.com/repos/Viren070/AIOStreams/compare/${OLD_SHA7}...${UPSTREAM_SHA}" \
             | jq -r '.commits[] | "- [" + (.commit.message | split("\n")[0]) + "](" + .html_url + ")"' \
             | head -20)
 
@@ -239,7 +247,7 @@ jobs:
       actions: write # start the add-on build after the push
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked] the push needs the token
 
       - name: Get latest Live TV release
         id: upstream
@@ -262,9 +270,11 @@ jobs:
         if: steps.upstream.outputs.latest != '' && steps.upstream.outputs.latest != steps.current.outputs.current
         env:
           GH_TOKEN: ${{ github.token }}
+          UPSTREAM_LATEST: ${{ steps.upstream.outputs.latest }}
+          PINNED_VERSION: ${{ steps.current.outputs.current }}
         run: |
-          NEW=${{ steps.upstream.outputs.latest }}
-          OLD=${{ steps.current.outputs.current }}
+          NEW=${UPSTREAM_LATEST}
+          OLD=${PINNED_VERSION}
           echo "Bumping $OLD → $NEW"
 
           # Update config.yaml version (the Dockerfile reads it as BUILD_VERSION)
@@ -307,7 +317,7 @@ jobs:
       actions: write # start the add-on build after the push
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 # zizmor: ignore[artipacked] the push needs the token
 
       - name: Get latest Hermes Agent release
         id: upstream
@@ -337,9 +347,11 @@ jobs:
         if: steps.upstream.outputs.latest != '' && steps.upstream.outputs.latest != steps.current.outputs.current
         env:
           GH_TOKEN: ${{ github.token }}
+          UPSTREAM_LATEST: ${{ steps.upstream.outputs.latest }}
+          PINNED_VERSION: ${{ steps.current.outputs.current }}
         run: |
-          NEW=${{ steps.upstream.outputs.latest }}
-          OLD=${{ steps.current.outputs.current }}
+          NEW=${UPSTREAM_LATEST}
+          OLD=${PINNED_VERSION}
           echo "Bumping $OLD → $NEW"
 
           sed -i "s|^version: .*|version: \"${NEW}\"|" addons/hermes-agent/config.yaml

@@ -14,7 +14,6 @@ ports:
 ports_description:
   7000/tcp: Stremio addon routes (put HTTPS in front, e.g. the Cloudflared add-on)
 ingress: true
-ingress_port: 8099
 panel_icon: mdi:television-play
 options:
   logging_level: "INFO"
