@@ -17,10 +17,13 @@ The addon comes with default settings pointing to a local Navidrome server on po
 **Required:**
 - `subsonic_url`: URL to your Navidrome server (default: `http://homeassistant.local:4533`)
 
+`music_service` defaults to `YouTubeMusic`, which needs no account (AAC 128 kbps). `Deezer`, `Qobuz` and
+`Yandex` need your own credentials.
+
 ### Advanced Configuration
 
 All other settings are options on the same Configuration page (`music_service`, `deezer_arl`,
-`qobuz_auth_token`, `squidwtf_*`, `library_download_path`, `lyrics_*`, …) — see the mapping
+`qobuz_auth_token`, `library_download_path`, `lyrics_*`, …) — see the mapping
 table in [Octo-Fiesta's configuration docs](https://github.com/V1ck3s/octo-fiesta/wiki/Configuration).
 
 ## Usage
