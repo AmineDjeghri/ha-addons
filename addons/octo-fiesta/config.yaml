@@ -26,6 +26,7 @@ options:
   explicit_filter: "All"
   download_mode: "Track"
   auto_upgrade_quality: false
+  stream_while_downloading: true
   disable_library_scan: false
   folder_template: "{artist}/{album}/{track} - {title}"
   library_download_path: "/media/music"
@@ -57,6 +58,7 @@ schema:
   explicit_filter: list(All|ExplicitOnly|CleanOnly)
   download_mode: list(Track|Album)
   auto_upgrade_quality: bool
+  stream_while_downloading: bool
   disable_library_scan: bool
   folder_template: str
   library_download_path: str

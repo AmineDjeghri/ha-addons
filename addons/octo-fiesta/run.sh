@@ -23,6 +23,7 @@ export_if_set Subsonic__PlaylistsDirectory playlists_directory
 export_if_set Subsonic__ExplicitFilter explicit_filter
 export_if_set Subsonic__DownloadMode download_mode
 export_if_set Subsonic__AutoUpgradeQuality auto_upgrade_quality
+export_if_set Subsonic__StreamWhileDownloading stream_while_downloading
 export_if_set Subsonic__DisableLibraryScan disable_library_scan
 export_if_set Subsonic__FolderTemplate folder_template
 export_if_set Subsonic__AdminUsername admin_username
@@ -62,4 +63,6 @@ export ASPNETCORE_ENVIRONMENT=Production
 export ASPNETCORE_URLS="http://+:8080"
 
 bashio::log.info "Starting Octo-Fiesta..."
+umask 000 # downloads stay writable for beets, which does not run as root
+
 exec dotnet /app/octo-fiesta.dll
