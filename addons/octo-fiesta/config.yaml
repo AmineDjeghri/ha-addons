@@ -18,7 +18,7 @@ options:
   subsonic_url: "http://homeassistant.local:4533"
   admin_username: ""
   admin_password: ""
-  music_service: "SquidWTF"
+  music_service: "YouTubeMusic"
   storage_mode: "Permanent"
   cache_duration_hours: 1
   enable_external_playlists: true
@@ -40,12 +40,6 @@ options:
   qobuz_auth_token: ""
   qobuz_user_id: ""
   qobuz_quality: ""
-  squidwtf_source: "Tidal"
-  squidwtf_quality: ""
-  squidwtf_country: "US"
-  squidwtf_instance_timeout: 5
-  squidwtf_instance: ""
-  squidwtf_instances_url: ""
   yandex_oauth_token: ""
   yandex_quality: ""
   yandex_language: "ru"
@@ -54,7 +48,7 @@ schema:
   subsonic_url: url
   admin_username: str?
   admin_password: password? # pragma: allowlist secret
-  music_service: list(SquidWTF|Deezer|Qobuz|Yandex)
+  music_service: list(YouTubeMusic|Deezer|Qobuz|Yandex)
   storage_mode: list(Permanent|Cache)
   cache_duration_hours: int
   enable_external_playlists: bool
@@ -76,12 +70,6 @@ schema:
   qobuz_auth_token: str?
   qobuz_user_id: str?
   qobuz_quality: str?
-  squidwtf_source: list(Qobuz|Tidal|AmazonMusic|Deemix)
-  squidwtf_quality: str?
-  squidwtf_country: list(US|DE|AU)
-  squidwtf_instance_timeout: int
-  squidwtf_instance: str?
-  squidwtf_instances_url: str?
   yandex_oauth_token: str?
   yandex_quality: str?
   yandex_language: str

@@ -30,18 +30,11 @@ A **multi-add-on** Home Assistant repository. Each add-on is fully self-containe
 
 ## CI reality — know what is NOT checked
 
-- There is no repo-wide CI. PRs touching `octo-fiesta`, `live-tv` or the workflows run **zero
-  automated checks**. Manual verification is the only gate: pre-commit hooks locally, `bash -n`
-  on shell, YAML validity, careful diff review. Never tell the user "CI will verify this" for
-  those PRs.
-- **Exception: `mediaflow-proxy-light`, `aiostreams` and `hermes-agent`** each have their own workflow
-  (`mediaflow-proxy-light.yml`, `aiostreams.yml`, `hermes-agent.yml`) — they run pre-commit + a real `docker build`
-  with a smoke test (mediaflow: health, auth 401/200, streaming through the proxy; aiostreams:
-  options bootstrap, `/api/v1/status`, configure page, SQLite persistence in `/data`; hermes-agent:
-  Webapp answers, `uv` and `chromium` run) on PRs
-  touching their add-on folder, and on pushes to `main` only (not arbitrary branch pushes —
-  Renovate's rebase force-pushes used to trigger these for unrelated diffs). Those add-ons'
-  PRs DO get automated checks; everything else still relies on manual verification.
+- Lint checks live in `.pre-commit-config.yaml` (add-on linter, Hadolint errors only, ShellCheck, zizmor);
+  `lint.yml` runs all of it on every file, on PRs and pushes to `main`. Add new checks there.
+- Each add-on has its own workflow (`<slug>.yml`): a real `docker build` and a smoke test, on PRs
+  touching its folder, on pushes to `main`, and when `upstream-bump.yml` starts it after a bump (a push made with
+  `GITHUB_TOKEN` triggers nothing by itself). A bump is therefore tested after it is already on `main`.
 - There is no release workflow: add-on versions come from `upstream-bump.yml` (below), so
   add-on code changes must not be framed as releases.
 

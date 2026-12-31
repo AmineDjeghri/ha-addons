@@ -35,3 +35,32 @@ repos:
     hooks:
       - id: actionlint
         files: ^\.github/workflows/.*\.ya?ml$
+
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.20.0
+    hooks:
+      - id: hadolint-docker
+        args: [ --failure-threshold=error ]
+
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: v0.12.0
+    hooks:
+      - id: shellcheck
+        args: [ -s, bash ] # run.sh uses a bashio shebang
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.34.0
+    hooks:
+      - id: zizmor
+        files: ^\.github/
+
+  - repo: local
+    hooks:
+      - id: app-linter
+        name: Home Assistant add-on linter
+        language: python
+        additional_dependencies:
+          - app-linter @ git+https://github.com/frenck/action-app-linter@95b30c46a7dce97b6fcf8ac4b0eee296b95fedec # v3.0.0
+        entry: bash -c 'app-linter addons/*'
+        files: ^addons/
+        pass_filenames: false

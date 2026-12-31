@@ -48,14 +48,6 @@ export_if_set Qobuz__UserAuthToken qobuz_auth_token
 export_if_set Qobuz__UserId qobuz_user_id
 export_if_set Qobuz__Quality qobuz_quality
 
-# ===== SQUIDWTF SETTINGS =====
-export_if_set SquidWTF__Source squidwtf_source
-export_if_set SquidWTF__Quality squidwtf_quality
-export_if_set SquidWTF__Country squidwtf_country
-export_if_set SquidWTF__InstanceTimeoutSeconds squidwtf_instance_timeout
-export_if_set SquidWTF__Instances__0 squidwtf_instance
-export_if_set SquidWTF__InstancesUrl squidwtf_instances_url
-
 # ===== YANDEX MUSIC SETTINGS =====
 export_if_set Yandex__Language yandex_language
 export_if_set Yandex__IncludeUnavailable yandex_include_unavailable

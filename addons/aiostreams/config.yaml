@@ -12,7 +12,6 @@ ports:
 ports_description:
   3000/tcp: Web UI and Stremio addon API
 webui: "http://[HOST]:[PORT:3000]/stremio/configure"
-watchdog: "http://[HOST]:[PORT:3000]/api/v1/status"
 options:
   base_url: ""
   secret_key: ""

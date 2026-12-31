@@ -1,0 +1,80 @@
+name: "👷 Octo-Fiesta — Validate & Build"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "addons/octo-fiesta/**"
+      - ".github/workflows/octo-fiesta.yml"
+      - ".github/workflows/upstream-bump.yml"
+  pull_request:
+    paths:
+      - "addons/octo-fiesta/**"
+      - ".github/workflows/octo-fiesta.yml"
+      - ".github/workflows/upstream-bump.yml"
+  workflow_dispatch: # upstream-bump.yml starts it after a bump
+
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Build addon image
+        run: |
+          docker build -t octo-fiesta-test addons/octo-fiesta
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          SUP_PID=""
+          trap 'kill $SUP_PID 2>/dev/null || true; docker rm -f smoke >/dev/null 2>&1 || true' EXIT
+
+          # bashio reads options only from the Supervisor API: serve the config.yaml defaults
+          python3 -m pip install --quiet pyyaml
+          cat > /tmp/fake_supervisor.py <<'PY'
+          import json
+          from http.server import BaseHTTPRequestHandler, HTTPServer
+          import yaml
+          with open("addons/octo-fiesta/config.yaml") as f:
+              options = yaml.safe_load(f)["options"]
+          class H(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  ok = self.path == "/addons/self/options/config"
+                  self.send_response(200 if ok else 404)
+                  self.end_headers()
+                  if ok:
+                      self.wfile.write(json.dumps({"result": "ok", "data": options}).encode())
+          HTTPServer(("0.0.0.0", 19998), H).serve_forever()
+          PY
+          python3 /tmp/fake_supervisor.py >/tmp/fake-sup.log 2>&1 &
+          SUP_PID=$!
+
+          docker run -d --name smoke \
+            --add-host host.docker.internal:host-gateway \
+            -e SUPERVISOR_API=http://host.docker.internal:19998 \
+            -e SUPERVISOR_TOKEN=ci-test \
+            -p 18080:8080 \
+            octo-fiesta-test
+
+          echo "Waiting for /health ..."
+          for _ in $(seq 1 90); do
+            if curl -sf -o /dev/null http://127.0.0.1:18080/health; then
+              echo "health OK"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "health check never returned 200"
+          docker logs smoke
+          exit 1
