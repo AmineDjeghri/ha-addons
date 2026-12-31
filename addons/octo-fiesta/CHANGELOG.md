@@ -2,6 +2,14 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-0e44049 — 2026-12-31
+
+- [feat: add a NetEase Cloud Music provider via ncm.squid.wtf](https://github.com/AmineDjeghri/octo-fiesta/commit/0e44049b0b39669f5a0c80037fbd1915184430d9)
+
+[Compare f791d28...0e44049](https://github.com/AmineDjeghri/octo-fiesta/compare/f791d28...0e44049)
+
+---
+
 ## dev-f791d28 — 2026-12-31
 
 - [fix(deezer): keep the album release type on individual tracks (#402)](https://github.com/V1ck3s/octo-fiesta/commit/103e3d3cd7fa1738ea1b0a2dab5033d7bc1eb983)
@@ -124,15 +132,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [feat: stream tracks while they download](https://github.com/V1ck3s/octo-fiesta/commit/04ef59ebb14845dad6d646640686f1e8409c0b51)
 
 [Compare 53be978...04ef59e](https://github.com/V1ck3s/octo-fiesta/compare/53be978...04ef59e)
-
----
-
-## dev-53be978 — 2026-11-16
-
-- [feat: resolve barcode searches to the album with that UPC](https://github.com/V1ck3s/octo-fiesta/commit/e00ad5321ed1e8418e6f0683917427ce40ce5d71)
-- [fix: get the playing track's cover to the client quickly](https://github.com/V1ck3s/octo-fiesta/commit/53be9787d9688290d7f21b462232fd57da6ab165)
-
-[Compare 6b81d67...53be978](https://github.com/V1ck3s/octo-fiesta/compare/6b81d67...53be978)
 
 ---
 
