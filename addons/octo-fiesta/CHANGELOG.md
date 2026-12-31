@@ -2,6 +2,15 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-c28b0b3 — 2026-12-31
+
+- [fix(netease): give downloaded files a dotted extension](https://github.com/AmineDjeghri/octo-fiesta/commit/7e029a0e9c44cdbdc715ef5f2c334b0dcd63c02e)
+- [Merge pull request #2 from AmineDjeghri/fix/netease-extension](https://github.com/AmineDjeghri/octo-fiesta/commit/c28b0b3e97c04f8da4f448b719052bf8e57dc972)
+
+[Compare f5a7c24...c28b0b3](https://github.com/AmineDjeghri/octo-fiesta/compare/f5a7c24...c28b0b3)
+
+---
+
 ## dev-f5a7c24 — 2026-12-31
 
 - [fix(netease): show search covers and try mp3 in the startup check](https://github.com/AmineDjeghri/octo-fiesta/commit/851b0448011e56a46e8f895c009e00128a317edf)
@@ -124,15 +133,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [feat: choose whether starring external items also adds them to favorites](https://github.com/V1ck3s/octo-fiesta/commit/e1f2ec5ede48f49035c8b5dab558534d7126b84e)
 
 [Compare fe01a58...e1f2ec5](https://github.com/V1ck3s/octo-fiesta/compare/fe01a58...e1f2ec5)
-
----
-
-## dev-fe01a58 — 2026-11-24
-
-- [fix: write downloads under a hidden name until they are tagged](https://github.com/V1ck3s/octo-fiesta/commit/291d0553913095e08d857104eea6880c9ef5a8d6)
-- [fix: announce undownloaded tracks in the format they will stream in](https://github.com/V1ck3s/octo-fiesta/commit/fe01a582e9fa99aff68658177ab1707eeb82e7e2)
-
-[Compare 04ef59e...fe01a58](https://github.com/V1ck3s/octo-fiesta/compare/04ef59e...fe01a58)
 
 ---
 
