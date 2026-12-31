@@ -23,9 +23,9 @@
   A silent fallback to a fresh empty directory is the worst outcome — it looks like data loss.
 - READMEs/docs that quote host paths should name both spellings; which one is live depends on the
   HA release, and the observing container cannot settle it from the inside.
-- `map:` keys are NOT renamed in lockstep with the directory: an existing `all_addon_configs`
-  still works where the tree is already `/app_configs`. Do not rename the key blind — the app
-  starting is the evidence, not the naming.
+- New names for `map:` types are `app_config` and `all_app_configs` (mounted at `/app_configs`). The old
+  `addon_config` and `all_addon_configs` still work with a warning; `all_addon_configs` mounts at
+  `/addon_configs`, so renaming it changes the in-container path.
 - `map:` and `run.sh` changes do NOT apply on a plain restart: `map:` is re-read on
   reinstall/update, and run.sh ships inside the image (needs a rebuild). Say which one is required
   instead of telling the user to "restart".

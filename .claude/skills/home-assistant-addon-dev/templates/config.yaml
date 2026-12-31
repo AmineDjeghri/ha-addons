@@ -11,9 +11,6 @@ ports:
   8000/tcp: 8000
 ports_description:
   8000/tcp: API Port
-map:
-  - config:rw
-  - data:rw
 webui: "http://[HOST]:[PORT:8000]/docs"
 options:
   option_name: "Default Value"

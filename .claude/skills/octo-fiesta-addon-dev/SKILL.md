@@ -44,7 +44,7 @@ this setup:
 
 ## Keeping the config surface in sync
 
-Tracking the image version is only half the job. After any retarget onto a faster-moving channel,
+Tracking the image version is only half the job: `:dev` moves without review. On every bump,
 diff the add-on's `config.yaml` options/schema and `run.sh` env mapping against upstream's own
 config surface (its `.env.example` or settings model source, whichever is ground truth):
 
@@ -52,6 +52,11 @@ config surface (its `.env.example` or settings model source, whichever is ground
 - Add-on schema enum narrower than upstream's current enum → incomplete.
 - Add-on option with zero remaining upstream references → stale, remove option + schema + env
   mapping together.
+
+A provider removed upstream but still set as `music_service` stops the container at boot while lint and
+CI can stay green; the Supervisor log names it. Check the default and enum against upstream's
+`MusicService` enum (`octo-fiesta/Models/Settings/SubsonicSettings.cs`), then reset the saved add-on options.
+`Tidal` and `AppleMusic` exist upstream and are not exposed by this add-on.
 
 Verify options ↔ schema stay a 1:1 set before committing — the Supervisor UI can't save a config
 whose schema is missing a key for an option that exists.

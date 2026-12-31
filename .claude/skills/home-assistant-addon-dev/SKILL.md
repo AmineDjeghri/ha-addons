@@ -35,8 +35,8 @@ whenever the two could drift.
 - **Mount taxonomy** — pick the mount by what the data actually is, not by habit:
   - `/data` — the add-on's private, always-present volume. Included in snapshots, **deleted on
     uninstall**. Home for state: DB, cache, credentials.
-  - `addon_config` (mounted at `/config` inside the container, backed by
-    `/addon_configs/<repo>_<slug>` on the host — see `references/haos-app-config-paths.md` for the
+  - `app_config` (mounted at `/config` inside the container, backed by
+    `/app_configs/<repo>_<slug>` on the host — see `references/haos-app-config-paths.md` for the
     host-vs-container naming split) — for files a human provides or inspects (user config, a
     browsable DB/log). User-writable, so hand edits can corrupt a live database; home app data here only as a
     stated trade-off (browsable, copyable, the path an upstream image expects).
@@ -78,12 +78,10 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
    - `run.sh` (or a language-native bootstrap for a distroless upstream image — no bashio, no
      shell; read `/data/options.json` directly, `spawn` the app, forward signals since the
      bootstrap is PID 1): bridge options to env vars and launch the app.
-3. **Shipping:** branch from `main`, get explicit approval before `git commit` and again before
-   `git push` (see the repo-conventions skill for the general PR flow), open the PR with `gh pr
-   create` (title = conventional commit, squash-merge uses it as the commit message), merge to
-   `main`.
-4. **Releasing:** bump `version` in `config.yaml`. It must sort as newer (`1.2.3.1`, not `1.2.3-1`, which HA reads
-   as older).
+3. **Shipping:** get explicit approval before `git commit` and again before `git push`; branching and PR
+   rules are in `AGENTS.md`.
+4. **Releasing:** follow "Versioning — by add-on type" in `AGENTS.md`; `upstream-bump.yml` owns most
+   `version:` lines. A hand-set version must sort as newer (`1.2.3.1`, not `1.2.3-1`, which HA reads as older).
 
 ## Pitfalls
 
@@ -100,18 +98,13 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
   save time: `homeassistant_api: true` (else 401 from `http://supervisor/core/api/*`),
   `hassio_api: true` + `hassio_role` (else 403 from the supervisor API, only `/info` works
   without it).
-- **Home Assistant 2026 build changes.** Since Supervisor 2026.04 `BUILD_FROM` is no longer passed
-  by default: give `ARG BUILD_FROM=<image>` a default (a multi-arch `ghcr.io/home-assistant/base`
-  or `base-debian`, or the same upstream image `build.json` names) or use a fixed `FROM`. A default
-  that duplicates a *version-pinned* image is a second pin: let the bump job rewrite both. A
-  separate `build.json`/`build.yaml` is deprecated (still read, with a warning); the replacement
-  is `FROM`, `ARG` and `LABEL` in the Dockerfile. `arch:` supports `amd64` and `aarch64`;
-  `armv7`, `armhf` and `i386` are deprecated. From Supervisor 2026.12 new installs drop the
-  `NET_RAW`, `MKNOD`, `AUDIT_WRITE` and `SETFCAP` capabilities unless listed under `privileged:`;
-  an add-on that does mDNS/SSDP discovery without `host_network: true` must be tested without the
-  multicast plugin (disabled for all installs from 2027.02). `init: false` stays correct on HA
-  base images. Check the contributors.home-assistant.io apps reference rather than memory: it
-  moved from developers.home-assistant.io.
+- **Home Assistant 2026 changes.** Build rules (`BUILD_FROM` default, deprecated `build.json` and arches) are
+  in `AGENTS.md`; the replacement for `build.json` is `FROM`, `ARG` and `LABEL` in the Dockerfile. A default
+  that duplicates a *version-pinned* image is a second pin: let the bump job rewrite both. The Supervisor is
+  moving to a capability set without `NET_RAW`, `MKNOD`, `AUDIT_WRITE` and `SETFCAP` (feature flags, off by
+  default): list what the add-on needs under `privileged:`. Test mDNS/SSDP discovery without
+  `host_network: true` against a disabled multicast plugin. `init: false` stays correct on HA base images.
+  Check the contributors.home-assistant.io apps reference rather than memory.
 - **`map:` changes need a reinstall; `run.sh` changes need an image rebuild.** A plain restart
   applies neither.
 - **detect-secrets flags option *keywords*, not just values** — a schema line like
@@ -123,9 +116,8 @@ files is in the root `AGENTS.md` — don't restate it here, link to it.
   paths. Tools the image lacks go in the persistent `~/.local/bin`, not the build.
 - **Icon and logo** (`icon.png` 128px, `logo.png` 250px) come from the upstream app's own assets, never a drawn
   substitute; name the source file when reporting.
-- **CI only runs where a workflow's `paths:` says so.** There is no repo-wide CI (see
-  `AGENTS.md`); each add-on needs its own workflow (`references/addon-ci-build-gate.md`) or relies
-  on manual review. Path-filter and multi-job-push
+- **Lint is repo-wide, builds are per add-on.** `lint.yml` runs pre-commit on every file; an add-on is only
+  built and started by its own workflow (`references/addon-ci-build-gate.md`). Path-filter and multi-job-push
   pitfalls that make automation silently stop working: `references/ci-automation-pitfalls.md`.
 
 ## Linked Files
