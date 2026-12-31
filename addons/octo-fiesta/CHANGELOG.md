@@ -2,6 +2,19 @@
 
 For full upstream release notes see the [official Octo-Fiesta releases](https://github.com/V1ck3s/octo-fiesta/releases).
 
+## dev-f791d28 — 2026-12-31
+
+- [fix(deezer): keep the album release type on individual tracks (#402)](https://github.com/V1ck3s/octo-fiesta/commit/103e3d3cd7fa1738ea1b0a2dab5033d7bc1eb983)
+- [fix(cors): handle browser preflights before Subsonic authentication (#399)](https://github.com/V1ck3s/octo-fiesta/commit/84ef881d989435a87274a561a84f029c2fb082a5)
+- [fix(getArtist): preserve library album metadata on provider artist pages (#400)](https://github.com/V1ck3s/octo-fiesta/commit/196e9d174747ad45ec1784e2e60e27d4ddd83830)
+- [fix(search): match local song titles consistently with album tracks (#401)](https://github.com/V1ck3s/octo-fiesta/commit/4009f0aa4ee659ac394128191a4d9f4075c74bea)
+- [fix(search): stop repeating provider results on later search3 pages (#404)](https://github.com/V1ck3s/octo-fiesta/commit/bc6ae6afed1a63baac9a7eefeec9b2ad10ab2bc6)
+- [fix(proxy): preserve partial responses and Content-Range on forwarded requests (#403)](https://github.com/V1ck3s/octo-fiesta/commit/f791d289a6d412c18a2390296cc91be3b68e6e6a)
+
+[Compare abef519...f791d28](https://github.com/V1ck3s/octo-fiesta/compare/abef519...f791d28)
+
+---
+
 ## dev-abef519 — 2026-12-20
 
 - [fix(youtube): renew the visitor when YouTube rejects it (#388)](https://github.com/V1ck3s/octo-fiesta/commit/abef519dcddc0c959b4241fcb11e4494c7b3012b)
@@ -120,21 +133,6 @@ For full upstream release notes see the [official Octo-Fiesta releases](https://
 - [fix: get the playing track's cover to the client quickly](https://github.com/V1ck3s/octo-fiesta/commit/53be9787d9688290d7f21b462232fd57da6ab165)
 
 [Compare 6b81d67...53be978](https://github.com/V1ck3s/octo-fiesta/compare/6b81d67...53be978)
-
----
-
-## dev-6b81d67 — 2026-11-15
-
-- [feat: advertise octoFiesta OpenSubsonic extension](https://github.com/V1ck3s/octo-fiesta/commit/6f7d5a90e52d8082386fd8534a0d6909e2494fff)
-- [fix: include required duration in album JSON](https://github.com/V1ck3s/octo-fiesta/commit/f179a1ae747e9f0cc61b6f879669f2ed60690346)
-- [fix: return empty album/artist info for external ids](https://github.com/V1ck3s/octo-fiesta/commit/0ec87dd485c1531c0965d042b268ca8110922830)
-- [feat: make mappings file path configurable](https://github.com/V1ck3s/octo-fiesta/commit/ee1ddedbaf349c8fdabf5ba86635c0bef49207b9)
-- [fix: honor album download mode in cache storage mode](https://github.com/V1ck3s/octo-fiesta/commit/18f03fdf55adaca606972f8e0b137bcad9f0af2f)
-- [feat: add Qobuz explicit support and richer download metadata](https://github.com/V1ck3s/octo-fiesta/commit/3e0e7ddfde8da44d68af6a4dfee44b6e91bf972c)
-- [feat: add configurable concurrent downloads](https://github.com/V1ck3s/octo-fiesta/commit/65e4c714ba738511bb087db5aa45fec60d59fa77)
-- [fix: distinguish unreachable Subsonic server from invalid credentials](https://github.com/V1ck3s/octo-fiesta/commit/6b81d6795fac5362fcd765127015dc5e84772f5f)
-
-[Compare 7aab826...6b81d67](https://github.com/V1ck3s/octo-fiesta/compare/7aab826...6b81d67)
 
 ---
 
