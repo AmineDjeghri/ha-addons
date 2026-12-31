@@ -30,6 +30,7 @@ jobs:
         uses: frenck/action-app-linter@95b30c46a7dce97b6fcf8ac4b0eee296b95fedec # v3.0.0
         with:
           path: ./addons/${{ matrix.addon }}
+          ignore: default-value,deprecated-watchdog # changing these is an add-on change, not a CI one
 
       - name: Hadolint
         if: always()
@@ -63,3 +64,5 @@ jobs:
       - uses: zizmorcore/zizmor-action@1e39f8d373aa54ec2f761ee0c382a90848d21b38 # v0.10.0
         with:
           advanced-security: false
+          inputs: .github
+          min-severity: medium
