@@ -32,7 +32,8 @@ jobs:
 
       - name: Build addon image
         run: |
-          docker build -t octo-fiesta-test addons/octo-fiesta
+          BUILD_FROM=$(jq -r '.build_from.amd64' addons/octo-fiesta/build.json)
+          docker build --build-arg "BUILD_FROM=${BUILD_FROM}" -t octo-fiesta-test addons/octo-fiesta
 
       - name: Smoke test
         run: |
