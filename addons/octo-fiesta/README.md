@@ -17,8 +17,10 @@ The addon comes with default settings pointing to a local Navidrome server on po
 **Required:**
 - `subsonic_url`: URL to your Navidrome server (default: `http://homeassistant.local:4533`)
 
-`music_service` defaults to `YouTubeMusic`, which needs no account (AAC 128 kbps). `Deezer`, `Qobuz` and
-`Yandex` need your own credentials.
+`music_service` defaults to `NetEase`, which downloads from NetEase Cloud Music through
+`netease_base_url` (default `https://ncm.squid.wtf`) and needs no account (lossless FLAC where
+NetEase has one, 320 kbps MP3 otherwise). `YouTubeMusic` also needs no account (AAC 128 kbps).
+`Deezer`, `Qobuz` and `Yandex` need your own credentials.
 
 ### Advanced Configuration
 

@@ -1,6 +1,6 @@
 {
   "build_from": {
-    "aarch64": "ghcr.io/v1ck3s/octo-fiesta:dev",
-    "amd64": "ghcr.io/v1ck3s/octo-fiesta:dev"
+    "aarch64": "ghcr.io/aminedjeghri/octo-fiesta:dev",
+    "amd64": "ghcr.io/aminedjeghri/octo-fiesta:dev"
   }
 }

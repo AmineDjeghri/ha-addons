@@ -54,6 +54,9 @@ export_if_set Yandex__IncludeUnavailable yandex_include_unavailable
 export_if_set Yandex__OAuthToken yandex_oauth_token
 export_if_set Yandex__Quality yandex_quality
 
+# ===== NETEASE SETTINGS =====
+export_if_set NetEase__BaseUrl netease_base_url
+
 # ===== ASP.NET CORE =====
 export ASPNETCORE_ENVIRONMENT=Production
 export ASPNETCORE_URLS="http://+:8080"

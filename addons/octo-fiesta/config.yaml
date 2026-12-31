@@ -18,7 +18,7 @@ options:
   subsonic_url: "http://homeassistant.local:4533"
   admin_username: ""
   admin_password: ""
-  music_service: "YouTubeMusic"
+  music_service: "NetEase"
   storage_mode: "Permanent"
   cache_duration_hours: 1
   enable_external_playlists: true
@@ -44,11 +44,12 @@ options:
   yandex_quality: ""
   yandex_language: "ru"
   yandex_include_unavailable: false
+  netease_base_url: "https://ncm.squid.wtf"
 schema:
   subsonic_url: url
   admin_username: str?
   admin_password: password? # pragma: allowlist secret
-  music_service: list(YouTubeMusic|Deezer|Qobuz|Yandex)
+  music_service: list(YouTubeMusic|Deezer|Qobuz|Yandex|NetEase)
   storage_mode: list(Permanent|Cache)
   cache_duration_hours: int
   enable_external_playlists: bool
@@ -74,3 +75,4 @@ schema:
   yandex_quality: str?
   yandex_language: str
   yandex_include_unavailable: bool
+  netease_base_url: url

@@ -20,7 +20,7 @@ jobs:
         run: |
           SHA=$(curl -sL \
             -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/V1ck3s/octo-fiesta/commits/dev \
+            https://api.github.com/repos/AmineDjeghri/octo-fiesta/commits/dev \
             | jq -r '.sha // empty')
           SHA7="${SHA:0:7}"
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
@@ -54,7 +54,7 @@ jobs:
           # Generate changelog section from commits since last dev bump
           COMMITS=$(curl -sL \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/V1ck3s/octo-fiesta/compare/${OLD_SHA7}...${UPSTREAM_SHA}" \
+            "https://api.github.com/repos/AmineDjeghri/octo-fiesta/compare/${OLD_SHA7}...${UPSTREAM_SHA}" \
             | jq -r '.commits[] | "- [" + (.commit.message | split("\n")[0]) + "](" + .html_url + ")"' \
             | head -20)
 
@@ -69,7 +69,7 @@ jobs:
             echo ""
             echo "${COMMITS}"
             echo ""
-            echo "[Compare ${OLD_SHA7}...${NEW_SHA7}](https://github.com/V1ck3s/octo-fiesta/compare/${OLD_SHA7}...${NEW_SHA7})"
+            echo "[Compare ${OLD_SHA7}...${NEW_SHA7}](https://github.com/AmineDjeghri/octo-fiesta/compare/${OLD_SHA7}...${NEW_SHA7})"
             echo ""
             echo "---"
             echo ""
