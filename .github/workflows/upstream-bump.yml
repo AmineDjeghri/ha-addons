@@ -23,15 +23,15 @@ jobs:
             https://api.github.com/repos/V1ck3s/octo-fiesta/commits/dev \
             | jq -r '.sha // empty')
           SHA7="${SHA:0:7}"
-          echo "sha=$SHA" >> $GITHUB_OUTPUT
-          echo "sha7=$SHA7" >> $GITHUB_OUTPUT
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "sha7=$SHA7" >> "$GITHUB_OUTPUT"
           echo "Latest upstream dev: $SHA7"
 
       - name: Get current pinned version
         id: current
         run: |
           CURRENT=$(grep -oP '^version: "\K[^"]+' addons/octo-fiesta/config.yaml | head -1)
-          echo "current=$CURRENT" >> $GITHUB_OUTPUT
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "Current pinned: $CURRENT"
 
       - name: Bump versions
@@ -104,14 +104,14 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/mhdzumair/MediaFlow-Proxy-Light/releases/latest \
             | jq -r '.tag_name // empty')
-          echo "latest=$TAG" >> $GITHUB_OUTPUT
+          echo "latest=$TAG" >> "$GITHUB_OUTPUT"
           echo "Latest upstream: $TAG"
 
       - name: Get current pinned version
         id: current
         run: |
           CURRENT=$(grep -oP '^version: "\K[^"]+' addons/mediaflow-proxy-light/config.yaml | head -1)
-          echo "current=$CURRENT" >> $GITHUB_OUTPUT
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "Current pinned: $CURRENT"
 
       - name: Bump versions
@@ -176,15 +176,15 @@ jobs:
             https://api.github.com/repos/Viren070/AIOStreams/commits/main \
             | jq -r '.sha // empty')
           SHA7="${SHA:0:7}"
-          echo "sha=$SHA" >> $GITHUB_OUTPUT
-          echo "sha7=$SHA7" >> $GITHUB_OUTPUT
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "sha7=$SHA7" >> "$GITHUB_OUTPUT"
           echo "Latest upstream main: $SHA7"
 
       - name: Get current pinned version
         id: current
         run: |
           CURRENT=$(grep -oP '^version: "\K[^"]+' addons/aiostreams/config.yaml | head -1)
-          echo "current=$CURRENT" >> $GITHUB_OUTPUT
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "Current pinned: $CURRENT"
 
       - name: Bump versions
@@ -256,14 +256,14 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/AmineDjeghri/live-tv-addon/releases/latest \
             | jq -r '.tag_name // empty')
-          echo "latest=${TAG#v}" >> $GITHUB_OUTPUT
+          echo "latest=${TAG#v}" >> "$GITHUB_OUTPUT"
           echo "Latest upstream: ${TAG#v}"
 
       - name: Get current pinned version
         id: current
         run: |
           CURRENT=$(grep -oP '^version: "\K[^"]+' addons/live-tv/config.yaml | head -1)
-          echo "current=$CURRENT" >> $GITHUB_OUTPUT
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "Current pinned: $CURRENT"
 
       - name: Bump versions
@@ -332,7 +332,7 @@ jobs:
             echo "No image yet for $TAG"
             TAG=""
           fi
-          echo "latest=${TAG#v}" >> $GITHUB_OUTPUT
+          echo "latest=${TAG#v}" >> "$GITHUB_OUTPUT"
           echo "Latest upstream: ${TAG#v}"
 
       - name: Get current pinned version
@@ -340,7 +340,7 @@ jobs:
         run: |
           # The Dockerfile tag, without our fourth number in config.yaml
           CURRENT=$(grep -oP '^ARG BUILD_FROM=nousresearch/hermes-agent:v\K\S+' addons/hermes-agent/Dockerfile)
-          echo "current=$CURRENT" >> $GITHUB_OUTPUT
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "Current pinned: $CURRENT"
 
       - name: Bump versions
