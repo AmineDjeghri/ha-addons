@@ -5,6 +5,10 @@ on:
     - cron: '0 6 * * *'   # Daily at 06:00 UTC
   workflow_dispatch:      # Manual trigger too
 
+concurrency:
+  group: upstream-bump # two runs at once reject each other's push
+  cancel-in-progress: false
+
 jobs:
   bump-octo-fiesta:
     runs-on: ubuntu-latest
