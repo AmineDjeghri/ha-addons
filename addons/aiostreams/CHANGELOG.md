@@ -2,6 +2,33 @@
 
 For full upstream release notes see the [official AIOStreams releases](https://github.com/Viren070/AIOStreams/releases).
 
+## nightly-0ef729f — 2027-01-01
+
+- [chore(builtins/m3u): raise the guide size limit to 192 MB (#2363)](https://github.com/Viren070/AIOStreams/commit/1c11e39e1c095d740c393f1c4e4f77f212b7503b)
+- [fix(frontend): keep no session drafts after opting out of drafts (#2358)](https://github.com/Viren070/AIOStreams/commit/1e5b63d07f532ac1fe49c5a8611c89425ebf0566)
+- [fix(builtins/nab): send the API path's categories in place of the automatic ones (#2267)](https://github.com/Viren070/AIOStreams/commit/b003ea63e3ca37d78ccb0fb2ea967d4d2db919d6)
+- [fix(builtins/m3u): ignore blank header values in playlists (#2340)](https://github.com/Viren070/AIOStreams/commit/053b9c9e8c1a40cf2d7e2a202c3870201eb5b2d2)
+- [feat(media-info): keep StremThru's media_info v2 track details (#2068)](https://github.com/Viren070/AIOStreams/commit/2d8ea47d8562472daf14bb74b74525bddd84f735)
+- [fix(desktop): observe the external player for now playing (#2352)](https://github.com/Viren070/AIOStreams/commit/b77720fbd302679716fd896a21bb53693bb05a33)
+- [fix(media-info): keep Dolby Vision details from StremThru's reports (#2341)](https://github.com/Viren070/AIOStreams/commit/9f9794a4d9d78d93d15fc3673525c012dd083d33)
+- [feat(formatter): add the video's width, height and aspect ratio (#2262)](https://github.com/Viren070/AIOStreams/commit/75441d0ec7297f7795c04b5952b2133abf58da3b)
+- [feat(presets): add Subtitle Sync (#1994)](https://github.com/Viren070/AIOStreams/commit/3027655d9116cdbe4c9b11a0d890a80faeed647a)
+- [fix(webos): send mediaTransportType beside the load request's option (#2287)](https://github.com/Viren070/AIOStreams/commit/0ded788fee8410bf6fb27cd34330594ae45ff428)
+- [feat(formatter): add stream.duplicates (#2282)](https://github.com/Viren070/AIOStreams/commit/0b3d70ee813822d353bd73c858655f20fae145be)
+- [feat(web): use community.aiostreams.org when a server names no community site](https://github.com/Viren070/AIOStreams/commit/e2f5c4813ab90dab4933df474377e107dcbc2c76)
+- [feat(web): add the stream type to what quick filters and badges read](https://github.com/Viren070/AIOStreams/commit/043bb2043abb70f0c6cb17696c87d242a766d82a)
+- [feat(web): leave the TV layout and auto-playing trailers off on phones](https://github.com/Viren070/AIOStreams/commit/a3d1b6d68157d41d711c72d4583381fb6bf4f138)
+- [feat(web): add a library row length with a See all card](https://github.com/Viren070/AIOStreams/commit/3cd32220eb42ae95e5b4b8dd5234673653ba75af)
+- [feat(engine): keep the indexer on usenet library entries](https://github.com/Viren070/AIOStreams/commit/93a08b78831e16e0d5c1c7faad5f7d3e7a896d9b)
+- [fix(web): go straight back from a page another page opened](https://github.com/Viren070/AIOStreams/commit/4d404180fa7e75be34bedc8b9b94e32924c8baa1)
+- [feat(web): shuffle the hero's titles each hour](https://github.com/Viren070/AIOStreams/commit/a1925e26d88bcbfd4b76eba18114a19af98baa97)
+- [feat(jellyfin): send the episodes a version's file holds](https://github.com/Viren070/AIOStreams/commit/8a0e51e246c8332246bf113703efa238d9154661)
+- [feat(web): skip the episodes the playing file holds in up next](https://github.com/Viren070/AIOStreams/commit/4cc0ffd4e88ada69f55b1690914107f35092b738)
+
+[Compare b175392...0ef729f](https://github.com/Viren070/AIOStreams/compare/b175392...0ef729f)
+
+---
+
 ## nightly-b175392 — 2026-12-28
 
 - [feat(tizen): fill 21:9 screens (#2308)](https://github.com/Viren070/AIOStreams/commit/86798abc312474aeac7c39553ae568d7895572fb)
@@ -236,29 +263,6 @@ For full upstream release notes see the [official AIOStreams releases](https://g
 - [chore(l10n): update Swedish translation](https://github.com/Viren070/AIOStreams/commit/7ea668f81e14648e28d85639de55bcb67fb20926)
 
 [Compare d5beceb...4153aec](https://github.com/Viren070/AIOStreams/compare/d5beceb...4153aec)
-
----
-
-## nightly-d5beceb — 2026-12-07
-
-- [build: update aiostreams-engine to v1.2.6](https://github.com/Viren070/AIOStreams/commit/e4b3a3b670b388ad68a05860120dfa78cde5d0a9)
-- [fix(usenet): check a link's post before grabbing its nzb again](https://github.com/Viren070/AIOStreams/commit/9098dc9c9c0e085746606f038052e9a7c9422238)
-- [build(ui): prepare the package for npm](https://github.com/Viren070/AIOStreams/commit/d0c977fea8774279f3e52dd612fcd6f2ea52eec2)
-- [docs: capitalise AIOStreams in generated env var labels](https://github.com/Viren070/AIOStreams/commit/ab10585b98b93dcd51515aacaf64d5423933f020)
-- [feat(community): add settings for the community site](https://github.com/Viren070/AIOStreams/commit/33a671b70e5c0d75f0ff1658b2b4db28dd922117)
-- [feat(community): load the community trust list into the allowlist](https://github.com/Viren070/AIOStreams/commit/76f3a060bf3639aa2012a0b076802e5048eeaa0a)
-- [feat(web): add CSS from the community site or an address](https://github.com/Viren070/AIOStreams/commit/1f3f7aee0be568e59565c84cb7278158f4211727)
-- [feat(frontend): browse templates and formatters on the community site](https://github.com/Viren070/AIOStreams/commit/f315e47ab805676d4b3ca280d95e852384a39020)
-- [feat(frontend): add community lists to regex and expression slots](https://github.com/Viren070/AIOStreams/commit/829290c35a5cf69987e82956330fdf1f46d7e093)
-- [docs: read the public instances from the community site](https://github.com/Viren070/AIOStreams/commit/23363884eea2748a266fb77e4475cccb8ae21134)
-- [refactor(community): remove instance-local sharing](https://github.com/Viren070/AIOStreams/commit/49158cf2fa6ea46833c80a2c3c4ceac0647862c1)
-- [feat(media-info): check the lookup address's key filter before asking it](https://github.com/Viren070/AIOStreams/commit/68008f7102c4967ccea1802ce38e4f013123d47c)
-- [feat(media-info): add a community site target for probes](https://github.com/Viren070/AIOStreams/commit/3dfad21866ed271a91e5befcb7a8bb141e33b765)
-- [feat(web): link quick filter packs and add packs from the community site](https://github.com/Viren070/AIOStreams/commit/4ce38e8eb11fca8f0279c1a4ded8a12045978386)
-- [feat(web): add Drop show to the menu of next up's episodes](https://github.com/Viren070/AIOStreams/commit/370feb9f840c1899c2f2bdeee8b4b963a00b4ffb)
-- [feat(web): merge continue watching and next up by default](https://github.com/Viren070/AIOStreams/commit/d5becebe9d7f299404f69c99243f4a8c70d422c2)
-
-[Compare 8582a32...d5beceb](https://github.com/Viren070/AIOStreams/compare/8582a32...d5beceb)
 
 ---
 

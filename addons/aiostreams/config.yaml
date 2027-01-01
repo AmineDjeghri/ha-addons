@@ -1,6 +1,6 @@
 name: AIOStreams
 description: Self-hosted Stremio addon aggregator unifying debrid, usenet and torrent services behind one manifest
-version: "nightly-b175392"
+version: "nightly-0ef729f"
 slug: aiostreams
 url: "https://github.com/aminedjeghri/ha-addons/tree/main/addons/aiostreams"
 arch:
