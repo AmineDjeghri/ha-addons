@@ -1,4 +1,4 @@
-ARG BUILD_FROM=nousresearch/hermes-agent:v1.1.2
+ARG BUILD_FROM=nousresearch/hermes-agent:v1.1.3
 FROM ${BUILD_FROM}
 
 # Put the image's uv and Chromium on PATH for user scripts.
